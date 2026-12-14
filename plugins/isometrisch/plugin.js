@@ -2,6 +2,83 @@
 // Eigen werk van GuusLab, MIT-licentie.
 'use strict';
 
+// De Nederlandse tekst in de code is de sleutel; Vexel vertaalt het venster en
+// de meldingen. Wat niet in het venster komt (namen van vormen) gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    Annuleren: 'Cancel',
+    'Variant (zaadje)': 'Variation (seed)',
+    'Dit document is alleen-lezen: maak een kopie om hierin te tekenen.': 'This document is read-only: make a copy to draw in.',
+    'Dat is te veel in één keer ({0} vormen, {1} punten). Kies minder of grotere elementen.':
+      'That is too much at once ({0} shapes, {1} points). Choose fewer or larger elements.',
+    'Dat lukte niet. Probeer het nog eens.': "That didn't work. Please try again.",
+    Kleur: 'Colour',
+    Hoogteraster: 'Height map',
+    Voorbeeld: 'Example',
+    'Eigen raster': 'Custom grid',
+    Kubus: 'Cube',
+    Balk: 'Bar',
+    Trap: 'Stairs',
+    Piramide: 'Pyramid',
+    'Muur met toren': 'Wall with towers',
+    'Stad (willekeurig)': 'City (random)',
+    'Andere stad': 'New City',
+    Hoogtes: 'Heights',
+    'Eén regel per rij, een getal per vak (de hoogte in blokken). 0 of . is leeg.':
+      'One line per row, one number per cell: the height in blocks. Use 0 or . for an empty cell.',
+    'Vorm en kleur': 'Shape and colour',
+    Vorm: 'Shape',
+    'Massieve blokken': 'Solid blocks',
+    'Losse kubussen': 'Separate cubes',
+    Cilinders: 'Cylinders',
+    Ribbe: 'Edge length',
+    'Hoogte per stap': 'Step height',
+    Tinten: 'Shades',
+    'Licht van links': 'Light from left',
+    'Licht van rechts': 'Light from right',
+    'Geen randen': 'No edges',
+    'Donkere randen': 'Dark edges',
+    'Witte randen': 'White edges',
+    'Blokken maken': 'Make Blocks',
+    vak: 'cell',
+    vakken: 'cells',
+    '{0} {1} op een raster van {2} × {3}, {4} × {5} mm.': '{0} {1} on a {2} × {3} grid, {4} × {5} mm.',
+    'Gebruik alleen getallen in het raster (bijvoorbeeld 0 1 2,5), gescheiden door spaties.':
+      'Use only numbers in the grid (for example 0 1 2.5), separated by spaces.',
+    'Het raster is te groot: hooguit 40 × 40 vakken.': 'The grid is too large: 40 × 40 cells at most.',
+    'Zet minstens één getal groter dan 0 in het raster.': 'Enter at least one number greater than 0 in the grid.',
+    'Dat worden {0} vormen; kies massieve blokken of een kleiner raster.':
+      'That makes {0} shapes; choose solid blocks or a smaller grid.',
+    'Isometrische blokken': 'Isometric blocks',
+    'Isometrische kubussen': 'Isometric cubes',
+    'Isometrische cilinders': 'Isometric cylinders',
+    '{0} gemaakt.': '{0} made.',
+    Links: 'Left',
+    Rechts: 'Right',
+    Boven: 'Top',
+    'Cilinder {0},{1}': 'Cylinder {0},{1}',
+    'Kubus {0}': 'Cube {0}',
+    'Vak {0},{1}': 'Cell {0},{1}',
+    'Isometrisch hulpraster': 'Isometric guide grid',
+    'Raster maken': 'Make Grid',
+    Soort: 'Type',
+    Lijnen: 'Lines',
+    Stippen: 'Dots',
+    Lijndikte: 'Stroke',
+    Dekking: 'Opacity',
+    'Het raster komt achteraan over het hele tekengebied. Met dezelfde ribbe vallen de hoeken van Isometrische blokken precies op het raster.':
+      'The grid goes at the back, across the whole artboard. With the same edge length, the corners of Isometric Blocks fall exactly on the grid.',
+    'Zo fijn wordt het te veel: kies een grotere ribbe.': 'That is too fine: choose a longer edge length.',
+    '{0} stippen over het tekengebied.': '{0} dots across the artboard.',
+    '{0} hulplijnen over het tekengebied.': '{0} guide lines across the artboard.',
+    'Isometrisch hulpraster gemaakt (achteraan).': 'Isometric guide grid made (at the back).',
+    'Stippen {0}': 'Dots {0}',
+    'Lijnen 30°': 'Lines 30°',
+    'Lijnen 150°': 'Lines 150°',
+    Verticalen: 'Verticals',
+  },
+});
+
 // ---- algemene hulpjes -------------------------------------------------------
 
 function maak(tag, opties = {}, ...kinderen) {
@@ -22,7 +99,7 @@ const leesGetal = (veld, terugval) => {
   return Number.isFinite(n) ? n : terugval;
 };
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
-const getal = (n, cijfers = 1) => n.toLocaleString('nl-NL', { maximumFractionDigits: cijfers });
+const getal = (n, cijfers = 1) => n.toLocaleString(vexel.locale, { maximumFractionDigits: cijfers });
 const css = (naam, terugval) => getComputedStyle(document.documentElement).getPropertyValue(naam).trim() || terugval;
 const PT_NAAR_MM = 25.4 / 72;
 const mmVan = (pt, cijfers = 0) => getal(pt * PT_NAAR_MM, cijfers);
@@ -680,7 +757,7 @@ function bouwBlokken(w, X0, Y0, cmyk) {
   const kleur = { boven: kleurVoor(t.boven, cmyk), links: kleurVoor(t.links, cmyk), rechts: kleurVoor(t.rechts, cmyk) };
   const lijn = w.randen === 'geen' ? null : kleurVoor(w.randen === 'wit' ? '#ffffff' : donkerder(w.kleur, 0.6), cmyk);
   const stijl = (kant) => ({ vulling: kleur[kant], lijn, lijndikte: lijn ? Math.max(0.25, a * 0.018) : 0, lijnhoek: 'round' });
-  const vlak = (naam, kant, punten) => ({ soort: 'pad', naam, subpaden: rond([{ gesloten: true, punten }]), ...stijl(kant) });
+  const vlak = (naam, kant, punten) => ({ soort: 'pad', naam: vexel.t(naam), subpaden: rond([{ gesloten: true, punten }]), ...stijl(kant) });
   const h = (r, c) => (r >= 0 && c >= 0 && r < rijen && c < kolommen ? raster[r][c] * stap : 0);
   const kolomGroepen = [];
   // van achter naar voor: eerst de vakken met de kleinste r + c
@@ -711,7 +788,7 @@ function bouwBlokken(w, X0, Y0, cmyk) {
       const deksel = isoBoog(P, cx, cy, hoogte, R, 0, Math.PI * 2, 4);
       deksel[0].in = deksel.pop().in;
       kinderen.push(vlak('Boven', 'boven', deksel.map(schoon)));
-      kolomGroepen.push({ soort: 'groep', naam: `Cilinder ${r + 1},${c + 1}`, kinderen });
+      kolomGroepen.push({ soort: 'groep', naam: vexel.t('Cilinder {0},{1}', r + 1, c + 1), kinderen });
       continue;
     }
     const lagen = w.vorm === 'kubussen' ? Math.ceil(hoogte / stap - 1e-9) : 1;
@@ -731,10 +808,10 @@ function bouwBlokken(w, X0, Y0, cmyk) {
       }
       if (l === lagen - 1) delen.push(vlak('Boven', 'boven', [P(c, r, z1), P(c + 1, r, z1), P(c + 1, r + 1, z1), P(c, r + 1, z1)]));
       if (!delen.length) continue;
-      if (w.vorm === 'kubussen' && lagen > 1) kinderen.push({ soort: 'groep', naam: `Kubus ${l + 1}`, kinderen: delen });
+      if (w.vorm === 'kubussen' && lagen > 1) kinderen.push({ soort: 'groep', naam: vexel.t('Kubus {0}', l + 1), kinderen: delen });
       else kinderen.push(...delen);
     }
-    if (kinderen.length) kolomGroepen.push({ soort: 'groep', naam: `Vak ${r + 1},${c + 1}`, kinderen });
+    if (kinderen.length) kolomGroepen.push({ soort: 'groep', naam: vexel.t('Vak {0},{1}', r + 1, c + 1), kinderen });
   }
   return kolomGroepen;
 }
@@ -879,7 +956,7 @@ async function toonBlokken() {
     const plek = plaatsing(w, doc);
     if (!plek) return;
     const naam = { blok: 'Isometrische blokken', kubussen: 'Isometrische kubussen', cilinder: 'Isometrische cilinders' }[w.vorm];
-    const vormen = [{ soort: 'groep', naam, kinderen: bouwBlokken(w, plek.X0, plek.Y0, cmyk) }];
+    const vormen = [{ soort: 'groep', naam: vexel.t(naam), kinderen: bouwBlokken(w, plek.X0, plek.Y0, cmyk) }];
     maakInVexel(venster, vormen, { instellingen: w, sleutel: 'blokken', melding: `${naam} gemaakt.` });
   });
 
@@ -920,7 +997,7 @@ function bouwHulpraster(w, B, H, cmyk) {
       const x = i * a * COS30;
       for (let y = (i % 2 ? a / 2 : 0); y <= H + 1e-6; y += a) subpaden.push(cirkelSubpad(x, y, rs));
     }
-    return inStukken(subpaden).map((stuk, i) => ({ soort: 'pad', naam: `Stippen ${i + 1}`, subpaden: rond(stuk),
+    return inStukken(subpaden).map((stuk, i) => ({ soort: 'pad', naam: vexel.t('Stippen {0}', i + 1), subpaden: rond(stuk),
       vulling: kleurVoor(w.kleur, cmyk), lijn: null, dekking: w.dekking / 100 }));
   }
   const families = [
@@ -936,11 +1013,11 @@ function bouwHulpraster(w, B, H, cmyk) {
       const stuk = knipLijn({ x: 0, y: k * a }, f.v, B, H);
       if (stuk) subpaden.push({ gesloten: false, punten: stuk.map(r2) });
     }
-    inStukken(subpaden).forEach((s, i) => uit.push({ soort: 'pad', naam: i ? `${f.naam} (${i + 1})` : f.naam, subpaden: s, ...stijl }));
+    inStukken(subpaden).forEach((s, i) => uit.push({ soort: 'pad', naam: i ? `${vexel.t(f.naam)} (${i + 1})` : vexel.t(f.naam), subpaden: s, ...stijl }));
   }
   const verticalen = [];
   for (let x = 0; x <= B + 1e-6; x += a * COS30) verticalen.push({ gesloten: false, punten: [r2({ x, y: 0 }), r2({ x, y: H })] });
-  inStukken(verticalen).forEach((s, i) => uit.push({ soort: 'pad', naam: i ? `Verticalen (${i + 1})` : 'Verticalen', subpaden: s, ...stijl }));
+  inStukken(verticalen).forEach((s, i) => uit.push({ soort: 'pad', naam: i ? `${vexel.t('Verticalen')} (${i + 1})` : vexel.t('Verticalen'), subpaden: s, ...stijl }));
   return uit;
 }
 
@@ -996,7 +1073,7 @@ async function toonHulpraster() {
     gebeurtenis.preventDefault();
     if (venster.maakKnop.disabled) return;
     const w = waarden();
-    const vormen = [{ soort: 'groep', naam: 'Isometrisch hulpraster', kinderen: bouwHulpraster(w, B, H, cmyk) }];
+    const vormen = [{ soort: 'groep', naam: vexel.t('Isometrisch hulpraster'), kinderen: bouwHulpraster(w, B, H, cmyk) }];
     maakInVexel(venster, vormen, { instellingen: w, sleutel: 'hulpraster', opties: { achteraan: true }, melding: 'Isometrisch hulpraster gemaakt (achteraan).' });
   });
   teken();

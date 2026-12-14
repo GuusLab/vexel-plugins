@@ -59,3 +59,16 @@ Stromingsveld bewaart alleen zijn eigen instellingen.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Fill the artboard or the selection with evenly spaced, tapering lines that follow a smooth
+flow field.
+
+Choose **Flow Field…** and pick what to **Fill** and the **Style** (tapered, brush stroke
+or lines). **Spacing** and **Thickness** set the density; **Wave size**, **Curl**,
+**Direction** and **Flow** shape the movement. Pick a **Palette**, click **Shuffle** for
+another **Seed**, then **Make Flow Field**.
+
+Permissions: **read selection** (`selectie.lezen`) to fill its bounds, and **edit
+document** (`document.schrijven`) to draw the lines.

@@ -3,6 +3,66 @@
 // Eigen werk, MIT-licentie (zie de README van deze repo).
 'use strict';
 
+// De Nederlandse tekst in de code is de sleutel; Vexel vertaalt het venster en
+// de meldingen. Wat niet in het venster komt (namen van vormen) gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    Diepte: 'Depth',
+    Richting: 'Direction',
+    'Richting: 0° is naar rechts, 90° naar beneden.': 'Direction: 0° is to the right, 90° is down.',
+    'Licht van': 'Light from',
+    Linksboven: 'Top left',
+    Boven: 'Top',
+    Rechtsboven: 'Top right',
+    Rechts: 'Right',
+    Rechtsonder: 'Bottom right',
+    Onder: 'Bottom',
+    Linksonder: 'Bottom left',
+    Links: 'Left',
+    Schaduw: 'Shading',
+    'Het origineel vervangen': 'Replace the original',
+    Extruderen: 'Extrude',
+    Annuleren: 'Cancel',
+    Zijvlak: 'Side',
+    Zijvlakken: 'Sides',
+    Achterkant: 'Back',
+    Voorvlak: 'Front',
+    'samengestelde vorm': 'compound shape',
+    vorm: 'shape',
+    tekst: 'text',
+    'een groep': 'a group',
+    'een open pad': 'an open path',
+    'iets anders dan een pad': 'something other than a path',
+    en: 'and',
+    'De selectie kon niet worden gelezen: {0}': 'The selection could not be read: {0}',
+    'Dit document is alleen-lezen.': 'This document is read-only.',
+    'Selecteer eerst een of meer gesloten vormen en open dit venster opnieuw.':
+      'First select one or more closed shapes, then open this window again.',
+    'In de selectie zit geen gesloten vorm (wel {0}). Maak van tekst eerst contouren, maak groepen los, of sluit het pad.':
+      'The selection has no closed shape (only {0}). Convert text to outlines first, ungroup groups, or close the path.',
+    'Vervangen kan alleen als alles in de selectie een gesloten vorm is, anders gaat de rest ook weg. Zet "Het origineel vervangen" uit of selecteer alleen gesloten vormen.':
+      'Replacing only works if everything in the selection is a closed shape, otherwise the rest is removed too. Turn off "Replace the original" or select closed shapes only.',
+    'Deze vormen zijn te groot om te vervangen (bijna 50 000 punten). Zet "Het origineel vervangen" uit.':
+      'These shapes are too large to replace (almost 50,000 points). Turn off "Replace the original".',
+    'Dat worden te veel vlakken (meer dan 5000 vormen of 50 000 punten). Selecteer minder of eenvoudiger vormen.':
+      'That makes too many faces (more than 5,000 shapes or 50,000 points). Select fewer or simpler shapes.',
+    'Dat worden te veel vlakken. Selecteer minder of eenvoudiger vormen.':
+      'That makes too many faces. Select fewer or simpler shapes.',
+    blok: 'block',
+    blokken: 'blocks',
+    '{0} {1} van {2} mm diep, met {3} zichtbare zijvlakken.': '{0} {1}, {2} mm deep, with {3} visible sides.',
+    'object slaat': 'object is',
+    'objecten slaan': 'objects are',
+    '{0} {1} de plugin over ({2}).': '{0} {1} skipped by the plugin ({2}).',
+    'Krommen zijn wat grover benaderd om binnen de grenzen te blijven.':
+      'Curves are approximated a little more coarsely to stay within the limits.',
+    'De selectie is veranderd. Bekijk het voorbeeld en klik nog eens op Extruderen.':
+      'The selection has changed. Check the preview and click Extrude again.',
+    '{0} {1} gemaakt.': '{0} {1} made.',
+    'Extruderen lukte niet.': 'Extruding failed.',
+  },
+});
+
 const STANDAARD = { diepte: 8, richting: 45, licht: 'linksboven', schaduw: 45, vervang: false };
 const LICHT = {
   linksboven: [-1, -1], boven: [0, -1], rechtsboven: [1, -1], rechts: [1, 0],
@@ -314,7 +374,7 @@ function bouwBlokken(objecten, w, cmykDoc, tol) {
     const zij = vlakken.map((f) => {
       const k = kleurOp(f);
       return {
-        soort: 'pad', naam: 'Zijvlak',
+        soort: 'pad', naam: vexel.t('Zijvlak'),
         subpaden: [{ gesloten: true, punten: [{ x: f.a.x, y: f.a.y }, { x: f.b.x, y: f.b.y }, { x: f.b.x + v.x, y: f.b.y + v.y }, { x: f.a.x + v.x, y: f.a.y + v.y }] }],
         // een haarlijn in dezelfde kleur dicht de naadjes tussen de vlakken
         vulling: k.naarVexel, lijn: k.naarVexel, lijndikte: 0.25, lijnhoek: 'round', hex: k.hex,
@@ -322,15 +382,15 @@ function bouwBlokken(objecten, w, cmykDoc, tol) {
     });
     const donkerst = donkerder(basis, begrens(sterkte, 0, 0.95), cmykDoc);
     const vorm = gelijkgericht(o.subpaden, tol);
-    const achter = { soort: 'pad', naam: 'Achterkant', subpaden: verschuif(vorm, v), vulling: donkerst.naarVexel, lijn: null, hex: donkerst.hex };
+    const achter = { soort: 'pad', naam: vexel.t('Achterkant'), subpaden: verschuif(vorm, v), vulling: donkerst.naarVexel, lijn: null, hex: donkerst.hex };
     const voor = {
-      soort: 'pad', naam: 'Voorvlak', subpaden: vorm,
+      soort: 'pad', naam: vexel.t('Voorvlak'), subpaden: vorm,
       // zonder vulling zou je door het blok heen kijken: dan vult de lijnkleur het voorvlak
       vulling: alsVexel(kleurVan(o.vulling) || basis, cmykDoc), lijn: alsVexel(kleurVan(o.lijn), cmykDoc),
       lijndikte: o.lijn ? o.lijndikte || 1 : 0, dekking: o.dekking == null ? 1 : o.dekking,
       hex: (kleurVan(o.vulling) || basis).hex, lijnHex: (kleurVan(o.lijn) || {}).hex || null,
     };
-    const naam = `3D – ${o.naam || (o.soort === 'samengesteld' ? 'samengestelde vorm' : 'vorm')}`.slice(0, 100);
+    const naam = `3D – ${o.naam || vexel.t(o.soort === 'samengesteld' ? 'samengestelde vorm' : 'vorm')}`.slice(0, 100);
     vormen += zij.length + 4;
     punten += zij.length * 4 + o.subpaden.reduce((s, x) => s + x.punten.length, 0) * 2;
     blokken.push({ o, naam, achter, zij, voor });
@@ -355,7 +415,7 @@ function alsVormen(blokken) {
   return blokken.map((b) => ({
     soort: 'groep', naam: b.naam,
     kinderen: [
-      { soort: 'groep', naam: 'Zijvlakken', kinderen: [zonderHex(b.achter), ...b.zij.map(zonderHex)] },
+      { soort: 'groep', naam: vexel.t('Zijvlakken'), kinderen: [zonderHex(b.achter), ...b.zij.map(zonderHex)] },
       zonderHex(b.voor),
     ],
   }));
@@ -488,12 +548,12 @@ async function toonVenster() {
   }
 
   function probleem(w) {
-    if (leesFout) return 'De selectie kon niet worden gelezen: ' + leesFout.message;
+    if (leesFout) return vexel.t('De selectie kon niet worden gelezen: {0}', leesFout.message);
     if (doc.alleenLezen) return 'Dit document is alleen-lezen.';
     if (!items.length) return 'Selecteer eerst een of meer gesloten vormen en open dit venster opnieuw.';
     if (!bruikbaar().length) {
-      const soorten = [...new Set(overgeslagen().map(waaromNiet))].join(' en ');
-      return `In de selectie zit geen gesloten vorm (wel ${soorten}). Maak van tekst eerst contouren, maak groepen los, of sluit het pad.`;
+      const soorten = [...new Set(overgeslagen().map(waaromNiet))].map((s) => vexel.t(s)).join(` ${vexel.t('en')} `);
+      return vexel.t('In de selectie zit geen gesloten vorm (wel {0}). Maak van tekst eerst contouren, maak groepen los, of sluit het pad.', soorten);
     }
     if (w.vervang && overgeslagen().length) {
       return 'Vervangen kan alleen als alles in de selectie een gesloten vorm is, anders gaat de rest ook weg. '
@@ -523,7 +583,7 @@ async function toonVenster() {
     maakKnop.disabled = false;
     const n = uitkomst.blokken.length;
     const vlakken = uitkomst.blokken.reduce((s, b) => s + b.zij.length, 0);
-    let tekst = `${n} ${n === 1 ? 'blok' : 'blokken'} van ${String(w.diepte).replace('.', ',')} mm diep, met ${vlakken} zichtbare zijvlakken.`;
+    let tekst = `${n} ${n === 1 ? 'blok' : 'blokken'} van ${w.diepte.toLocaleString(vexel.locale, { maximumFractionDigits: 10, useGrouping: false })} mm diep, met ${vlakken} zichtbare zijvlakken.`;
     const rest = overgeslagen();
     if (rest.length) tekst += ` ${rest.length} ${rest.length === 1 ? 'object slaat' : 'objecten slaan'} de plugin over (${[...new Set(rest.map(waaromNiet))].join(', ')}).`;
     if (uitkomst.tol > 0.1) tekst += ' Krommen zijn wat grover benaderd om binnen de grenzen te blijven.';

@@ -2,6 +2,101 @@
 // Eigen werk, MIT-licentie (zie de README van deze repo).
 'use strict';
 
+// De Nederlandse tekst in de code is de sleutel; Vexel vertaalt het venster en de
+// meldingen. Wat in het document of op een canvas komt, gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    'Tweeluik (één vouw)': 'Single fold (4 pages)',
+    'Drieluik wikkelvouw': 'Tri-fold (roll fold)',
+    'Zigzag (leporello)': 'Zigzag (accordion)',
+    Kruisvouw: 'Cross fold',
+    Altaarvouw: 'Gate fold',
+    "Eén vouw in het midden: vier pagina's.": 'One fold in the middle: four pages.',
+    'Het binnenklappende paneel is smaller, zodat het vlak in de folder past.': 'The panel that folds in is narrower, so it lies flat inside the leaflet.',
+    'Alle panelen even breed, vouwen om en om naar voren en naar achteren.': 'All panels equally wide, folded alternately forwards and backwards.',
+    'Eerst de horizontale vouw (bovenkant naar achteren), dan de verticale. Zet de bovenste panelen van de buitenkant op hun kop.':
+    'First the horizontal fold (top to the back), then the vertical one. Place the top panels of the outside upside down.',
+    'Twee flappen klappen naar het midden en raken elkaar net niet.': 'Two flaps fold to the middle and just do not touch.',
+    'Paneel {0} – {1}': 'Panel {0} – {1}',
+    'Paneel {0}': 'Panel {0}',
+    achterkant: 'back',
+    voorkant: 'front',
+    binnenklap: 'inner flap',
+    'op zijn kop': 'upside down',
+    'binnen links': 'inside left',
+    'binnen rechts': 'inside right',
+    'binnen boven': 'inside top',
+    'binnen onder': 'inside bottom',
+    'binnen midden': 'inside centre',
+    'binnen rechts (klap)': 'inside right (flap)',
+    'binnen boven (klap)': 'inside top (flap)',
+    'binnen onder (klap)': 'inside bottom (flap)',
+    'binnen linksboven': 'inside top left',
+    'binnen rechtsboven': 'inside top right',
+    'binnen linksonder': 'inside bottom left',
+    'binnen rechtsonder': 'inside bottom right',
+    'voorkant links': 'front left',
+    'voorkant rechts': 'front right',
+    'voorkant boven': 'front top',
+    'voorkant onder': 'front bottom',
+    'flap links': 'left flap',
+    'flap rechts': 'right flap',
+    'flap boven': 'top flap',
+    'flap onder': 'bottom flap',
+    bergvouw: 'mountain fold',
+    dalvouw: 'valley fold',
+    'eerste vouw': 'first fold',
+    'tweede vouw': 'second fold',
+    berg: 'mountain',
+    dal: 'valley',
+    'De panelen worden te smal ({0} mm): kies minder panelen, een kleinere inkorting of een groter tekengebied.':
+    'The panels are too narrow ({0} mm): choose fewer panels, a smaller reduction or a larger artboard.',
+    'Kruisvouw: 4 panelen van {0} × {1} mm; gevouwen {2} × {3} mm.': 'Cross fold: 4 panels of {0} × {1} mm; folded {2} × {3} mm.',
+    'Panelen van links naar rechts: {0} mm. Gevouwen {1} mm.': 'Panels from left to right: {0} mm. Folded {1} mm.',
+    'Panelen van boven naar onder: {0} mm. Gevouwen {1} mm.': 'Panels from top to bottom: {0} mm. Folded {1} mm.',
+    'Panelen van links naar rechts: {0} mm.': 'Panels from left to right: {0} mm.',
+    'Panelen van boven naar onder: {0} mm.': 'Panels from top to bottom: {0} mm.',
+    'Gevouwen {0} mm.': 'Folded {0} mm.',
+    'Vouwen: {0}.': 'Folds: {0}.',
+    tweeluik: 'single fold',
+    'drieluik wikkelvouw': 'tri-fold',
+    'zigzag {0} panelen': 'zigzag, {0} panels',
+    kruisvouw: 'cross fold',
+    altaarvouw: 'gate fold',
+    'Label {0}': 'Label {0}',
+    'Maat {0}': 'Size {0}',
+    'Panelen (hulpvlakken)': 'Panels (guides)',
+    'Vouwlijn {0}, {1} (niet drukken)': 'Fold line {0}, {1} (do not print)',
+    'Vouwlijnen (niet drukken)': 'Fold lines (do not print)',
+    'Vouwteken {0}': 'Fold mark {0}',
+    Vouwtekens: 'Fold marks',
+    'Folder {0} – {1}': 'Leaflet, {0} – {1}',
+    buitenkant: 'outside',
+    binnenkant: 'inside',
+    Buitenkant: 'Outside',
+    Binnenkant: 'Inside',
+    Automatisch: 'Automatic',
+    'Verticale vouwen': 'Vertical folds',
+    'Horizontale vouwen': 'Horizontal folds',
+    'Indeling maken': 'Make Layout',
+    Annuleren: 'Cancel',
+    Panelen: 'Panels',
+    Inkorting: 'Reduction',
+    Vouwen: 'Folds',
+    Vouwsoort: 'Fold type',
+    Zijde: 'Side',
+    'Vouwtekens buiten de afloop': 'Fold marks beyond bleed',
+    'Panelen met namen': 'Named panels',
+    'Flap korter': 'Flap reduction',
+    'Klap smaller': 'Flap reduction',
+    'Dit document is alleen-lezen; je kunt hier geen indeling maken.': 'This document is read-only; you cannot make a layout here.',
+    'Dit document is alleen-lezen.': 'This document is read-only.',
+    'Folderindeling gemaakt: {0} panelen, {1} vouw.': 'Leaflet layout made: {0} panels, {1} fold.',
+    'Folderindeling gemaakt: {0} panelen, {1} vouwen.': 'Leaflet layout made: {0} panels, {1} folds.',
+    'De indeling kon niet worden gemaakt.': 'The layout could not be made.',
+  },
+});
+
 const STANDAARD = {
   soort: 'wikkel', zijde: 'buiten', richting: 'auto', aantal: 4, inkorting: 2, inkortingAltaar: 1,
   afloop: 3, tekens: true, panelen: true,
@@ -66,7 +161,7 @@ const leesGetal = (veld, terugval) => {
   return Number.isFinite(n) ? n : terugval;
 };
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
-const mmTekst = (n) => n.toLocaleString('nl-NL', { maximumFractionDigits: 2 });
+const mmTekst = (n) => n.toLocaleString(vexel.locale, { maximumFractionDigits: 2 });
 const css = (naam, terugval) => getComputedStyle(document.documentElement).getPropertyValue(naam).trim() || terugval;
 
 // ---- de indeling (alles in mm) -------------------------------------------------
@@ -199,16 +294,18 @@ function samenvattingTekst(w, uitkomst, tb, th) {
 function bouwVormen(w, uitkomst, tb, th, cmyk) {
   const kleur = (c, h) => (cmyk ? { cmyk: c } : { hex: h });
   const kinderen = [];
-  const naamSoort = { tweeluik: 'tweeluik', wikkel: 'drieluik wikkelvouw', zigzag: `zigzag ${w.aantal} panelen`, kruis: 'kruisvouw', altaar: 'altaarvouw' }[w.soort];
+  const naamSoort = w.soort === 'zigzag' ? vexel.t('zigzag {0} panelen', w.aantal)
+    : vexel.t({ tweeluik: 'tweeluik', wikkel: 'drieluik wikkelvouw', kruis: 'kruisvouw', altaar: 'altaarvouw' }[w.soort]);
+  const panelen = uitkomst.panelen.map((p) => ({ ...p, naam: vexel.t(p.naam) }));
 
   if (w.panelen) {
     const vlakken = [];
     const labels = [];
     // Eén lettergrootte voor alle panelen: die van het krapste paneel.
-    const grootte = begrens(Math.min(...uitkomst.panelen.map((p) => Math.min(
+    const grootte = begrens(Math.min(...panelen.map((p) => Math.min(
       Math.min(Math.max(p.b, p.h) * 0.04, Math.min(p.b, p.h) * 0.12) * PT,
       (p.b * PT * 0.9) / (p.naam.length * 0.56)))), 4, 14);
-    uitkomst.panelen.forEach((p, i) => {
+    panelen.forEach((p, i) => {
       vlakken.push({
         soort: 'rechthoek', naam: p.naam, x: p.x * PT, y: p.y * PT, b: p.b * PT, h: p.h * PT, lijn: null,
         vulling: (w.soort === 'kruis' ? [0, 1, 1, 0][i] : i % 2) ? kleur([0, 0, 0, 5], '#f2f2f2') : kleur([7, 0, 0, 0], '#ecf6fc'),
@@ -217,43 +314,43 @@ function bouwVormen(w, uitkomst, tb, th, cmyk) {
       const cy = (p.y + p.h / 2) * PT;
       const maat = w.soort === 'kruis' ? `${mmTekst(p.b)} × ${mmTekst(p.h)} mm` : `${mmTekst(uitkomst.verticaal ? p.b : p.h)} mm`;
       labels.push({
-        soort: 'tekst', naam: `Label ${p.naam}`, x: cx, y: cy - grootte * 0.15, inhoud: p.naam, grootte, gewicht: 600,
+        soort: 'tekst', naam: vexel.t('Label {0}', p.naam), x: cx, y: cy - grootte * 0.15, inhoud: p.naam, grootte, gewicht: 600,
         uitlijning: 'midden', vulling: kleur([0, 0, 0, 70], '#4d4d4d'), lijn: null,
       });
       labels.push({
-        soort: 'tekst', naam: `Maat ${p.naam}`, x: cx, y: cy + grootte * 1.15, inhoud: maat, grootte: grootte * 0.85,
+        soort: 'tekst', naam: vexel.t('Maat {0}', p.naam), x: cx, y: cy + grootte * 1.15, inhoud: maat, grootte: grootte * 0.85,
         uitlijning: 'midden', vulling: kleur([0, 0, 0, 50], '#808080'), lijn: null,
       });
     });
-    kinderen.push({ soort: 'groep', naam: 'Panelen (hulpvlakken)', kinderen: [...vlakken, ...labels] });
+    kinderen.push({ soort: 'groep', naam: vexel.t('Panelen (hulpvlakken)'), kinderen: [...vlakken, ...labels] });
   }
 
   const lijnen = uitkomst.vouwen.map((v, i) => ({
-    soort: 'pad', naam: `Vouwlijn ${i + 1}, ${v.soort} (niet drukken)`, vulling: null, lijn: kleur([0, 60, 100, 0], '#f28c00'),
+    soort: 'pad', naam: vexel.t('Vouwlijn {0}, {1} (niet drukken)', i + 1, vexel.t(v.soort)), vulling: null, lijn: kleur([0, 60, 100, 0], '#f28c00'),
     lijndikte: 0.5, streep: [vexel.mm(3), vexel.mm(1.5)], lijneinde: 'butt',
     subpaden: [{
       gesloten: false,
       punten: v.as === 'x' ? [{ x: v.pos * PT, y: 0 }, { x: v.pos * PT, y: th * PT }] : [{ x: 0, y: v.pos * PT }, { x: tb * PT, y: v.pos * PT }],
     }],
   }));
-  kinderen.push({ soort: 'groep', naam: 'Vouwlijnen (niet drukken)', kinderen: lijnen });
+  kinderen.push({ soort: 'groep', naam: vexel.t('Vouwlijnen (niet drukken)'), kinderen: lijnen });
 
   if (w.tekens && uitkomst.vouwen.length) {
     const a = w.afloop;
     const z = a + TEKEN_LENGTE;
     const tekens = uitkomst.vouwen.map((v, i) => ({
-      soort: 'pad', naam: `Vouwteken ${i + 1}`, vulling: null, lijn: kleur([100, 100, 100, 100], '#000000'),
+      soort: 'pad', naam: vexel.t('Vouwteken {0}', i + 1), vulling: null, lijn: kleur([100, 100, 100, 100], '#000000'),
       lijndikte: 0.25, lijneinde: 'butt',
       subpaden: (v.as === 'x'
         ? [[[v.pos, -a], [v.pos, -z]], [[v.pos, th + a], [v.pos, th + z]]]
         : [[[-a, v.pos], [-z, v.pos]], [[tb + a, v.pos], [tb + z, v.pos]]])
         .map((l) => ({ gesloten: false, punten: l.map(([x, y]) => ({ x: x * PT, y: y * PT })) })),
     }));
-    kinderen.push({ soort: 'groep', naam: 'Vouwtekens', kinderen: tekens });
+    kinderen.push({ soort: 'groep', naam: vexel.t('Vouwtekens'), kinderen: tekens });
   }
 
   return [{
-    soort: 'groep', naam: `Folder ${naamSoort} – ${w.zijde === 'buiten' ? 'buitenkant' : 'binnenkant'}`, kinderen,
+    soort: 'groep', naam: vexel.t('Folder {0} – {1}', naamSoort, vexel.t(w.zijde === 'buiten' ? 'buitenkant' : 'binnenkant')), kinderen,
   }];
 }
 

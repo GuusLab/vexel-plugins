@@ -2,6 +2,107 @@
 // Eigen werk van GuusLab, MIT-licentie.
 'use strict';
 
+// De Nederlandse tekst in de code is de sleutel; Vexel vertaalt het venster en
+// de meldingen. Wat daarbuiten komt (namen en teksten in het document) gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    Annuleren: 'Cancel',
+    Zwart: 'Black',
+    'Diepzwart (40 30 30 100)': 'Rich black',
+    Cyaan: 'Cyan',
+    Magenta: 'Magenta',
+    Geel: 'Yellow',
+    Rood: 'Red',
+    Donkerblauw: 'Dark blue',
+    Sepia: 'Sepia',
+    Wit: 'White',
+    '{0} (deel {1})': '{0} (part {1})',
+    Voorvertoning: 'Preview',
+    'Ingedrukt houden (of de toets O) om de foto te zien': 'Hold down (or press O) to see the photo',
+    'Voor/na': 'Before/After',
+    'Vergroot het stuk onder de muis (toets L)': 'Magnify the area under the pointer (press L)',
+    Loep: 'Loupe',
+    Standaard: 'Reset',
+    'Alle instellingen terugzetten': 'Reset all settings',
+    'Dit is geen foto. Selecteer eerst een foto (Bestand › Plaatsen).': 'This is not a photo. Select a photo first (File › Place).',
+    'Selecteer eerst een foto (Bestand › Plaatsen).': 'Select a photo first (File › Place).',
+    'Sluit dit venster, klik de foto aan en kies de plugin opnieuw.': 'Close this window, click the photo and run the plugin again.',
+    'Geen foto geselecteerd.': 'No photo selected.',
+    'Foto lezen…': 'Reading photo…',
+    'De foto kon niet worden gelezen: {0}': 'The photo could not be read: {0}',
+    Origineel: 'Original',
+    'Dit document is alleen-lezen: je kunt hier niets aan toevoegen.': 'This document is read-only: you cannot add anything here.',
+    '{0} vormen': '{0} shapes',
+    '{0} vormen.': '{0} shapes.',
+    '{0} vormen, {1} ankerpunten': '{0} shapes, {1} anchor points',
+    '{0} vormen, {1} ankerpunten.': '{0} shapes, {1} anchor points.',
+    'Te fijn: {0} ankerpunten in {1} vormen.': 'Too fine: {0} anchor points in {1} shapes.',
+    'Kies een grovere instelling.': 'Choose a coarser setting.',
+    'Te groot voor één keer: komt in {0} groepen ({1}× ongedaan maken).':
+      'Too big to make at once: split into {0} groups (undo {1} times).',
+    "Voorvertoning van de eerste van {0} foto's; Maken doet ze allemaal.": 'Preview of the first of {0} photos; all of them will be made.',
+    'Rekenen…': 'Calculating…',
+    'Dat lukte niet: {0}': 'That did not work: {0}',
+    'Bezig…': 'Working…',
+    'Foto {0} van {1}…': 'Photo {0} of {1}…',
+    'Maken…': 'Making…',
+    'Dat zijn te veel vormen in één keer. Kies een grovere instelling.': 'That is too many shapes at once. Choose a coarser setting.',
+    'Dat lukte niet.': 'That did not work.',
+    Achtergrond: 'Background',
+    Kader: 'Frame',
+    'Klassiek  . : - = + * # % @': 'Classic .:-=+*#%@',
+    'Fijn (70 tekens)': 'Fine (70 characters)',
+    'Alleen letters': 'Letters only',
+    Cijfers: 'Digits',
+    'Niets (vaste letter)': 'Nothing (fixed)',
+    Grootte: 'Size',
+    'Gewicht (dikte)': 'Weight',
+    'Grootte en gewicht': 'Size and weight',
+    'LICHT EN SCHADUW ·': 'LIGHT AND SHADOW ·',
+    Tekens: 'Characters',
+    'Tekenset op dichtheid': 'By density',
+    'Eigen tekst, herhaald': 'Repeated text',
+    Tekst: 'Text',
+    'Bijv. je naam of een zin': 'E.g. your name or a phrase',
+    Tekenset: 'Set',
+    Kolommen: 'Columns',
+    'Maken als': 'Make as',
+    'Losse letters (strak raster)': 'Separate letters',
+    'Compact: één tekst per regel': 'Compact (per line)',
+    Helderheid: 'Brightness',
+    Gewicht: 'Weight',
+    'Compact: elke regel is één tekstobject in één kleur, makkelijk te bewerken. De letter is niet vast-breed, dus regels lopen iets uit.':
+      'Compact: each line is one text object in one colour, easy to edit. The font is not monospaced, so lines do not align exactly.',
+    Kleur: 'Colour',
+    'Per letter, uit de foto': 'From the photo',
+    'Eén kleur': 'One colour',
+    Inkt: 'Ink',
+    'Donker vlak eronder (lichte letters)': 'Dark background (light letters)',
+    'Automatisch contrast (volle toonomvang)': 'Auto contrast (full tonal range)',
+    Contrast: 'Contrast',
+    Letters: 'Letters',
+    'Kleur en toon': 'Colour and tone',
+    'Met één kleur en een vaste letter zie je de foto niet: laat de grootte of het gewicht de helderheid volgen.':
+      'With one colour and a fixed letter you cannot see the photo: let the size or weight follow the brightness.',
+    'Typ eerst een tekst bij Tekst, of kies een tekenset.': 'Type something under Text first, or choose a character set.',
+    'Regel {0}': 'Line {0}',
+    'Er blijven geen letters over: maak de foto donkerder of het contrast hoger.':
+      'No letters are left: make the photo darker or increase the contrast.',
+    'Tekstkunst {0}, {1} kolommen': 'Text art {0}, {1} columns',
+    'Tekstkunst maken': 'Make Text Art',
+    '{0} letters in {1} regels, letter {2} mm': '{0} letters in {1} lines, letter size {2} mm',
+    '{0} letters in {1} regels, letter {2} mm (tot {3} kolommen past het in één keer)':
+      '{0} letters in {1} lines, letter size {2} mm (up to {3} columns can be made at once)',
+    'Kies hooguit {0} kolommen, of kies Compact.': 'Choose at most {0} columns, or choose Compact.',
+    'Tekstkunst gemaakt: {0} letters in {1} regels.': 'Text art made: {0} letters in {1} lines.',
+    'Tekstkunst gemaakt: {0} letters in {1} regels. ({2} groepen)': 'Text art made: {0} letters in {1} lines. ({2} groups)',
+    "Tekstkunst gemaakt: {0} letters in {1} regels (eerste van {2} foto's).":
+      'Text art made: {0} letters in {1} lines (first of {2} photos).',
+    "Tekstkunst gemaakt: {0} letters in {1} regels (eerste van {2} foto's). ({3} groepen)":
+      'Text art made: {0} letters in {1} lines (first of {2} photos). ({3} groups)',
+  },
+});
+
 // ---- algemene hulpjes -----------------------------------------------------
 
 function el(tag, opties = {}, ...kinderen) {
@@ -19,7 +120,7 @@ function el(tag, opties = {}, ...kinderen) {
 }
 
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
-const getal = (n, cijfers = 1) => Number(n).toLocaleString('nl-NL', { maximumFractionDigits: cijfers });
+const getal = (n, cijfers = 1) => Number(n).toLocaleString(vexel.locale, { maximumFractionDigits: cijfers });
 const rond = (n, d = 2) => Math.round(n * 10 ** d) / 10 ** d;
 const rust = () => new Promise((klaar) => requestAnimationFrame(() => klaar()));
 
@@ -423,7 +524,7 @@ function verdeel(vormen) {
       tt = { vormen: tt.vormen + ts.vormen, punten: tt.punten + ts.punten };
     }
     if (huidig.length) delen.push(huidig);
-    return delen.map((k, i) => ({ ...v, naam: delen.length > 1 ? `${v.naam} (deel ${i + 1})` : v.naam, kinderen: k }));
+    return delen.map((k, i) => ({ ...v, naam: delen.length > 1 ? vexel.t('{0} (deel {1})', v.naam, i + 1) : v.naam, kinderen: k }));
   };
   const stukken = vormen.flatMap(knip);
   const aanroepen = [];
@@ -884,8 +985,8 @@ async function fotoVenster(cfg) {
 function fotoGroep(naam, bron, kinderen, achtergrond) {
   const k = bron.kader;
   const vlak = achtergrond
-    ? { soort: 'rechthoek', naam: 'Achtergrond', x: k.x, y: k.y, b: k.b, h: k.h, vulling: achtergrond, lijn: null }
-    : { soort: 'rechthoek', naam: 'Kader', x: k.x, y: k.y, b: k.b, h: k.h, vulling: null, lijn: null };
+    ? { soort: 'rechthoek', naam: vexel.t('Achtergrond'), x: k.x, y: k.y, b: k.b, h: k.h, vulling: achtergrond, lijn: null }
+    : { soort: 'rechthoek', naam: vexel.t('Kader'), x: k.x, y: k.y, b: k.b, h: k.h, vulling: null, lijn: null };
   return { soort: 'groep', naam, kinderen: [vlak, ...kinderen] };
 }
 
@@ -904,7 +1005,7 @@ const VOLGT = { geen: 'Niets (vaste letter)', grootte: 'Grootte', gewicht: 'Gewi
 const LOS_GRENS = 4800;
 
 const STANDAARD = {
-  bron: 'set', tekst: 'LICHT EN SCHADUW · ', set: 'klassiek', kolommen: 70, vorm: 'los', volgt: 'beide', gewicht: 600,
+  bron: 'set', tekst: vexel.t('LICHT EN SCHADUW · '), set: 'klassiek', kolommen: 70, vorm: 'los', volgt: 'beide', gewicht: 600,
   kleurModus: 'foto', kleur: 'zwart', donker: false, auto: true, helderheid: 0, contrast: 10,
 };
 
@@ -1098,21 +1199,21 @@ function bereken(bron, w, ctx) {
       const afstand = begrens(Math.round((ruimte / grootte) * 1000), -500, 2000);
       const x0 = k.x + ruimte / 2;
       groepen.push({
-        soort: 'tekst', naam: `Regel ${j + 1}`, x: rond(x0, 2), y: rond(basis, 2),
+        soort: 'tekst', naam: vexel.t('Regel {0}', j + 1), x: rond(x0, 2), y: rond(basis, 2),
         inhoud: schoon, grootte: rond(grootte, 2), gewicht: w.gewicht, letterafstand: afstand, vulling: inkt, lijn: null,
         // In de voorvertoning tekent de plugin de regels zelf (met letterafstand); zie tekenExtra.
         ...(ctx.definitief ? {} : { zichtbaar: false }),
       });
       letters += schoon.replace(/ /g, '').length;
     } else if (kinderen.length) {
-      groepen.push({ soort: 'groep', naam: `Regel ${j + 1}`, kinderen });
+      groepen.push({ soort: 'groep', naam: vexel.t('Regel {0}', j + 1), kinderen });
       letters += kinderen.length;
     }
   }
   if (!letters) return { fout: 'Er blijven geen letters over: maak de foto donkerder of het contrast hoger.' };
   const achter = w.donker ? drukKleur('zwart', ctx.cmyk) : null;
-  const wat = tekens ? `"${w.tekst.trim().slice(0, 24)}"` : (TEKENSETS[w.set] || TEKENSETS.klassiek).naam.split(' ')[0].toLowerCase();
-  const naam = `Tekstkunst ${wat}, ${w.kolommen} kolommen`;
+  const wat = tekens ? `"${w.tekst.trim().slice(0, 24)}"` : vexel.t((TEKENSETS[w.set] || TEKENSETS.klassiek).naam).split(' ')[0].toLowerCase();
+  const naam = vexel.t('Tekstkunst {0}, {1} kolommen', wat, w.kolommen);
   return { vormen: [fotoGroep(naam, bron, groepen, achter)], aantal: letters, rijen, grootte, kader: k };
 }
 

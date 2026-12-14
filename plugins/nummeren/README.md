@@ -75,3 +75,15 @@ dan neem je met de knop **Maat … mm** de maat daarvan over voor het vak.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Numbering makes numbered tickets, vouchers and raffle tickets with a tear-off stub and
+a perforation line, laid out on sheets. Choose **Plugins › Numbering…**, set the
+**Ticket** size and the **Stub**, the **Prefix**, **Digits**, **Start number**, **Step**
+and **Quantity**, and click **Make Numbers**. With **Cut and stack** every pile is in
+order after cutting; **Sheet by sheet** counts on per sheet. Select a text with `#`
+characters, or a rectangle, beforehand to use it as the template or the size.
+
+Permissions: reading the selection (`selectie.lezen`), only for that template text and
+rectangle, and changing the document (`document.schrijven`), to draw the tickets.

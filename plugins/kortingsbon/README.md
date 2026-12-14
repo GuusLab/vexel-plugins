@@ -48,3 +48,18 @@ Bonnen en vouchers leest je selectie niet.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+**Coupons and Vouchers** makes numbered gift vouchers, coupons and loyalty cards,
+as many per sheet as will fit.
+
+Choose **Plugins › Make Vouchers…**, pick a **Type**, **Style**, **Edge** and
+**Size**, and fill in the title, value, text and expiry date. Set the **Prefix**
+and **First no.**, switch the **Tear-off stub** on or off, and enter a
+**Quantity** (empty fills one sheet) and the **Spacing** between vouchers. Click
+**Make Vouchers**; next time the numbering carries on where you stopped. Your
+texts are not stored.
+
+Permission: *edit the document* (`document.schrijven`), to draw the vouchers. The
+plugin does not read your selection.

@@ -38,3 +38,16 @@ Een CMYK-foto is na het toepassen RGB.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+**Vignette** gently darkens or lightens the edges of a photo, so the eye goes to the
+subject. Select one or more photos, choose **Plugins › Vignette…**, pick **Dark
+edge** or **Light edge**, set **Strength**, **Size**, **Softness** and
+**Roundness**, click in the preview to place the centre point, and click **Apply**.
+**Reset Centre Point** puts it back in the middle; hold **Before/After** (or press V)
+to compare. A CMYK photo becomes RGB when applied.
+
+Permissions: **read the selection** (`selectie.lezen`) to see which photos are
+selected, **read pixels** (`beeld.lezen`) to edit the photo, and **replace pixels**
+(`beeld.schrijven`) to put the result back.

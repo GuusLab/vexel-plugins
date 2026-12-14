@@ -2,6 +2,64 @@
 // Eigen werk van GuusLab, MIT-licentie.
 'use strict';
 
+// De Nederlandse tekst in de code is de sleutel; Vexel vertaalt het venster en de meldingen.
+// Wat daarbuiten valt (namen van vormen, teksten met iets van de gebruiker erin) gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    'Annuleren': 'Cancel',
+    'Eigen kleuren': 'Custom colours',
+    'Kleur {0}': 'Colour {0}',
+    'Variant (zaadje)': 'Variant (seed)',
+    'Dit document is alleen-lezen: maak een kopie om hierin te tekenen.': 'This document is read-only: make a copy to draw in.',
+    'Dat is te veel in één keer ({0} vormen, {1} punten). Kies minder of grotere elementen.':
+      'That is too much at once ({0} shapes, {1} points). Choose fewer or larger elements.',
+    'Dat lukte niet. Probeer het nog eens.': 'That did not work. Try again.',
+    'Kwartbogen (lijn)': 'Quarter arcs (line)',
+    'Diagonalen (lijn)': 'Diagonals (line)',
+    'Driehoeken (vlak)': 'Triangles (solid)',
+    'Kwartschijven (vlak)': 'Quarter discs (solid)',
+    'Halve cirkels (vlak)': 'Half circles (solid)',
+    'Kwartbogen': 'Quarter arcs',
+    'Diagonalen': 'Diagonals',
+    'Driehoeken': 'Triangles',
+    'Kwartschijven': 'Quarter discs',
+    'Halve cirkels': 'Half circles',
+    'Inkt op papier': 'Ink on paper',
+    'Nacht en oker': 'Night and ochre',
+    'Terracotta': 'Terracotta',
+    'Mint': 'Mint',
+    'Roze en paars': 'Pink and purple',
+    'Zwart-wit': 'Black and white',
+    'Dat zijn {0} tegels; het kan er hooguit {1}. Kies grotere tegels.': 'That is {0} tiles; the maximum is {1}. Choose larger tiles.',
+    'Achtergrond': 'Background',
+    'Bogen': 'Arcs',
+    'Tegels': 'Tiles',
+    'Tegels kleur 1': 'Tiles colour 1',
+    'Tegels kleur 2': 'Tiles colour 2',
+    'Truchet · {0} ({1} × {2})': 'Truchet · {0} ({1} × {2})',
+    'Nieuw patroon': 'New Pattern',
+    'Het tekengebied': 'The artboard',
+    'De selectie (kader)': 'The selection (bounds)',
+    'Achtergrond vullen': 'Fill background',
+    'Afloop': 'Bleed',
+    'Lijndikte': 'Stroke weight',
+    'Patroon maken': 'Make Pattern',
+    'Tegel': 'Tile',
+    'Tegelgrootte': 'Tile size',
+    'Toeval': 'Randomness',
+    'Plaats': 'Placement',
+    'Vullen': 'Fill',
+    'Kleur': 'Colour',
+    'Palet': 'Palette',
+    'Vlak · motief': 'Base · motif',
+    'in de selectie': 'in the selection',
+    'over het tekengebied en de afloop': 'across the artboard and bleed',
+    'over het tekengebied': 'across the artboard',
+    '{0} × {1} tegels van {2} × {3} mm, {4}.': '{0} × {1} tiles of {2} × {3} mm, {4}.',
+    'Truchetpatroon gemaakt: {0} tegels.': 'Truchet pattern made: {0} tiles.',
+  },
+});
+
 // ---- algemene hulpjes -------------------------------------------------------
 
 function maak(tag, opties = {}, ...kinderen) {
@@ -22,7 +80,7 @@ const leesGetal = (veld, terugval) => {
   return Number.isFinite(n) ? n : terugval;
 };
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
-const getal = (n, cijfers = 1) => n.toLocaleString('nl-NL', { maximumFractionDigits: cijfers });
+const getal = (n, cijfers = 1) => n.toLocaleString(vexel.locale, { maximumFractionDigits: cijfers });
 const css = (naam, terugval) => getComputedStyle(document.documentElement).getPropertyValue(naam).trim() || terugval;
 const PT_NAAR_MM = 25.4 / 72;
 
@@ -708,7 +766,7 @@ function bouwPatroon(w, vak, cmyk) {
   const [kAchter, k1, k2] = w.kleuren;
   const kinderen = [];
   if (w.achtergrond) {
-    kinderen.push({ soort: 'rechthoek', naam: 'Achtergrond', x: vak.x, y: vak.y, b: vak.b, h: vak.h, vulling: kleurVoor(kAchter, cmyk), lijn: null, lijndikte: 0 });
+    kinderen.push({ soort: 'rechthoek', naam: vexel.t('Achtergrond'), x: vak.x, y: vak.y, b: vak.b, h: vak.h, vulling: kleurVoor(kAchter, cmyk), lijn: null, lijndikte: 0 });
   }
   const lijnStuk = (naam, subpaden) => inStukken(subpaden).map((stuk, i, alle) => ({
     soort: 'pad', naam: alle.length > 1 ? `${naam} ${i + 1}` : naam, subpaden: stuk, vulling: null, lijn: kleurVoor(k1, cmyk),
@@ -717,15 +775,15 @@ function bouwPatroon(w, vak, cmyk) {
   const vlakStuk = (naam, subpaden, hex) => inStukken(subpaden).map((stuk, i, alle) => ({
     soort: 'pad', naam: alle.length > 1 ? `${naam} ${i + 1}` : naam, subpaden: stuk, vulling: kleurVoor(hex, cmyk), lijn: null, lijndikte: 0,
   }));
-  if (w.tegel === 'bogen') kinderen.push(...lijnStuk('Bogen', bogenSubpaden(vak, rs, stand)));
-  else if (w.tegel === 'diagonalen') kinderen.push(...lijnStuk('Diagonalen', diagonaalSubpaden(vak, rs, stand)));
+  if (w.tegel === 'bogen') kinderen.push(...lijnStuk(vexel.t('Bogen'), bogenSubpaden(vak, rs, stand)));
+  else if (w.tegel === 'diagonalen') kinderen.push(...lijnStuk(vexel.t('Diagonalen'), diagonaalSubpaden(vak, rs, stand)));
   else {
     const [een, twee] = vlakSubpaden(w.tegel, vak, rs, stand, r);
-    if (k1.toLowerCase() === k2.toLowerCase()) kinderen.push(...vlakStuk('Tegels', een.concat(twee), k1));
-    else kinderen.push(...vlakStuk('Tegels kleur 1', een, k1), ...vlakStuk('Tegels kleur 2', twee, k2));
+    if (k1.toLowerCase() === k2.toLowerCase()) kinderen.push(...vlakStuk(vexel.t('Tegels'), een.concat(twee), k1));
+    else kinderen.push(...vlakStuk(vexel.t('Tegels kleur 1'), een, k1), ...vlakStuk(vexel.t('Tegels kleur 2'), twee, k2));
   }
   const naam = TEGELS.find(([k]) => k === w.tegel)[1].replace(/ \(.*\)/, '');
-  return { vormen: [{ soort: 'groep', naam: `Truchet · ${naam.toLowerCase()} (${rs.kolommen} × ${rs.rijen})`, kinderen }], rs };
+  return { vormen: [{ soort: 'groep', naam: vexel.t('Truchet · {0} ({1} × {2})', vexel.t(naam).toLowerCase(), rs.kolommen, rs.rijen), kinderen }], rs };
 }
 
 // ---- het venster ------------------------------------------------------------

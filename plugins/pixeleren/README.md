@@ -41,3 +41,16 @@ Een CMYK-foto is na het toepassen RGB.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Divide a photo into blocks, dots or hexagons of the average colour, with fewer colours if
+you like.
+
+Select one or more photos and choose **Pixelate…**. Pick a **Shape**, set the **Block
+size** (in pixels of the full photo) and the **Dot size** or **Gap**, and choose the
+**Background** that shows in between. **Limit colours** brings the photo down to 2 to 32
+colours. Hold **Before/After** to compare, then click **Apply**.
+
+Permissions: **read selection** (`selectie.lezen`) to find the photos, **read images**
+(`beeld.lezen`) and **edit images** (`beeld.schrijven`) to replace their pixels.

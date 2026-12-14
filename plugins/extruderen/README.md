@@ -55,3 +55,16 @@ dekking. Alles samen is één stap: één keer ongedaan maken haalt het weg.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Turn closed shapes into a block with depth. The sides get darker the further they face
+away from the light.
+
+Select one or more closed shapes (convert text to outlines first) and choose
+**Extrude…**. Set the **Depth**, the **Direction**, where the **Light** comes **from** and
+the amount of **Shading**. Turn on **Replace the original** to remove the source shapes,
+then click **Extrude**. Each block is a group with a front and its sides.
+
+Permissions: **read selection** (`selectie.lezen`) to read the shapes, and **edit
+document** (`document.schrijven`) to draw the blocks.

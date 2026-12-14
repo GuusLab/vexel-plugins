@@ -2,6 +2,62 @@
 // Eigen werk van GuusLab, MIT-licentie. De ornamenten zijn eigen ontwerpen, opgebouwd uit spiralen.
 'use strict';
 
+// De Nederlandse tekst is de sleutel; Vexel vertaalt het venster en de meldingen.
+// Wat in het document of op het canvas komt, gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    Krullen: 'Scrolls',
+    'Art deco': 'Art deco',
+    'Ingesneden hoeken': 'Notched corners',
+    'Dubbel kader': 'Double frame',
+    'Driedubbel kader': 'Triple frame',
+    Zwart: 'Black',
+    'Oud goud': 'Old gold',
+    Nachtblauw: 'Midnight blue',
+    Bordeaux: 'Burgundy',
+    Flessengroen: 'Bottle green',
+    'Eigen kleuren': 'Custom',
+    'Kleur {0}': 'Colour {0}',
+    'Variant (zaadje)': 'Variant (seed)',
+    Rand: 'Border',
+    Stijl: 'Style',
+    Langs: 'Around',
+    'Het tekengebied': 'The artboard',
+    'De selectie': 'The selection',
+    Marge: 'Margin',
+    Tussenruimte: 'Spacing',
+    Hoekgrootte: 'Corner size',
+    Lijndikte: 'Stroke weight',
+    'Ornament boven en onder': 'Ornament top and bottom',
+    Kleur: 'Colour',
+    'Onder het voorbeeld zie je de hoek linksboven op ware verhouding.': 'Below the preview: the top left corner in true proportion.',
+    'Rand maken': 'Make Border',
+    Annuleren: 'Cancel',
+    'Kader van {0} × {1} mm langs het tekengebied.': 'Frame of {0} × {1} mm around the artboard.',
+    'Kader van {0} × {1} mm langs de selectie ({2} × {3} mm).': 'Frame of {0} × {1} mm around the selection ({2} × {3} mm).',
+    'Dat past niet: kies een kleinere marge, tussenruimte of hoek.': 'That does not fit: choose a smaller margin, spacing or corner size.',
+    'Dit document is alleen-lezen: maak een kopie om hierin te tekenen.': 'This document is read-only: make a copy to draw in it.',
+    'Dat is te veel in één keer ({0} vormen, {1} punten). Kies minder of grotere elementen.':
+      'That is too much at once ({0} shapes, {1} points). Choose fewer or larger elements.',
+    'Dat lukte niet. Probeer het nog eens.': 'That did not work. Please try again.',
+    'Sierrand gemaakt.': 'Ornamental border made.',
+    'Kader buiten': 'Outer frame',
+    'Kader midden': 'Middle frame',
+    'Kader binnen': 'Inner frame',
+    'Kader binnenste': 'Innermost frame',
+    Lijnen: 'Lines',
+    Vlakken: 'Fills',
+    'Hoek linksboven': 'Top left corner',
+    'Hoek rechtsboven': 'Top right corner',
+    'Hoek rechtsonder': 'Bottom right corner',
+    'Hoek linksonder': 'Bottom left corner',
+    'Ornament boven': 'Top ornament',
+    'Ornament onder': 'Bottom ornament',
+    Ornamenten: 'Ornaments',
+    'Sierrand · {0}': 'Ornamental border · {0}',
+  },
+});
+
 // ---- algemene hulpjes -------------------------------------------------------
 
 function maak(tag, opties = {}, ...kinderen) {
@@ -22,7 +78,7 @@ const leesGetal = (veld, terugval) => {
   return Number.isFinite(n) ? n : terugval;
 };
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
-const getal = (n, cijfers = 1) => n.toLocaleString('nl-NL', { maximumFractionDigits: cijfers });
+const getal = (n, cijfers = 1) => n.toLocaleString(vexel.locale, { maximumFractionDigits: cijfers });
 const css = (naam, terugval) => getComputedStyle(document.documentElement).getPropertyValue(naam).trim() || terugval;
 const PT_NAAR_MM = 25.4 / 72;
 
@@ -767,8 +823,8 @@ function bouwRand(w, vak, cmyk) {
   if (!(b > nodig) || !(h > nodig)) return { fout: 'Dat past niet: kies een kleinere marge, tussenruimte of hoek.' };
 
   const kleur = kleurVoor(w.kleuren[0], cmyk);
-  const lijn = (naam, subpaden, dikte) => ({ soort: 'pad', naam, subpaden, vulling: null, lijn: kleur, lijndikte: dikte, lijneinde: 'round', lijnhoek: 'miter' });
-  const vlak = (naam, subpaden) => ({ soort: 'pad', naam, subpaden, vulling: kleur, lijn: null, lijndikte: 0 });
+  const lijn = (naam, subpaden, dikte) => ({ soort: 'pad', naam: vexel.t(naam), subpaden, vulling: null, lijn: kleur, lijndikte: dikte, lijneinde: 'round', lijnhoek: 'miter' });
+  const vlak = (naam, subpaden) => ({ soort: 'pad', naam: vexel.t(naam), subpaden, vulling: kleur, lijn: null, lijndikte: 0 });
   const kaders = [];
   let binnenste = g; // afstand van de buitenste tot de binnenste lijn
   let hoekPunt = { x, y, b, h };
@@ -815,7 +871,7 @@ function bouwRand(w, vak, cmyk) {
       const delen = [];
       if (hoek.lijnen.length) delen.push(lijn('Lijnen', plaats(hoek.lijnen), L * 0.6));
       if (hoek.vlakken.length) delen.push(vlak('Vlakken', plaats(hoek.vlakken)));
-      ornamenten.push({ soort: 'groep', naam: `Hoek ${c.naam}`, kinderen: delen });
+      ornamenten.push({ soort: 'groep', naam: vexel.t(`Hoek ${c.naam}`), kinderen: delen });
     }
   }
   if (midden && w.midden) {
@@ -826,12 +882,12 @@ function bouwRand(w, vak, cmyk) {
       const delen = [];
       if (midden.lijnen.length) delen.push(lijn('Lijnen', plaats(midden.lijnen), L * 0.6));
       if (midden.vlakken.length) delen.push(vlak('Vlakken', plaats(midden.vlakken)));
-      ornamenten.push({ soort: 'groep', naam: `Ornament ${kant.naam}`, kinderen: delen });
+      ornamenten.push({ soort: 'groep', naam: vexel.t(`Ornament ${kant.naam}`), kinderen: delen });
     }
   }
-  const kinderen = kaders.concat(ornamenten.length ? [{ soort: 'groep', naam: 'Ornamenten', kinderen: ornamenten }] : []);
-  const naam = STIJLEN.find(([k]) => k === w.stijl)[1];
-  return { vormen: [{ soort: 'groep', naam: `Sierrand · ${naam.toLowerCase()}`, kinderen }], binnen: { x, y, b, h } };
+  const kinderen = kaders.concat(ornamenten.length ? [{ soort: 'groep', naam: vexel.t('Ornamenten'), kinderen: ornamenten }] : []);
+  const naam = vexel.t(STIJLEN.find(([k]) => k === w.stijl)[1]);
+  return { vormen: [{ soort: 'groep', naam: vexel.t('Sierrand · {0}', naam.toLowerCase()), kinderen }], binnen: { x, y, b, h } };
 }
 
 // ---- het venster ------------------------------------------------------------

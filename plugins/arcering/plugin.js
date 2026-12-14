@@ -4,6 +4,64 @@
 // Eigen werk, MIT-licentie (zie de README van deze repo).
 'use strict';
 
+// De Nederlandse tekst in de code is de sleutel; Vexel vertaalt het venster en de meldingen.
+// Wat daarbuiten valt (namen van vormen, teksten met iets van de gebruiker erin) gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    'Annuleren': 'Cancel',
+    'Evenwijdige lijnen': 'Parallel lines',
+    'Kruisarcering': 'Cross-hatching',
+    'Stippels': 'Dots',
+    'Verlopende lijnen': 'Tapering lines',
+    'Lijnen dunner': 'Thin the lines',
+    'Andersom': 'Reverse',
+    'Kleur van de vorm': 'Shape colour',
+    'Zwart': 'Black',
+    'Wit': 'White',
+    'Omtrek houden, vulling weg': 'Keep outline, remove fill',
+    'Alleen de arcering': 'Hatching only',
+    'Vorm laten staan': 'Keep shape',
+    'Lijndikte': 'Stroke weight',
+    'Stipgrootte': 'Dot size',
+    'Tot afstand ×': 'Max spacing ×',
+    'Arceren': 'Hatch',
+    'Soort': 'Type',
+    'Hoek': 'Angle',
+    'Afstand': 'Spacing',
+    'Kleur': 'Colour',
+    'Vorm': 'Shape',
+    'De selectie kon niet worden gelezen.': 'The selection could not be read.',
+    'Selecteer eerst een of meer gesloten vormen om te arceren.': 'Select one or more closed shapes to hatch first.',
+    'De selectie is {0}. Arcering werkt op paden en samengestelde paden; zet tekst eerst om naar paden en maak groepen los.':
+      'The selection is {0}. Hatching works on paths and compound paths; convert text to outlines and ungroup groups first.',
+    'tekst': 'text',
+    'een groep': 'a group',
+    'een afbeelding': 'an image',
+    'geen gesloten vorm': 'not a closed shape',
+    'stippels': 'dots',
+    'lijnen': 'lines',
+    'vorm': 'shape',
+    'vormen': 'shapes',
+    '{0} {1} in {2} {3}, {4} mm uit elkaar.': '{0} {1} in {2} {3}, {4} mm apart.',
+    '{0} geselecteerd object(en) overgeslagen: geen pad.': '{0} selected object(s) skipped: not a path.',
+    'Let op: de arcering heeft dezelfde kleur als de vulling eronder.': 'Note: the hatching has the same colour as the fill below it.',
+    'Dat worden te veel {0} (meer dan {1}). Maak de afstand groter.': 'That makes too many {0} (more than {1}). Increase the spacing.',
+    'Dit document is alleen-lezen; je kunt hier niets aan veranderen.': 'This document is read-only; you cannot change anything here.',
+    'Dat worden te veel lijnen of stippels. Maak de afstand groter.': 'That makes too many lines or dots. Increase the spacing.',
+    'De vorm is te klein voor deze afstand. Maak de afstand kleiner.': 'The shape is too small for this spacing. Reduce the spacing.',
+    'lijnen {0}°': 'lines {0}°',
+    'kruis': 'cross',
+    'verloop': 'tapering',
+    'Arcering ({0})': 'Hatching ({0})',
+    'Omtrek': 'Outline',
+    '{0}, gearceerd': '{0}, hatched',
+    'Gearceerd: {0} {1}.': 'Hatched: {0} {1}.',
+    'De originele vormen staan er nog, omdat er ook iets anders geselecteerd was.':
+      'The original shapes are still there, because something else was selected too.',
+    'De arcering kon niet worden gemaakt.': 'The hatching could not be made.',
+  },
+});
+
 const STANDAARD = {
   soort: 'lijnen', hoek: 45, afstand: 1.5, dikte: 0.5, stip: 0.6,
   verloop: 4, dikteMee: true, omkeren: false,
@@ -277,7 +335,7 @@ const leesGetal = (veld, terugval) => {
   return Number.isFinite(n) ? n : terugval;
 };
 const css = (naam, terugval) => getComputedStyle(document.documentElement).getPropertyValue(naam).trim() || terugval;
-const getal = (n, cijfers = 1) => n.toLocaleString('nl-NL', { maximumFractionDigits: cijfers });
+const getal = (n, cijfers = 1) => n.toLocaleString(vexel.locale, { maximumFractionDigits: cijfers });
 
 const getalVeld = (waarde, min, max, stap) =>
   maak('input', { klasse: 'veld', type: 'number', min, max, step: stap, value: waarde, stijl: { width: '100%' } });
@@ -485,11 +543,11 @@ async function toonVenster() {
     });
 
     const wat = w.soort === 'stippels' ? 'stippels' : 'lijnen';
-    let tekst = `${r.aantal.toLocaleString('nl-NL')} ${wat} in ${vormen.length} ${vormen.length === 1 ? 'vorm' : 'vormen'}, `
+    let tekst = `${r.aantal.toLocaleString(vexel.locale)} ${wat} in ${vormen.length} ${vormen.length === 1 ? 'vorm' : 'vormen'}, `
       + `${getal(w.afstand)} mm uit elkaar.`;
     if (overgeslagen.length) tekst += ` ${overgeslagen.length} geselecteerd object(en) overgeslagen: geen pad.`;
     if (w.vorm === 'behouden' && w.kleur === 'vorm') tekst += ' Let op: de arcering heeft dezelfde kleur als de vulling eronder.';
-    if (r.teVeel) tekst = `Dat worden te veel ${wat} (meer dan ${(w.soort === 'stippels' ? MAX_STIPPELS : MAX_LIJNEN).toLocaleString('nl-NL')}). Maak de afstand groter.`;
+    if (r.teVeel) tekst = `Dat worden te veel ${wat} (meer dan ${(w.soort === 'stippels' ? MAX_STIPPELS : MAX_LIJNEN).toLocaleString(vexel.locale)}). Maak de afstand groter.`;
     if (doc.alleenLezen) tekst = 'Dit document is alleen-lezen; je kunt hier niets aan veranderen.';
     samenvatting.textContent = tekst;
     samenvatting.classList.toggle('fout', r.teVeel);
@@ -510,14 +568,14 @@ async function toonVenster() {
     const r = bereken(w);
     if (r.teVeel) return vexel.melding('Dat worden te veel lijnen of stippels. Maak de afstand groter.', 'let');
     if (!r.aantal) return vexel.melding('De vorm is te klein voor deze afstand. Maak de afstand kleiner.', 'let');
-    const naamSoort = { lijnen: `lijnen ${getal(w.hoek, 0)}°`, kruis: 'kruis', stippels: 'stippels', verloop: 'verloop' }[w.soort];
+    const naamSoort = { lijnen: vexel.t('lijnen {0}°', getal(w.hoek, 0)), kruis: vexel.t('kruis'), stippels: vexel.t('stippels'), verloop: vexel.t('verloop') }[w.soort];
     const nieuw = vormen.map((v, i) => {
       const hatch = arceringVormen(r.per[i], w, kleurVan(v.item, w));
-      const groep = { soort: 'groep', naam: `Arcering (${naamSoort})`, kinderen: hatch };
+      const groep = { soort: 'groep', naam: vexel.t('Arcering ({0})', naamSoort), kinderen: hatch };
       if (w.vorm !== 'omtrek') return groep;
       const lijn = echteKleur(v.item.lijn) ? kleurVoorDocument(v.item.lijn, cmyk) : kleurVan(v.item, w);
       const omtrek = {
-        soort: 'pad', naam: 'Omtrek', subpaden: v.item.subpaden.map((sp) => ({
+        soort: 'pad', naam: vexel.t('Omtrek'), subpaden: v.item.subpaden.map((sp) => ({
           gesloten: true,
           punten: sp.punten.map((p) => {
             const q = { x: p.x, y: p.y };
@@ -528,7 +586,7 @@ async function toonVenster() {
         })),
         vulling: null, lijn, lijndikte: v.item.lijndikte > 0 ? v.item.lijndikte : 0.5,
       };
-      return { soort: 'groep', naam: `${(v.item.naam || 'Vorm').slice(0, 80)}, gearceerd`, kinderen: hatch.length ? [groep, omtrek] : [omtrek] };
+      return { soort: 'groep', naam: vexel.t('{0}, gearceerd', (v.item.naam || vexel.t('Vorm')).slice(0, 80)), kinderen: hatch.length ? [groep, omtrek] : [omtrek] };
     }).filter((v) => v.kinderen.length);
     // alleen paden worden vervangen; wat overgeslagen is, blijft dan ook staan
     const vervang = w.vorm !== 'behouden' && !overgeslagen.length;
@@ -537,7 +595,7 @@ async function toonVenster() {
     try {
       await vexel.maak(nieuw, vervang ? { vervangSelectie: true } : undefined);
       await vexel.bewaar('instellingen', w);
-      let melding = `Gearceerd: ${r.aantal.toLocaleString('nl-NL')} ${w.soort === 'stippels' ? 'stippels' : 'lijnen'}.`;
+      let melding = `Gearceerd: ${r.aantal.toLocaleString(vexel.locale)} ${w.soort === 'stippels' ? 'stippels' : 'lijnen'}.`;
       if (w.vorm !== 'behouden' && !vervang) melding += ' De originele vormen staan er nog, omdat er ook iets anders geselecteerd was.';
       vexel.melding(melding, 'ok');
       vexel.sluit();

@@ -2,6 +2,72 @@
 // Eigen werk van GuusLab, MIT-licentie.
 'use strict';
 
+// De Nederlandse tekst in de code is de sleutel; Vexel vertaalt het venster en de
+// meldingen. Wat in het document of op een canvas komt, gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    'Eigen kleur…': 'Custom colour…',
+    'CMYK, vier getallen': 'CMYK, four numbers',
+    'Eigen kleur': 'Custom colour',
+    Nachtblauw: 'Midnight blue',
+    Diepblauw: 'Deep blue',
+    Zeegroen: 'Sea green',
+    Hemelsblauw: 'Sky blue',
+    Mint: 'Mint',
+    Zand: 'Sand',
+    Geel: 'Yellow',
+    Oranje: 'Orange',
+    Koraal: 'Coral',
+    Roze: 'Pink',
+    Paars: 'Purple',
+    Bosgroen: 'Forest green',
+    Lichtgrijs: 'Light grey',
+    Zwart: 'Black',
+    Wit: 'White',
+    'Gevulde banden': 'Filled bands',
+    Lijnen: 'Lines',
+    Liggend: 'Horizontal',
+    Staand: 'Vertical',
+    'Lijn {0}': 'Line {0}',
+    'Band {0}': 'Band {0}',
+    'Golven ({0} lijnen)': 'Waves ({0} lines)',
+    'Golven ({0} banden)': 'Waves ({0} bands)',
+    Tekengebied: 'Artboard',
+    'Selectie (het kader)': 'Selection (its bounds)',
+    Anders: 'Shuffle',
+    'Een ander zaadje: dezelfde instellingen, een andere golf': 'Another seed: same settings, different waves',
+    'Golven maken': 'Make Waves',
+    Annuleren: 'Cancel',
+    Afloop: 'Bleed',
+    Lijndikte: 'Stroke width',
+    Vullen: 'Fill',
+    Weergave: 'Style',
+    Richting: 'Direction',
+    'Aantal lijnen': 'Lines',
+    Golflengte: 'Wavelength',
+    Uitslag: 'Amplitude',
+    Ruis: 'Noise',
+    Verspringen: 'Phase shift',
+    '° per lijn': '° per line',
+    Zaadje: 'Seed',
+    'Kleur van': 'Colour from',
+    'Kleur naar': 'Colour to',
+    'Er is niets geselecteerd. Selecteer een vorm, of kies "Tekengebied" bij Vullen.': 'Nothing is selected. Select a shape, or choose "Artboard" under Fill.',
+    'De selectie is te klein om te vullen.': 'The selection is too small to fill.',
+    'Een eigen kleur is niet goed: typ vier getallen van 0 tot 100, zoals 60 0 20 0.': 'A custom colour is not valid: type four numbers from 0 to 100, such as 60 0 20 0.',
+    'Te veel punten ({0}). Kies minder lijnen of een langere golf.': 'Too many points ({0}). Choose fewer lines or a longer wavelength.',
+    'Dit document is alleen-lezen: je kunt hier niets aan toevoegen.': 'This document is read-only: you cannot add anything to it.',
+    '1 golflijnen': '1 wavy line',
+    '{0} golflijnen': '{0} wavy lines',
+    '{0} banden': '{0} bands',
+    '{0}, elk een eigen tint, als vloeiende krommen ({1} punten).': '{0}, each in its own shade, as smooth curves ({1} points).',
+    'Golven gemaakt: 1 lijnen.': 'Waves made: 1 line.',
+    'Golven gemaakt: {0} lijnen.': 'Waves made: {0} lines.',
+    'Golven gemaakt: {0} banden.': 'Waves made: {0} bands.',
+    'De golven konden niet worden gemaakt.': 'The waves could not be made.',
+  },
+});
+
 // ---- venster-hulpjes -------------------------------------------------------
 
 function maak(tag, opties = {}, ...kinderen) {
@@ -22,7 +88,7 @@ const leesGetal = (veld, terugval) => {
   return Number.isFinite(n) && String(veld.value).trim() !== '' ? n : terugval;
 };
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
-const getal = (n, cijfers = 1) => n.toLocaleString('nl-NL', { maximumFractionDigits: cijfers });
+const getal = (n, cijfers = 1) => n.toLocaleString(vexel.locale, { maximumFractionDigits: cijfers });
 
 function getalVeld(waarde, min, max, stap, naam) {
   const veld = maak('input', { klasse: 'veld', type: 'number', value: waarde, min, max, step: stap, inputmode: 'decimal' });
@@ -356,7 +422,7 @@ function maakGolven(w, vak, k1, k2) {
     lijnen.forEach((lijn, i) => {
       const t = w.lijnen > 1 ? i / (w.lijnen - 1) : 0;
       kinderen.push({
-        soort: 'pad', naam: `Lijn ${i + 1}`, subpaden: [{ gesloten: false, punten: lijn.map(wisselPunt) }],
+        soort: 'pad', naam: vexel.t('Lijn {0}', i + 1), subpaden: [{ gesloten: false, punten: lijn.map(wisselPunt) }],
         vulling: null, lijn: mengKleur(k1, k2, t), lijndikte: w.dikte, lijneinde: 'butt', lijnhoek: 'round',
       });
     });
@@ -366,10 +432,10 @@ function maakGolven(w, vak, k1, k2) {
     for (let i = 0; i < randen.length - 1; i++) {
       const t = i / (randen.length - 2);
       const punten = [...randen[i], ...omgekeerd(randen[i + 1])].map(wisselPunt);
-      kinderen.push({ soort: 'pad', naam: `Band ${i + 1}`, subpaden: [{ gesloten: true, punten }], vulling: mengKleur(k1, k2, t), lijn: null, lijndikte: 0 });
+      kinderen.push({ soort: 'pad', naam: vexel.t('Band {0}', i + 1), subpaden: [{ gesloten: true, punten }], vulling: mengKleur(k1, k2, t), lijn: null, lijndikte: 0 });
     }
   }
-  return [{ soort: 'groep', naam: `Golven (${w.lijnen} ${w.weergave === 'lijnen' ? 'lijnen' : 'banden'})`, kinderen }];
+  return [{ soort: 'groep', naam: vexel.t(w.weergave === 'lijnen' ? 'Golven ({0} lijnen)' : 'Golven ({0} banden)', w.lijnen), kinderen }];
 }
 
 // ---- het venster ----------------------------------------------------------

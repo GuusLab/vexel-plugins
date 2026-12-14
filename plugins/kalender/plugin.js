@@ -2,6 +2,102 @@
 // Eigen werk, MIT-licentie (zie de README van deze repo).
 'use strict';
 
+// De Nederlandse tekst in de code is de sleutel; Vexel vertaalt het venster en de meldingen.
+// Wat daarbuiten valt (namen van vormen, teksten met iets van de gebruiker erin) gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    'Annuleren': 'Cancel',
+    'Januari': 'January',
+    'Februari': 'February',
+    'Maart': 'March',
+    'April': 'April',
+    'Mei': 'May',
+    'Juni': 'June',
+    'Juli': 'July',
+    'Augustus': 'August',
+    'September': 'September',
+    'Oktober': 'October',
+    'November': 'November',
+    'December': 'December',
+    'januari': 'January',
+    'februari': 'February',
+    'maart': 'March',
+    'april': 'April',
+    'mei': 'May',
+    'juni': 'June',
+    'juli': 'July',
+    'augustus': 'August',
+    'september': 'September',
+    'oktober': 'October',
+    'november': 'November',
+    'december': 'December',
+    'Maand': 'Month',
+    'Jaar': 'Year',
+    'Jaar (12 maanden)': 'Year (12 months)',
+    'Nederlands': 'Dutch',
+    'Engels': 'English',
+    'Blauw': 'Blue',
+    'Rood': 'Red',
+    'Groen': 'Green',
+    'Oranje': 'Orange',
+    'Paars': 'Purple',
+    'Zwart': 'Black',
+    'Vakken': 'Cells',
+    'Alleen lijnen': 'Lines only',
+    'Geen': 'None',
+    'Weeknummers': 'Week numbers',
+    'Feestdagen': 'Dutch holidays',
+    'Weekend in kleur': 'Weekend in colour',
+    'Buurdagen in grijs': 'Adjacent days grey',
+    'Notitieregels': 'Note lines',
+    'Feestdagenlijst': 'Holiday list',
+    'Kalender maken': 'Make Calendar',
+    'Randen': 'Borders',
+    'Afstand notitieregels': 'Note line spacing',
+    'Kalender': 'Calendar',
+    'Taal': 'Language',
+    'Kleur': 'Colour',
+    'Marge': 'Margin',
+    'Dit past niet op het tekengebied: maak de marge kleiner of zet de weeknummers uit.':
+      'This does not fit on the artboard: reduce the margin or turn off week numbers.',
+    'Dit past niet op het tekengebied: maak de marge kleiner of zet de feestdagenlijst uit.':
+      'This does not fit on the artboard: reduce the margin or turn off the holiday list.',
+    'Kies een jaar tussen 1900 en 2200.': 'Choose a year between 1900 and 2200.',
+    'De marge is te groot voor dit tekengebied: maak hem kleiner.': 'The margin is too large for this artboard: reduce it.',
+    'Dat worden te veel vormen in één keer: zet de notitieregels uit of maak de regelafstand groter.':
+      'That makes too many shapes at once: turn off note lines or increase their spacing.',
+    '{0} {1}: {2} weken, {3} {4}': '{0} {1}: {2} weeks, {3} {4}',
+    'feestdag': 'public holiday',
+    'feestdagen': 'public holidays',
+    'vakken van {0} × {1} mm': 'cells of {0} × {1} mm',
+    '{0} in {1} × {2} maanden · {3} feestdagen · dagvakjes van {4} × {5} mm':
+      '{0} in {1} × {2} months · {3} public holidays · day cells of {4} × {5} mm',
+    'Maandkalender {0} {1} gemaakt.': 'Monthly calendar for {0} {1} made.',
+    'Jaarkalender {0} gemaakt.': 'Yearly calendar for {0} made.',
+    'Jaarkalender {0}': 'Yearly calendar {0}',
+    'Dit document is alleen-lezen: open een document dat je kunt bewerken.': 'This document is read-only: open a document you can edit.',
+    'Dit document is alleen-lezen.': 'This document is read-only.',
+    'De kalender kon niet worden gemaakt.': 'The calendar could not be made.',
+    'Titel': 'Title',
+    'Week': 'Week',
+    'Week {0}': 'Week {0}',
+    'Vak': 'Cell',
+    'Dag': 'Day',
+    'Feestdag': 'Public holiday',
+    'Weekdagen': 'Weekdays',
+    'Lijnen': 'Lines',
+    'Dagen': 'Days',
+    'Weekend': 'Weekend',
+    'Maandnaam': 'Month name',
+    'Stip': 'Dot',
+    'Jaartal': 'Year',
+    'Maanden': 'Months',
+    'Lijn': 'Line',
+    'Datum': 'Date',
+    'Naam': 'Name',
+  },
+});
+
 // ---- datums (alles in UTC, zodat zomertijd nooit een dag overslaat) ----------- [datums]
 
 const DAG = 86400000;
@@ -97,7 +193,7 @@ const STANDAARD = {
   // standaard de volgende maand (in december: januari van volgend jaar)
   jaar: nu.getMonth() === 11 ? nu.getFullYear() + 1 : nu.getFullYear(),
   maand: (nu.getMonth() + 1) % 12,
-  taal: 'nl',
+  taal: vexel.taal === 'en' ? 'en' : 'nl', // de taal van de kalender zelf; volgt eerst die van Vexel
   accent: 'blauw',
   randen: 'raster',
   marge: 10,
@@ -164,7 +260,7 @@ const leesGetal = (veld, terugval) => {
 };
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
 const css = (naam, terugval) => getComputedStyle(document.documentElement).getPropertyValue(naam).trim() || terugval;
-const nl = (n, cijfers = 1) => n.toLocaleString('nl-NL', { maximumFractionDigits: cijfers });
+const nl = (n, cijfers = 1) => n.toLocaleString(vexel.locale, { maximumFractionDigits: cijfers });
 const naarMm = (pt) => pt / vexel.mm(1);
 
 /** Canvas op de juiste pixeldichtheid; geeft { g, b, h } terug. */
@@ -292,9 +388,9 @@ function bouwMaand(w, kader, p) {
   const lijndikte = 0.5;
 
   const titel = {
-    soort: 'groep', naam: 'Titel', kinderen: [
-      tekst(hoofdletter(T.maanden[m]), x0, y0 + titelG * 0.74, titelG, p.accent, { gewicht: 700, naam: 'Maand' }),
-      tekst(String(j), x0 + B, y0 + titelG * 0.74, titelG, p.zacht, { gewicht: 300, uitlijning: 'rechts', naam: 'Jaar' }),
+    soort: 'groep', naam: vexel.t('Titel'), kinderen: [
+      tekst(hoofdletter(T.maanden[m]), x0, y0 + titelG * 0.74, titelG, p.accent, { gewicht: 700, naam: vexel.t('Maand') }),
+      tekst(String(j), x0 + B, y0 + titelG * 0.74, titelG, p.zacht, { gewicht: 300, uitlijning: 'rechts', naam: vexel.t('Jaar') }),
     ],
   };
 
@@ -303,7 +399,7 @@ function bouwMaand(w, kader, p) {
     k >= 5 && w.weekend ? p.accent : p.zacht, { gewicht: 600, letterafstand: 60, naam: d }));
   if (w.weeknummers) {
     weekdagen.unshift(tekst(T.week.toUpperCase(), x0 + weekB / 2, kopBasis, kopG * 0.85, p.zacht,
-      { gewicht: 500, uitlijning: 'midden', letterafstand: 60, naam: 'Week' }));
+      { gewicht: 500, uitlijning: 'midden', letterafstand: 60, naam: vexel.t('Week') }));
   }
 
   const dagen = [];
@@ -321,17 +417,17 @@ function bouwMaand(w, kader, p) {
     const lijn = w.randen === 'raster' ? p.lijn : null;
     const delen = [];
     if (vulling || lijn) {
-      delen.push({ soort: 'rechthoek', x: cx, y: cy, b: celB, h: celH, vulling, lijn, lijndikte: lijn ? lijndikte : 0, naam: 'Vak' });
+      delen.push({ soort: 'rechthoek', x: cx, y: cy, b: celB, h: celH, vulling, lijn, lijndikte: lijn ? lijndikte : 0, naam: vexel.t('Vak') });
     }
     const basis = cy + pad + dagG * 0.73;
     if (binnen || w.buurdagen) {
       const kleur = !binnen ? p.buur : (feest || weekend ? p.accent : p.tekst);
-      delen.push(tekst(String(dd), cx + pad, basis, dagG, kleur, { gewicht: feest ? 700 : (binnen ? 500 : 400), naam: 'Dag' }));
+      delen.push(tekst(String(dd), cx + pad, basis, dagG, kleur, { gewicht: feest ? 700 : (binnen ? 500 : 400), naam: vexel.t('Dag') }));
     }
     if (feest) {
       const regels = breekAf(feest, celB - 2 * pad, feestG, 500).slice(0, 2);
       delen.push(tekst(regels.join('\n'), cx + pad, basis + feestG * 1.7, feestG, p.accent,
-        { gewicht: 500, regelafstand: feestG * 1.2, naam: 'Feestdag' }));
+        { gewicht: 500, regelafstand: feestG * 1.2, naam: vexel.t('Feestdag') }));
     }
     if (w.notities && binnen) {
       const afstand = vexel.mm(w.notitieAfstand);
@@ -339,23 +435,23 @@ function bouwMaand(w, kader, p) {
       for (let y = basis + Math.max(dagG * 0.55, feestG * 3.6) + afstand * 0.6; y <= cy + celH - pad * 0.7; y += afstand) {
         subpaden.push({ gesloten: false, punten: [{ x: cx + pad, y }, { x: cx + celB - pad, y }] });
       }
-      if (subpaden.length) delen.push({ soort: 'pad', subpaden, vulling: null, lijn: p.notitie, lijndikte: 0.35, naam: 'Notitieregels' });
+      if (subpaden.length) delen.push({ soort: 'pad', subpaden, vulling: null, lijn: p.notitie, lijndikte: 0.35, naam: vexel.t('Notitieregels') });
     }
     if (!delen.length) continue;
     dagen.push(delen.length === 1 && !binnen ? delen[0]
       : { soort: 'groep', naam: `${dd} ${T.maanden[dm]}`, kinderen: delen });
   }
 
-  const kinderen = [titel, { soort: 'groep', naam: 'Weekdagen', kinderen: weekdagen }];
+  const kinderen = [titel, { soort: 'groep', naam: vexel.t('Weekdagen'), kinderen: weekdagen }];
   if (w.weeknummers) {
     const nummers = [];
     for (let r = 0; r < weken; r++) {
       const d = new Date(Date.UTC(j, m, 1 - wd0 + r * 7));
       const nr = isoWeek(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
       nummers.push(tekst(String(nr), x0 + weekB / 2, rasterBoven + r * celH + pad + dagG * 0.73, begrens(dagG * 0.5, 5, 11), p.zacht,
-        { gewicht: 500, uitlijning: 'midden', naam: `Week ${nr}` }));
+        { gewicht: 500, uitlijning: 'midden', naam: vexel.t('Week {0}', nr) }));
     }
-    kinderen.push({ soort: 'groep', naam: 'Weeknummers', kinderen: nummers });
+    kinderen.push({ soort: 'groep', naam: vexel.t('Weeknummers'), kinderen: nummers });
   }
   if (w.randen === 'open') {
     const subpaden = [];
@@ -363,9 +459,9 @@ function bouwMaand(w, kader, p) {
       const y = rasterBoven + r * celH;
       subpaden.push({ gesloten: false, punten: [{ x: x0 + weekB, y }, { x: x0 + B, y }] });
     }
-    kinderen.push({ soort: 'pad', subpaden, vulling: null, lijn: p.lijn, lijndikte, naam: 'Lijnen' });
+    kinderen.push({ soort: 'pad', subpaden, vulling: null, lijn: p.lijn, lijndikte, naam: vexel.t('Lijnen') });
   }
-  kinderen.push({ soort: 'groep', naam: 'Dagen', kinderen: dagen });
+  kinderen.push({ soort: 'groep', naam: vexel.t('Dagen'), kinderen: dagen });
   return {
     vorm: { soort: 'groep', naam: `${hoofdletter(T.maanden[m])} ${j}`, kinderen },
     samenvatting: `${hoofdletter(T.maanden[m])} ${j}: ${weken} weken, ${aantalFeest} ${aantalFeest === 1 ? 'feestdag' : 'feestdagen'}`
@@ -436,13 +532,13 @@ function bouwJaar(w, kader, p) {
     const kinderen = [];
     if (w.weekend) {
       kinderen.push({ soort: 'rechthoek', x: sx + off + 5 * celB, y: dagBoven, b: 2 * celB, h: weken * celH,
-        vulling: p.weekendVlak, lijn: null, lijndikte: 0, naam: 'Weekend' });
+        vulling: p.weekendVlak, lijn: null, lijndikte: 0, naam: vexel.t('Weekend') });
     }
     kinderen.push(tekst(hoofdletter(T.maanden[m]), sx + off + celB * 0.5 - dagG * 0.35, sy + naamG * 0.8, naamG, p.accent,
-      { gewicht: 700, naam: 'Maandnaam' }));
+      { gewicht: 700, naam: vexel.t('Maandnaam') }));
     const kopBasis = sy + celH * 1.6 + celH * 0.5 + dagG * 0.3;
     kinderen.push({
-      soort: 'groep', naam: 'Weekdagen', kinderen: T.letters.map((l, k) =>
+      soort: 'groep', naam: vexel.t('Weekdagen'), kinderen: T.letters.map((l, k) =>
         tekst(l, sx + off + (k + 0.5) * celB, kopBasis, dagG * 0.82, k >= 5 && w.weekend ? p.accent : p.zacht,
           { gewicht: 600, uitlijning: 'midden', naam: T.dagen[k] })),
     });
@@ -452,9 +548,9 @@ function bouwJaar(w, kader, p) {
         const d = new Date(Date.UTC(j, m, 1 - wd0 + r * 7));
         const nr = isoWeek(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
         nummers.push(tekst(String(nr), sx + celB * 0.5, dagBoven + (r + 0.5) * celH + dagG * 0.27, dagG * 0.7, p.zacht,
-          { gewicht: 400, uitlijning: 'midden', naam: `Week ${nr}` }));
+          { gewicht: 400, uitlijning: 'midden', naam: vexel.t('Week {0}', nr) }));
       }
-      kinderen.push({ soort: 'groep', naam: 'Weeknummers', kinderen: nummers });
+      kinderen.push({ soort: 'groep', naam: vexel.t('Weeknummers'), kinderen: nummers });
     }
     const dagen = [];
     for (let d = 1; d <= nd; d++) {
@@ -466,40 +562,40 @@ function bouwJaar(w, kader, p) {
       if (feest) {
         const r = Math.min(celB, celH) * 0.46;
         dagen.push({ soort: 'groep', naam: `${d} ${T.maanden[m]} · ${feest}`, kinderen: [
-          { soort: 'ellips', cx: mx, cy: my, rx: r, ry: r, vulling: p.accent, lijn: null, lijndikte: 0, naam: 'Stip' },
-          tekst(String(d), mx, basis, dagG, p.wit, { gewicht: 700, uitlijning: 'midden', naam: 'Dag' }),
+          { soort: 'ellips', cx: mx, cy: my, rx: r, ry: r, vulling: p.accent, lijn: null, lijndikte: 0, naam: vexel.t('Stip') },
+          tekst(String(d), mx, basis, dagG, p.wit, { gewicht: 700, uitlijning: 'midden', naam: vexel.t('Dag') }),
         ] });
       } else {
         dagen.push(tekst(String(d), mx, basis, dagG, kol >= 5 && w.weekend ? p.accent : p.tekst,
           { gewicht: kol >= 5 && w.weekend ? 600 : 400, uitlijning: 'midden', naam: `${d} ${T.maanden[m]}` }));
       }
     }
-    kinderen.push({ soort: 'groep', naam: 'Dagen', kinderen: dagen });
+    kinderen.push({ soort: 'groep', naam: vexel.t('Dagen'), kinderen: dagen });
     maanden.push({ soort: 'groep', naam: hoofdletter(T.maanden[m]), kinderen });
   }
 
   const kinderen = [
-    tekst(String(j), x0, y0 + titelG * 0.74, titelG, p.accent, { gewicht: 700, naam: 'Jaartal' }),
-    { soort: 'groep', naam: 'Maanden', kinderen: maanden },
+    tekst(String(j), x0, y0 + titelG * 0.74, titelG, p.accent, { gewicht: 700, naam: vexel.t('Jaartal') }),
+    { soort: 'groep', naam: vexel.t('Maanden'), kinderen: maanden },
   ];
   if (metLijst) {
     const kolB = B / lijstKols;
     const datumB = tekstBreedte('30 sep', lijstG, 700) + lijstG * 0.8;
     const lijstBoven = y0 + H - lijstG * 1.55 * lijstRijen;
     const regels = [{ soort: 'pad', subpaden: [{ gesloten: false, punten: [{ x: x0, y: lijstBoven - lijstG * 1.6 }, { x: x0 + B, y: lijstBoven - lijstG * 1.6 }] }],
-      vulling: null, lijn: p.lijn, lijndikte: 0.5, naam: 'Lijn' }];
+      vulling: null, lijn: p.lijn, lijndikte: 0.5, naam: vexel.t('Lijn') }];
     feestLijst.forEach((f, i) => {
       const lx = x0 + Math.floor(i / lijstRijen) * kolB;
       const ly = lijstBoven + (i % lijstRijen) * lijstG * 1.55 + lijstG * 0.8;
       regels.push({ soort: 'groep', naam: f.naam, kinderen: [
-        tekst(`${f.d} ${T.kort[f.m]}`, lx, ly, lijstG, p.accent, { gewicht: 700, naam: 'Datum' }),
-        tekst(f.naam, lx + datumB, ly, lijstG, p.tekst, { gewicht: 400, naam: 'Naam' }),
+        tekst(`${f.d} ${T.kort[f.m]}`, lx, ly, lijstG, p.accent, { gewicht: 700, naam: vexel.t('Datum') }),
+        tekst(f.naam, lx + datumB, ly, lijstG, p.tekst, { gewicht: 400, naam: vexel.t('Naam') }),
       ] });
     });
     kinderen.push({ soort: 'groep', naam: w.taal === 'en' ? 'Public holidays' : 'Feestdagen', kinderen: regels });
   }
   return {
-    vorm: { soort: 'groep', naam: `Jaarkalender ${j}`, kinderen },
+    vorm: { soort: 'groep', naam: vexel.t('Jaarkalender {0}', j), kinderen },
     samenvatting: `${j} in ${kols} × ${rijen} maanden · ${feestLijst.length} feestdagen · dagvakjes van ${nl(naarMm(celB))} × ${nl(naarMm(celH))} mm`,
     melding: `Jaarkalender ${j} gemaakt.`,
   };

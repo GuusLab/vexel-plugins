@@ -4,15 +4,124 @@
 // Eigen werk, MIT-licentie (zie de README van deze repo).
 'use strict';
 
+// De Nederlandse tekst is de sleutel; Vexel vertaalt het venster en de meldingen.
+// Wat in het document of op een canvas komt gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    Cadeaubon: 'Gift voucher',
+    '€ 25': '€25',
+    'Te besteden in onze winkel en webwinkel': 'Redeemable in our shop and online store',
+    '31 december 2027': '31 December 2027',
+    Kortingsbon: 'Coupon',
+    '20% korting': '20% off',
+    'op je volgende aankoop, niet geldig in combinatie met andere acties': 'your next purchase, not valid with any other offer',
+    '30 juni 2027': '30 June 2027',
+    Stempelkaart: 'Loyalty card',
+    'De 10e koffie is gratis': 'Your 10th coffee is free',
+    'Eén stempel per aankoop': 'One stamp per purchase',
+    'Nr.': 'No.',
+    'Bon 150 × 65 mm': 'Voucher 150 × 65 mm',
+    'Strook 210 × 99 mm': 'Slip 210 × 99 mm',
+    'Breed 170 × 80 mm': 'Wide 170 × 80 mm',
+    'A6 148 × 105 mm': 'A6 148 × 105 mm',
+    'Kaartje 85 × 55 mm': 'Card 85 × 55 mm',
+    'Eigen maat': 'Custom size',
+    Klassiek: 'Classic',
+    Modern: 'Modern',
+    Speels: 'Playful',
+    Elegant: 'Elegant',
+    'Rechte rand': 'Straight',
+    Gekarteld: 'Zigzag',
+    Postzegelrand: 'Stamp edge',
+    Soort: 'Type',
+    Stijl: 'Style',
+    Rand: 'Edge',
+    Formaat: 'Size',
+    Breedte: 'Width',
+    Hoogte: 'Height',
+    Titel: 'Title',
+    Waarde: 'Value',
+    Korting: 'Discount',
+    Beloning: 'Reward',
+    Vakjes: 'Stamps',
+    Tekst: 'Text',
+    'Mag leeg': 'Optional',
+    Afzender: 'Business',
+    'Naam van je zaak (mag leeg)': 'Your business name (optional)',
+    'Geldig t/m': 'Valid until',
+    'Geldig t/m {0}': 'Valid until {0}',
+    Voorvoegsel: 'Prefix',
+    'Eerste nr.': 'First no.',
+    Cijfers: 'Digits',
+    Afscheurstrook: 'Tear-off stub',
+    Aantal: 'Quantity',
+    'vel vol': 'full sheet',
+    Snijruimte: 'Spacing',
+    Confetti: 'Confetti',
+    Annuleren: 'Cancel',
+    'Bonnen maken': 'Make Vouchers',
+    Bon: 'Voucher',
+    Bonnen: 'Vouchers',
+    'Bonnen, vel {0}': 'Vouchers, sheet {0}',
+    Kader: 'Frame',
+    'Kader binnen': 'Inner frame',
+    Balk: 'Bar',
+    Hoeken: 'Corners',
+    'Vakje {0}': 'Stamp {0}',
+    Ster: 'Star',
+    Cijfer: 'Number',
+    Stempelvakjes: 'Stamps',
+    Voorwaarden: 'Terms',
+    Perforatie: 'Perforation',
+    Strookvlak: 'Stub background',
+    Strook: 'Stub',
+    Kop: 'Heading',
+    Nummer: 'Number',
+    Invulregel: 'Fill-in line',
+    BEWAARSTROOK: 'COUNTERFOIL',
+    Naam: 'Name',
+    Telefoon: 'Phone',
+    Datum: 'Date',
+    Paraaf: 'Initials',
+    'Dat worden {0} vormen (hooguit 5000) in één keer.': 'That would be {0} shapes in one go (at most 5,000).',
+    'Dat worden {0} punten (hooguit 50 000) in één keer.': 'That would be {0} points in one go (at most 50,000).',
+    'Maak er hooguit {0} tegelijk.': 'Make at most {0} at a time.',
+    'Maak er hooguit {0} tegelijk, of kies een rechte rand.': 'Make at most {0} at a time, or choose a straight edge.',
+    'Dit document is alleen-lezen; je kunt hier niets aan toevoegen.': 'This document is read-only; you cannot add anything here.',
+    'Een bon van {0} × {1} mm past niet op het tekengebied. Kies een kleiner formaat of draai het tekengebied.':
+      'A voucher of {0} × {1} mm does not fit on the artboard. Choose a smaller size or rotate the artboard.',
+    'Vul een titel of waarde in.': 'Enter a title or value.',
+    stempelkaart: 'loyalty card',
+    stempelkaarten: 'loyalty cards',
+    kortingsbon: 'coupon',
+    kortingsbonnen: 'coupons',
+    cadeaubon: 'gift voucher',
+    cadeaubonnen: 'gift vouchers',
+    '{0} {1} van {2} × {3} mm op {4} vellen ({5} per vel, {6} × {7}), nummers {8} t/m {9}.':
+      '{0} {1} of {2} × {3} mm on {4} sheets ({5} per sheet, {6} × {7}), numbers {8} to {9}.',
+    '{0} {1} van {2} × {3} mm, {4} op het vel ({5} × {6} past), nummers {7} t/m {8}.':
+      '{0} {1} of {2} × {3} mm, {4} on the sheet ({5} × {6} fits), numbers {7} to {8}.',
+    'Tip: geef een gekartelde rand minstens 3 mm snijruimte.': 'Tip: give a zigzag or stamp edge at least 3 mm of spacing.',
+    'De volgende vellen komen rechts naast het tekengebied.': 'The next sheets go to the right of the artboard.',
+    '1 bon gemaakt.': '1 voucher made.',
+    '{0} bonnen gemaakt.': '{0} vouchers made.',
+    '{0} bonnen gemaakt op {1} vellen.': '{0} vouchers made on {1} sheets.',
+    'Volgende keer begint de nummering bij {0}.': 'Next time, numbering starts at {0}.',
+    'De bonnen konden niet worden gemaakt.': 'The vouchers could not be made.',
+  },
+});
+
 const STANDAARD = {
   soort: 'cadeau', stijl: 'klassiek', rand: 'recht', formaat: 'bon', b: 150, h: 65,
-  strook: true, aantal: 0, snijruimte: 6, nummer: 1, cijfers: 4, voorvoegsel: 'Nr. ', vakjes: 10, zaad: 7,
+  strook: true, aantal: 0, snijruimte: 6, nummer: 1, cijfers: 4, voorvoegsel: vexel.t('Nr. '), vakjes: 10, zaad: 7,
 };
 const TEKSTEN = {
   cadeau: { titel: 'Cadeaubon', waarde: '€ 25', tekst: 'Te besteden in onze winkel en webwinkel', geldig: '31 december 2027' },
   korting: { titel: 'Kortingsbon', waarde: '20% korting', tekst: 'op je volgende aankoop, niet geldig in combinatie met andere acties', geldig: '30 juni 2027' },
   stempel: { titel: 'Stempelkaart', waarde: 'De 10e koffie is gratis', tekst: 'Eén stempel per aankoop', geldig: '' },
 };
+// voorbeeldteksten die op de bon komen: in de taal van Vexel
+for (const t of Object.values(TEKSTEN)) for (const k of Object.keys(t)) t[k] = vexel.t(t[k]);
 const FORMATEN = {
   bon: { naam: 'Bon 150 × 65 mm', b: 150, h: 65 },
   dl: { naam: 'Strook 210 × 99 mm', b: 210, h: 99 },
@@ -228,23 +337,23 @@ function bonVormen(w, x, y, nr, kleur) {
   const kinderen = [];
   const nummer = w.voorvoegsel + String(nr).padStart(w.cijfers, '0');
 
-  kinderen.push({ soort: 'pad', naam: 'Bon', subpaden: [bonOmtrek(x, y, B, H, w.rand, hoek, inkeep)], vulling: k('achter'), lijn: null });
+  kinderen.push({ soort: 'pad', naam: vexel.t('Bon'), subpaden: [bonOmtrek(x, y, B, H, w.rand, hoek, inkeep)], vulling: k('achter'), lijn: null });
 
   // versiering per stijl
   if (w.stijl === 'klassiek') {
     const i1 = vexel.mm(2.5);
     const i2 = vexel.mm(3.4);
-    kinderen.push({ soort: 'pad', naam: 'Kader', vulling: null, lijn: k('accent'), lijndikte: 0.9, subpaden: [afgerond(x + i1, y + i1, hoofdB - 2 * i1, H - 2 * i1, 1)] });
-    kinderen.push({ soort: 'pad', naam: 'Kader binnen', vulling: null, lijn: k('accent'), lijndikte: 0.35, subpaden: [afgerond(x + i2, y + i2, hoofdB - 2 * i2, H - 2 * i2, 0.6)] });
+    kinderen.push({ soort: 'pad', naam: vexel.t('Kader'), vulling: null, lijn: k('accent'), lijndikte: 0.9, subpaden: [afgerond(x + i1, y + i1, hoofdB - 2 * i1, H - 2 * i1, 1)] });
+    kinderen.push({ soort: 'pad', naam: vexel.t('Kader binnen'), vulling: null, lijn: k('accent'), lijndikte: 0.35, subpaden: [afgerond(x + i2, y + i2, hoofdB - 2 * i2, H - 2 * i2, 0.6)] });
   } else if (w.stijl === 'modern') {
-    kinderen.push({ soort: 'rechthoek', naam: 'Balk', x: r3(x), y: r3(y), b: r3(vexel.mm(3)), h: r3(H), vulling: k('accent'), lijn: null });
+    kinderen.push({ soort: 'rechthoek', naam: vexel.t('Balk'), x: r3(x), y: r3(y), b: r3(vexel.mm(3)), h: r3(H), vulling: k('accent'), lijn: null });
   } else if (w.stijl === 'elegant') {
     const i1 = vexel.mm(3);
-    kinderen.push({ soort: 'pad', naam: 'Kader', vulling: null, lijn: k('accent'), lijndikte: 0.5, subpaden: [afgerond(x + i1, y + i1, hoofdB - 2 * i1, H - 2 * i1, 0)] });
+    kinderen.push({ soort: 'pad', naam: vexel.t('Kader'), vulling: null, lijn: k('accent'), lijndikte: 0.5, subpaden: [afgerond(x + i1, y + i1, hoofdB - 2 * i1, H - 2 * i1, 0)] });
     const hk = vexel.mm(5);
     const hoeken = [[x + i1, y + i1, 1, 1], [x + hoofdB - i1, y + i1, -1, 1], [x + hoofdB - i1, y + H - i1, -1, -1], [x + i1, y + H - i1, 1, -1]];
     kinderen.push({
-      soort: 'pad', naam: 'Hoeken', vulling: null, lijn: k('accent'), lijndikte: 1.2,
+      soort: 'pad', naam: vexel.t('Hoeken'), vulling: null, lijn: k('accent'), lijndikte: 1.2,
       subpaden: hoeken.map(([hx, hy, sx, sy]) => ({ gesloten: false, punten: [{ x: r3(hx + sx * hk), y: r3(hy + sy * 1.6) }, { x: r3(hx + sx * 1.6), y: r3(hy + sy * 1.6) },
           { x: r3(hx + sx * 1.6), y: r3(hy + sy * hk) }] })),
     });
@@ -281,7 +390,7 @@ function bonVormen(w, x, y, nr, kleur) {
         });
       }
     }
-    kinderen.push({ soort: 'groep', naam: 'Confetti', kinderen: stippen });
+    kinderen.push({ soort: 'groep', naam: vexel.t('Confetti'), kinderen: stippen });
   }
 
   // tekst in het hoofddeel
@@ -297,10 +406,10 @@ function bonVormen(w, x, y, nr, kleur) {
   const kopSpatie = w.stijl === 'modern' ? 60 : 220;
   const kopG = Math.min(H * 0.085, pasGrootte(w.titel.toUpperCase(), binnenB * 0.8, 13, 600, kopSpatie));
   let ty = y + p + kopG;
-  tekst('Titel', w.titel.toUpperCase(), ty, kopG, 600, 'accent', { letterafstand: kopSpatie });
+  tekst(vexel.t('Titel'), w.titel.toUpperCase(), ty, kopG, 600, 'accent', { letterafstand: kopSpatie });
   if (w.afzender && !midden) {
     const g = Math.min(kopG * 0.9, pasGrootte(w.afzender, binnenB * 0.45, 9, 600));
-    kinderen.push({ soort: 'tekst', naam: 'Afzender', inhoud: w.afzender, x: r3(x + hoofdB - p), y: r3(ty), grootte: r3(g), gewicht: 600, uitlijning: 'rechts', vulling: k('inkt') });
+    kinderen.push({ soort: 'tekst', naam: vexel.t('Afzender'), inhoud: w.afzender, x: r3(x + hoofdB - p), y: r3(ty), grootte: r3(g), gewicht: 600, uitlijning: 'rechts', vulling: k('inkt') });
   }
 
   if (w.soort === 'stempel') {
@@ -326,20 +435,20 @@ function bonVormen(w, x, y, nr, kleur) {
       const cy = startY + (rij + 0.5) * d;
       const laatste = i === n - 1;
       rondjes.push({
-        soort: 'ellips', naam: `Vakje ${i + 1}`, cx: r3(cx), cy: r3(cy), rx: r3(r), ry: r3(r),
+        soort: 'ellips', naam: vexel.t('Vakje {0}', i + 1), cx: r3(cx), cy: r3(cy), rx: r3(r), ry: r3(r),
         vulling: laatste ? k('accent') : null, lijn: laatste ? null : k('zacht'), lijndikte: 0.8, streep: laatste ? [] : [2.2, 1.6],
       });
-      if (laatste) rondjes.push({ soort: 'pad', naam: 'Ster', subpaden: [ster(cx, cy, r * 0.55)], vulling: k('achter'), lijn: null });
+      if (laatste) rondjes.push({ soort: 'pad', naam: vexel.t('Ster'), subpaden: [ster(cx, cy, r * 0.55)], vulling: k('achter'), lijn: null });
       else {
         rondjes.push({
-          soort: 'tekst', naam: 'Cijfer', inhoud: String(i + 1), x: r3(cx), y: r3(cy + r * 0.32), grootte: r3(r * 0.85), gewicht: 500, uitlijning: 'midden', vulling: k('zacht'),
+          soort: 'tekst', naam: vexel.t('Cijfer'), inhoud: String(i + 1), x: r3(cx), y: r3(cy + r * 0.32), grootte: r3(r * 0.85), gewicht: 500, uitlijning: 'midden', vulling: k('zacht'),
         });
       }
     }
-    kinderen.push({ soort: 'groep', naam: 'Stempelvakjes', kinderen: rondjes });
+    kinderen.push({ soort: 'groep', naam: vexel.t('Stempelvakjes'), kinderen: rondjes });
     ty = startY + rijen * d + H * 0.01;
-    tekst('Beloning', w.waarde, ty + bg, bg, 600, 'inkt');
-    if (w.tekst) tekst('Tekst', w.tekst, ty + bg + g2 * 1.6, g2, 400, 'zacht');
+    tekst(vexel.t('Beloning'), w.waarde, ty + bg, bg, 600, 'inkt');
+    if (w.tekst) tekst(vexel.t('Tekst'), w.tekst, ty + bg + g2 * 1.6, g2, 400, 'zacht');
   } else {
     // de waarde groot, met de tekst eronder midden tussen de titel en de onderste regel
     const waardeG = Math.min(H * 0.34, pasGrootte(w.waarde, binnenB * (midden ? 0.9 : 0.8), 72, 800));
@@ -348,8 +457,8 @@ function bonVormen(w, x, y, nr, kleur) {
     const boven = ty + kopG * 0.5;
     const beneden = y + H - p * 0.85 - Math.min(H * 0.055, 7.5) * 1.6;
     const blokY = boven + Math.max(0, (beneden - boven - blok) / 2);
-    tekst('Waarde', w.waarde, blokY + waardeG * 0.74, waardeG, 800, 'inkt');
-    if (w.tekst) tekst('Tekst', w.tekst, blokY + waardeG * 0.74 + g * 2, g, 400, 'inkt');
+    tekst(vexel.t('Waarde'), w.waarde, blokY + waardeG * 0.74, waardeG, 800, 'inkt');
+    if (w.tekst) tekst(vexel.t('Tekst'), w.tekst, blokY + waardeG * 0.74 + g * 2, g, 400, 'inkt');
   }
 
   // onderste regel: afzender (bij midden), geldig tot en nummer
@@ -357,12 +466,12 @@ function bonVormen(w, x, y, nr, kleur) {
   const onder = y + H - p * 0.85;
   const delen = [];
   if (w.afzender && midden) delen.push(w.afzender);
-  if (w.geldig) delen.push(`Geldig t/m ${w.geldig}`);
+  if (w.geldig) delen.push(vexel.t('Geldig t/m {0}', w.geldig));
   if (!w.strook) delen.push(nummer);
   if (delen.length) {
     const regel = delen.join('   ·   ');
     const g = Math.min(kleinG, pasGrootte(regel, binnenB, kleinG, 400, 40));
-    tekst('Voorwaarden', regel, onder, g, 400, 'zacht', { letterafstand: 40 });
+    tekst(vexel.t('Voorwaarden'), regel, onder, g, 400, 'zacht', { letterafstand: 40 });
   }
 
   // de afscheurstrook
@@ -370,14 +479,14 @@ function bonVormen(w, x, y, nr, kleur) {
     const sx = x + hoofdB;
     const sp = vexel.mm(3.5);
     kinderen.push({
-      soort: 'pad', naam: 'Perforatie', vulling: null, lijn: k('zacht'), lijndikte: 0.6, streep: [1.5, 2.2], lijneinde: 'round',
+      soort: 'pad', naam: vexel.t('Perforatie'), vulling: null, lijn: k('zacht'), lijndikte: 0.6, streep: [1.5, 2.2], lijneinde: 'round',
       subpaden: [{ gesloten: false, punten: [{ x: r3(sx), y: r3(y + vexel.mm(w.rand === 'recht' ? 2.4 : 1.6)) }, { x: r3(sx), y: r3(y + H - vexel.mm(w.rand === 'recht' ? 2.4 : 1.6)) }] }],
     });
     if (w.stijl !== 'klassiek' && w.stijl !== 'speels') {
       // bij een gekartelde of postzegelrand blijft de rand van de strook zichtbaar
       const ri = w.rand === 'recht' ? 0 : vexel.mm(w.rand === 'gekarteld' ? 1.6 : 1.4);
       kinderen.push({
-        soort: 'rechthoek', naam: 'Strookvlak', x: r3(sx + vexel.mm(1.2)), y: r3(y + Math.max(ri, vexel.mm(w.stijl === 'elegant' ? 3 : 0))),
+        soort: 'rechthoek', naam: vexel.t('Strookvlak'), x: r3(sx + vexel.mm(1.2)), y: r3(y + Math.max(ri, vexel.mm(w.stijl === 'elegant' ? 3 : 0))),
         b: r3(strookB - vexel.mm(w.stijl === 'elegant' ? 4.2 : 1.2) - ri), h: r3(H - 2 * Math.max(ri, vexel.mm(w.stijl === 'elegant' ? 3 : 0))),
         vulling: k('vlak'), lijn: null,
       });
@@ -385,24 +494,24 @@ function bonVormen(w, x, y, nr, kleur) {
     const opStrook = w.stijl === 'modern' ? 'opVlak' : 'inkt';
     const scx = sx + strookB / 2;
     const sg = Math.min(H * 0.06, 7);
-    const labelG = Math.min(sg, pasGrootte('BEWAARSTROOK', strookB - 2 * sp, sg, 600, 120));
+    const labelG = Math.min(sg, pasGrootte(vexel.t('BEWAARSTROOK'), strookB - 2 * sp, sg, 600, 120));
     const strook = [
-      { soort: 'tekst', naam: 'Kop', inhoud: 'BEWAARSTROOK', x: r3(scx), y: r3(y + p + labelG), grootte: r3(labelG), gewicht: 600, letterafstand: 120, uitlijning: 'midden',
+      { soort: 'tekst', naam: vexel.t('Kop'), inhoud: vexel.t('BEWAARSTROOK'), x: r3(scx), y: r3(y + p + labelG), grootte: r3(labelG), gewicht: 600, letterafstand: 120, uitlijning: 'midden',
           vulling: k(w.stijl === 'modern' ? 'opVlak' : 'accent') },
-      { soort: 'tekst', naam: 'Nummer', inhoud: nummer, x: r3(scx), y: r3(y + p + labelG + H * 0.16), grootte: r3(Math.min(H * 0.11, pasGrootte(nummer, strookB - 2 * sp, 14, 700))),
+      { soort: 'tekst', naam: vexel.t('Nummer'), inhoud: nummer, x: r3(scx), y: r3(y + p + labelG + H * 0.16), grootte: r3(Math.min(H * 0.11, pasGrootte(nummer, strookB - 2 * sp, 14, 700))),
           gewicht: 700, uitlijning: 'midden', vulling: k(opStrook) },
     ];
     // invulregels
-    const velden = w.soort === 'stempel' ? ['Naam', 'Telefoon'] : ['Datum', 'Paraaf'];
+    const velden = w.soort === 'stempel' ? ['Naam', 'Telefoon'].map((v) => vexel.t(v)) : ['Datum', 'Paraaf'].map((v) => vexel.t(v));
     velden.forEach((v, i) => {
       const ly = y + H - p - (velden.length - 1 - i) * H * 0.17;
       strook.push({ soort: 'tekst', naam: v, inhoud: v, x: r3(sx + sp), y: r3(ly - 3), grootte: r3(sg * 0.85), vulling: k(w.stijl === 'modern' ? 'opVlak' : 'zacht') });
-      strook.push({ soort: 'pad', naam: 'Invulregel', subpaden: [{ gesloten: false, punten: [{ x: r3(sx + sp), y: r3(ly) }, { x: r3(sx + strookB - sp), y: r3(ly) }] }], vulling: null,
+      strook.push({ soort: 'pad', naam: vexel.t('Invulregel'), subpaden: [{ gesloten: false, punten: [{ x: r3(sx + sp), y: r3(ly) }, { x: r3(sx + strookB - sp), y: r3(ly) }] }], vulling: null,
           lijn: k(w.stijl === 'modern' ? 'opVlak' : 'zacht'), lijndikte: 0.4 });
     });
-    kinderen.push({ soort: 'groep', naam: 'Strook', kinderen: strook });
+    kinderen.push({ soort: 'groep', naam: vexel.t('Strook'), kinderen: strook });
   }
-  return { soort: 'groep', naam: `${w.titel || 'Bon'} ${nummer}`.trim().slice(0, 100), kinderen };
+  return { soort: 'groep', naam: `${w.titel || vexel.t('Bon')} ${nummer}`.trim().slice(0, 100), kinderen };
 }
 
 // ---- het vel --------------------------------------------------------------------
@@ -439,7 +548,7 @@ function alleVormen(w, tg, kleur) {
       const dx = v * (tg.b + vexel.mm(20));
       bonnen.push(bonVormen(w, x0 + dx + k * (ind.B + ind.gat), y0 + r * (ind.H + ind.gat), w.nummer + n, kleur));
     }
-    vellen.push({ soort: 'groep', naam: ind.vellen > 1 ? `Bonnen, vel ${v + 1}` : 'Bonnen', kinderen: bonnen });
+    vellen.push({ soort: 'groep', naam: ind.vellen > 1 ? vexel.t('Bonnen, vel {0}', v + 1) : vexel.t('Bonnen'), kinderen: bonnen });
   }
   return { ind, vormen: vellen };
 }
@@ -457,12 +566,13 @@ function telVormen(vormen) {
   return [n, p];
 }
 
-/** Een Nederlandse melding als het te veel wordt voor één keer, anders null. */
+/** Een melding als het te veel wordt voor één keer, anders null. */
 function teVeel(n, p, aantal) {
   if (n <= 5000 && p <= 50000) return null;
   const maxAantal = Math.max(1, Math.floor(aantal * Math.min(5000 / n, 50000 / p)));
-  return `Dat worden ${n > 5000 ? `${n} vormen (hooguit 5000)` : `${p} punten (hooguit 50 000)`} in één keer. `
-    + `Maak er hooguit ${maxAantal} tegelijk${p > 50000 ? ', of kies een rechte rand' : ''}.`;
+  const wat = n > 5000 ? vexel.t('Dat worden {0} vormen (hooguit 5000) in één keer.', n) : vexel.t('Dat worden {0} punten (hooguit 50 000) in één keer.', p);
+  const raad = p > 50000 ? vexel.t('Maak er hooguit {0} tegelijk, of kies een rechte rand.', maxAantal) : vexel.t('Maak er hooguit {0} tegelijk.', maxAantal);
+  return `${wat} ${raad}`;
 }
 
 // ---- voorvertoning: de vormen op een canvas -----------------------------------------
@@ -573,7 +683,7 @@ function vinkje(tekst, aan) {
   vak.checked = Boolean(aan);
   return { vak, el: maak('label', { stijl: { display: 'flex', alignItems: 'center', gap: '5px', whiteSpace: 'nowrap', height: '26px' } }, vak, tekst) };
 }
-const getal = (n, c = 0) => n.toLocaleString('nl-NL', { maximumFractionDigits: c });
+const getal = (n, c = 0) => n.toLocaleString(vexel.locale, { maximumFractionDigits: c });
 
 // ---- het venster --------------------------------------------------------------------
 
@@ -611,7 +721,8 @@ async function toonVenster() {
   const zaadVak = metLabel('Confetti', zaad);
 
   const doek = maak('canvas', { 'aria-hidden': 'true', stijl: { width: '100%', height: '178px' } });
-  const samenvatting = maak('p', { klasse: 'uitleg', 'aria-live': 'polite', stijl: { margin: '0', minHeight: '2.9em' } });
+  // het voorvoegsel is van de gebruiker, dus deze regel gaat zelf door vexel.t()
+  const samenvatting = maak('p', { klasse: 'uitleg', 'data-niet-vertalen': '', 'aria-live': 'polite', stijl: { margin: '0', minHeight: '2.9em' } });
   const maakKnop = maak('button', { klasse: 'knop primair', type: 'submit', tekst: 'Bonnen maken' });
   const annuleer = maak('button', { klasse: 'knop', type: 'button', tekst: 'Annuleren', bijClick: () => vexel.sluit() });
 
@@ -731,25 +842,30 @@ async function toonVenster() {
     let tekst;
     let fout = false;
     if (doc.alleenLezen) {
-      tekst = 'Dit document is alleen-lezen; je kunt hier niets aan toevoegen.';
+      tekst = vexel.t('Dit document is alleen-lezen; je kunt hier niets aan toevoegen.');
       fout = true;
     } else if (!ind.perVel) {
-      tekst = `Een bon van ${getal(w.b)} × ${getal(w.h)} mm past niet op het tekengebied. Kies een kleiner formaat of draai het tekengebied.`;
+      tekst = vexel.t('Een bon van {0} × {1} mm past niet op het tekengebied. Kies een kleiner formaat of draai het tekengebied.', getal(w.b), getal(w.h));
       fout = true;
     } else if (teVeel(...telVormen([bon]).map((x) => x * ind.aantal), ind.aantal)) {
       tekst = teVeel(...telVormen([bon]).map((x) => x * ind.aantal), ind.aantal);
       fout = true;
     } else if (!w.titel && !w.waarde) {
-      tekst = 'Vul een titel of waarde in.';
+      tekst = vexel.t('Vul een titel of waarde in.');
       fout = true;
     } else {
       const n = ind.aantal;
       const namen = { stempel: ['stempelkaart', 'stempelkaarten'], korting: ['kortingsbon', 'kortingsbonnen'], cadeau: ['cadeaubon', 'cadeaubonnen'] };
-      tekst = `${n} ${namen[w.soort][n === 1 ? 0 : 1]} van ${getal(w.b)} × ${getal(w.h)} mm`;
-      tekst += ind.vellen > 1 ? ` op ${ind.vellen} vellen (${ind.perVel} per vel, ${ind.kol} × ${ind.rij})` : `, ${Math.min(n, ind.perVel)} op het vel (${ind.kol} × ${ind.rij} past)`;
-      tekst += `, nummers ${w.voorvoegsel}${String(w.nummer).padStart(w.cijfers, '0')} t/m ${String(w.nummer + n - 1).padStart(w.cijfers, '0')}.`;
-      if (w.snijruimte < 3 && w.rand !== 'recht') tekst += ' Tip: geef een gekartelde rand minstens 3 mm snijruimte.';
-      if (ind.vellen > 1) tekst += ' De volgende vellen komen rechts naast het tekengebied.';
+      const naam = vexel.t(namen[w.soort][n === 1 ? 0 : 1]);
+      const van = w.voorvoegsel + String(w.nummer).padStart(w.cijfers, '0');
+      const tot = String(w.nummer + n - 1).padStart(w.cijfers, '0');
+      tekst = ind.vellen > 1
+        ? vexel.t('{0} {1} van {2} × {3} mm op {4} vellen ({5} per vel, {6} × {7}), nummers {8} t/m {9}.',
+          n, naam, getal(w.b), getal(w.h), ind.vellen, ind.perVel, ind.kol, ind.rij, van, tot)
+        : vexel.t('{0} {1} van {2} × {3} mm, {4} op het vel ({5} × {6} past), nummers {7} t/m {8}.',
+          n, naam, getal(w.b), getal(w.h), Math.min(n, ind.perVel), ind.kol, ind.rij, van, tot);
+      if (w.snijruimte < 3 && w.rand !== 'recht') tekst += ' ' + vexel.t('Tip: geef een gekartelde rand minstens 3 mm snijruimte.');
+      if (ind.vellen > 1) tekst += ' ' + vexel.t('De volgende vellen komen rechts naast het tekengebied.');
     }
     samenvatting.textContent = tekst;
     samenvatting.classList.toggle('fout', fout);

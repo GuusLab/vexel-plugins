@@ -62,3 +62,15 @@ instellingen.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Leaflet Layout divides the artboard for a folded leaflet, with fold lines, fold
+marks and named panels. Choose a **Fold type** (single fold, tri-fold, zigzag,
+cross fold or gate fold) and the **Side** you are designing, set the number of
+**Panels** or the **Flap reduction** where it applies, and click **Make
+Layout**. The panels and fold lines are guides in their own groups: hide or
+delete them before printing.
+
+Permission: *change the document* (`document.schrijven`), to draw the layout.
+The plugin does not read your selection and stores only its own settings.

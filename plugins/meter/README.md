@@ -59,3 +59,17 @@ instellingen.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Makes progress rings, half gauges with a needle and progress bars from a simple
+list.
+
+Choose **Plugins › Make Gauge or Progress…**, pick the **Type** and type one value
+per line, such as `Customer satisfaction: 86`, `Delivered: 94%` or `Tasks: 18/24`
+(`18 of 24` works too). Set the **Minimum**, **Maximum** and **Unit**, the size and
+the colours, and click **Make**. Everything is placed in the centre of the
+artboard, with one group per line, and scaled down if it does not fit.
+Numbers may use a decimal point or comma; `1,234` is read as a thousand.
+
+Permission: change the document (to draw the gauges). Your selection is not read.

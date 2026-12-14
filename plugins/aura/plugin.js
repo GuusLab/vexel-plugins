@@ -3,6 +3,46 @@
 // vormen met een lage dekking, zodat de rand zacht wordt en de kleuren in elkaar overlopen.
 'use strict';
 
+// De Nederlandse tekst in de code is de sleutel; Vexel vertaalt het venster en de
+// meldingen. Wat in het document of op een canvas komt, gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    'Eigen kleuren': 'Custom colours',
+    'Kleur {0}': 'Colour {0}',
+    'Variant (zaadje)': 'Variant (seed)',
+    Annuleren: 'Cancel',
+    'Dit document is alleen-lezen: maak een kopie om hierin te tekenen.': 'This document is read-only: make a copy to draw in it.',
+    'Dat is te veel in één keer ({0} vormen, {1} punten). Kies minder of grotere elementen.':
+    'That is too much at once ({0} shapes, {1} points). Choose fewer or larger elements.',
+    'Dat lukte niet. Probeer het nog eens.': 'That did not work. Please try again.',
+    Zonsondergang: 'Sunset',
+    Lagune: 'Lagoon',
+    Perzik: 'Peach',
+    Nacht: 'Night',
+    Noorderlicht: 'Northern lights',
+    'Mint en citroen': 'Mint and lemon',
+    Achtergrond: 'Background',
+    'Laag {0}': 'Layer {0}',
+    'Vlek {0}': 'Patch {0}',
+    'Nieuwe aura': 'New Aura',
+    '{0} lagen': '{0} layers',
+    Afloop: 'Bleed',
+    'Aura maken': 'Make Aura',
+    Vlekken: 'Patches',
+    Aantal: 'Count',
+    Grootte: 'Size',
+    Zachtheid: 'Softness',
+    Intensiteit: 'Intensity',
+    Kleur: 'Colour',
+    Palet: 'Palette',
+    'Vlak · vlekken': 'Base · patches',
+    'Meer lagen geeft een zachtere rand, maar een zwaarder bestand.': 'More layers give a softer edge but a heavier file.',
+    'Dat zijn te veel punten voor één keer: kies minder vlekken of minder lagen.': 'That is too many points at once: choose fewer patches or fewer layers.',
+    '{0} vlekken van {1} lagen, tot in de afloop.': '{0} patches of {1} layers, into the bleed.',
+    'Aura gemaakt: {0} vlekken.': 'Aura made: {0} patches.',
+  },
+});
+
 // ---- algemene hulpjes -------------------------------------------------------
 
 function maak(tag, opties = {}, ...kinderen) {
@@ -23,7 +63,7 @@ const leesGetal = (veld, terugval) => {
   return Number.isFinite(n) ? n : terugval;
 };
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
-const getal = (n, cijfers = 1) => n.toLocaleString('nl-NL', { maximumFractionDigits: cijfers });
+const getal = (n, cijfers = 1) => n.toLocaleString(vexel.locale, { maximumFractionDigits: cijfers });
 const css = (naam, terugval) => getComputedStyle(document.documentElement).getPropertyValue(naam).trim() || terugval;
 const PT_NAAR_MM = 25.4 / 72;
 
@@ -630,7 +670,7 @@ function bouwAura(w, vak, cmyk) {
   const dekking = begrens(1 - Math.pow(1 - doel, 1 / lagen), 0.01, 1);
   const korte = Math.min(vak.b, vak.h);
   const kleuren = w.kleuren.slice(1);
-  const kinderen = [{ soort: 'rechthoek', naam: 'Achtergrond', x: vak.x, y: vak.y, b: vak.b, h: vak.h, vulling: kleurVoor(w.kleuren[0], cmyk), lijn: null, lijndikte: 0 }];
+  const kinderen = [{ soort: 'rechthoek', naam: vexel.t('Achtergrond'), x: vak.x, y: vak.y, b: vak.b, h: vak.h, vulling: kleurVoor(w.kleuren[0], cmyk), lijn: null, lijndikte: 0 }];
   let punten = 0;
   const startKleur = Math.floor(r() * kleuren.length);
   middens(r, w.vlekken, vak).forEach((m, i) => {
@@ -653,9 +693,9 @@ function bouwAura(w, vak, cmyk) {
         sp = { gesloten: true, punten: veelhoek };
       }
       punten += sp.punten.length;
-      laagVormen.push({ soort: 'pad', naam: `Laag ${l + 1}`, subpaden: [sp], vulling: kleurVoor(hex, cmyk), lijn: null, lijndikte: 0, dekking });
+      laagVormen.push({ soort: 'pad', naam: vexel.t('Laag {0}', l + 1), subpaden: [sp], vulling: kleurVoor(hex, cmyk), lijn: null, lijndikte: 0, dekking });
     }
-    if (laagVormen.length) kinderen.push({ soort: 'groep', naam: `Vlek ${i + 1}`, kinderen: laagVormen });
+    if (laagVormen.length) kinderen.push({ soort: 'groep', naam: vexel.t('Vlek {0}', i + 1), kinderen: laagVormen });
   });
   return { vormen: [{ soort: 'groep', naam: 'Aura', kinderen }], punten, lagen: lagen * w.vlekken };
 }

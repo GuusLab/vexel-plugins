@@ -2,6 +2,105 @@
 // Eigen werk, MIT-licentie (zie de README van deze repo).
 'use strict';
 
+// De Nederlandse tekst in de code is de sleutel; Vexel vertaalt het venster en
+// de meldingen. Wat niet in het venster komt (namen van vormen) gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    Stijl: 'Style',
+    Klassiek: 'Classic',
+    Modern: 'Modern',
+    Speels: 'Playful',
+    Sportief: 'Sporty',
+    Formaat: 'Size',
+    Tekengebied: 'Artboard',
+    'A4 liggend': 'A4 landscape',
+    'A4 staand': 'A4 portrait',
+    'A5 liggend': 'A5 landscape',
+    'A5 staand': 'A5 portrait',
+    Kleur: 'Colour',
+    Marineblauw: 'Navy',
+    Bordeaux: 'Burgundy',
+    Groen: 'Green',
+    Paars: 'Purple',
+    'Zwart en zilver': 'Black and silver',
+    Titel: 'Title',
+    Aanhef: 'Intro line',
+    Naam: 'Name',
+    'Plaats en datum': 'Place and date',
+    'Plaats, datum': 'Place, date',
+    Tekst: 'Text',
+    Handtekeningen: 'Signatures',
+    Geen: 'None',
+    'Eén': 'One',
+    Twee: 'Two',
+    Zegel: 'Seal',
+    Zegeltekst: 'Seal text',
+    'Jaartal of letters': 'Year or letters',
+    'Confetti (zaadje)': 'Confetti (seed)',
+    'Naam 1': 'Name 1',
+    'Naam 2': 'Name 2',
+    Functie: 'Role',
+    'Functie 1': 'Role 1',
+    'Functie 2': 'Role 2',
+    'Oorkonde maken': 'Make Certificate',
+    Annuleren: 'Cancel',
+    Oorkonde: 'Certificate',
+    'uitgereikt aan': 'presented to',
+    'Sanne de Vries': 'Sarah Davies',
+    'voor het met veel inzet en succes afronden van de cursus Typografie in de praktijk.':
+      'for completing the course Typography in Practice with great dedication and success.',
+    'J. Jansen': 'J. Jones',
+    'M. Bakker': 'M. Baker',
+    Docent: 'Teacher',
+    Directeur: 'Director',
+    'Utrecht, {0}': 'London, {0}',
+    'Vult het tekengebied precies.': 'Fills the artboard exactly.',
+    'Groter dan het tekengebied: zet dat op {0} × {1} mm.': 'Larger than the artboard: set the artboard to {0} × {1} mm.',
+    'Komt in het midden van het tekengebied.': 'Goes in the centre of the artboard.',
+    'Vul minstens een titel of een naam in.': 'Enter at least a title or a name.',
+    'Dit document is alleen-lezen; je kunt hier geen oorkonde maken.':
+      "This document is read-only; you can't make a certificate here.",
+    'Dit document is alleen-lezen.': 'This document is read-only.',
+    'Oorkonde gemaakt.': 'Certificate made.',
+    'Oorkonde gemaakt; hij is groter dan het tekengebied.': 'Certificate made; it is larger than the artboard.',
+    'De oorkonde kon niet worden gemaakt.': 'The certificate could not be made.',
+    'Oorkonde · {0} · {1}': 'Certificate · {0} · {1}',
+    'zonder naam': 'no name',
+    Rand: 'Border',
+    Buitenlijn: 'Outer line',
+    Binnenlijn: 'Inner line',
+    'Fijne lijn': 'Fine line',
+    'Guillochéband': 'Guilloche band',
+    Hoekschijven: 'Corner discs',
+    Hoekrozetten: 'Corner rosettes',
+    Hoekharten: 'Corner centres',
+    Kleurbalk: 'Colour bar',
+    Accentlijn: 'Accent line',
+    Lijst: 'Frame',
+    'Bolletjes {0}': 'Dots {0}',
+    'Confetti {0}': 'Confetti {0}',
+    Strepen: 'Stripes',
+    'Strepen licht': 'Light stripes',
+    Linten: 'Ribbons',
+    Lint: 'Ribbon',
+    Kartelrand: 'Scalloped edge',
+    Ring: 'Ring',
+    'Guilloché': 'Guilloche',
+    Hart: 'Centre',
+    Buitenring: 'Outer ring',
+    Stippen: 'Dots',
+    Schijf: 'Disc',
+    Ster: 'Star',
+    Takken: 'Branches',
+    Laurier: 'Laurel',
+    Medaille: 'Medal',
+    'Lijn onder de naam': 'Line below the name',
+    Ruitje: 'Diamond',
+    Lijn: 'Line',
+    'Handtekening {0}': 'Signature {0}',
+  },
+});
+
 // ---- kleine hulpjes (venster, getallen, kleuren, toeval) ---------------------
 
 const PT = vexel.mm(1);
@@ -56,8 +155,8 @@ const leesGetal = (veld, terugval) => {
   return String(veld.value).trim() !== '' && Number.isFinite(n) ? n : terugval;
 };
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
-const mmTekst = (n, dec = 1) => (Math.abs(n) < 0.005 ? 0 : n).toLocaleString('nl-NL', { maximumFractionDigits: dec });
-const getalTekst = (n) => n.toLocaleString('nl-NL');
+const mmTekst = (n, dec = 1) => (Math.abs(n) < 0.005 ? 0 : n).toLocaleString(vexel.locale, { maximumFractionDigits: dec });
+const getalTekst = (n) => n.toLocaleString(vexel.locale);
 const themaKleur = (naam, terugval) => getComputedStyle(document.documentElement).getPropertyValue(naam).trim() || terugval;
 
 /** Een kleur voor het document: CMYK in een CMYK-document, anders hex. */
@@ -283,9 +382,9 @@ function randKlassiek(B, H, k) {
     draden.push({ gesloten: true, punten });
   }
   const kaders = [
-    { soort: 'rechthoek', naam: 'Buitenlijn', x: m - 1.5, y: m - 1.5, b: B - 2 * m + 3, h: H - 2 * m + 3, vulling: null, lijn: k.hoofd, lijndikte: 1.6 },
-    { soort: 'rechthoek', naam: 'Binnenlijn', x: m + bw + 1.5, y: m + bw + 1.5, b: B - 2 * (m + bw) - 3, h: H - 2 * (m + bw) - 3, vulling: null, lijn: k.hoofd, lijndikte: 0.8 },
-    { soort: 'rechthoek', naam: 'Fijne lijn', x: m + bw + 6, y: m + bw + 6, b: B - 2 * (m + bw) - 12, h: H - 2 * (m + bw) - 12, vulling: null, lijn: k.bij, lijndikte: 0.5 },
+    { soort: 'rechthoek', naam: vexel.t('Buitenlijn'), x: m - 1.5, y: m - 1.5, b: B - 2 * m + 3, h: H - 2 * m + 3, vulling: null, lijn: k.hoofd, lijndikte: 1.6 },
+    { soort: 'rechthoek', naam: vexel.t('Binnenlijn'), x: m + bw + 1.5, y: m + bw + 1.5, b: B - 2 * (m + bw) - 3, h: H - 2 * (m + bw) - 3, vulling: null, lijn: k.hoofd, lijndikte: 0.8 },
+    { soort: 'rechthoek', naam: vexel.t('Fijne lijn'), x: m + bw + 6, y: m + bw + 6, b: B - 2 * (m + bw) - 12, h: H - 2 * (m + bw) - 12, vulling: null, lijn: k.bij, lijndikte: 0.5 },
   ];
   // rozetjes in de hoeken van de fijne lijn
   const rz = bw * 0.75;
@@ -293,12 +392,12 @@ function randKlassiek(B, H, k) {
   const schijven = hoeken.map(([cx, cy]) => cirkel(cx, cy, rz * 1.02));
   const rozetten = hoeken.map(([cx, cy]) => spiro(cx, cy, rz, 8, 3, 0.9, 600));
   const harten = hoeken.map(([cx, cy]) => cirkel(cx, cy, rz * 0.16));
-  return { soort: 'groep', naam: 'Rand', kinderen: [
-    { soort: 'pad', naam: 'Guillochéband', subpaden: draden, vulling: null, lijn: k.bij, lijndikte: 0.45 },
+  return { soort: 'groep', naam: vexel.t('Rand'), kinderen: [
+    { soort: 'pad', naam: vexel.t('Guillochéband'), subpaden: draden, vulling: null, lijn: k.bij, lijndikte: 0.45 },
     ...kaders,
-    { soort: 'pad', naam: 'Hoekschijven', subpaden: schijven, vulling: k.papier, lijn: k.hoofd, lijndikte: 0.8 },
-    { soort: 'pad', naam: 'Hoekrozetten', subpaden: rozetten, vulling: null, lijn: k.hoofd, lijndikte: 0.4 },
-    { soort: 'pad', naam: 'Hoekharten', subpaden: harten, vulling: k.bij, lijn: null },
+    { soort: 'pad', naam: vexel.t('Hoekschijven'), subpaden: schijven, vulling: k.papier, lijn: k.hoofd, lijndikte: 0.8 },
+    { soort: 'pad', naam: vexel.t('Hoekrozetten'), subpaden: rozetten, vulling: null, lijn: k.hoofd, lijndikte: 0.4 },
+    { soort: 'pad', naam: vexel.t('Hoekharten'), subpaden: harten, vulling: k.bij, lijn: null },
   ], binnen: m + bw + 14 };
 }
 
@@ -306,10 +405,10 @@ function randKlassiek(B, H, k) {
 function randModern(B, H, k) {
   const m = Math.min(B, H) * 0.05;
   const balk = B * 0.075;
-  return { soort: 'groep', naam: 'Rand', kinderen: [
-    { soort: 'rechthoek', naam: 'Kleurbalk', x: 0, y: 0, b: balk, h: H, vulling: k.hoofd, lijn: null },
-    { soort: 'rechthoek', naam: 'Accentlijn', x: balk + 3, y: 0, b: 2.5, h: H, vulling: k.bij, lijn: null },
-    { soort: 'rechthoek', naam: 'Lijst', x: balk + m, y: m, b: B - balk - 2 * m, h: H - 2 * m, vulling: null, lijn: k.hoofd, lijndikte: 0.6 },
+  return { soort: 'groep', naam: vexel.t('Rand'), kinderen: [
+    { soort: 'rechthoek', naam: vexel.t('Kleurbalk'), x: 0, y: 0, b: balk, h: H, vulling: k.hoofd, lijn: null },
+    { soort: 'rechthoek', naam: vexel.t('Accentlijn'), x: balk + 3, y: 0, b: 2.5, h: H, vulling: k.bij, lijn: null },
+    { soort: 'rechthoek', naam: vexel.t('Lijst'), x: balk + m, y: m, b: B - balk - 2 * m, h: H - 2 * m, vulling: null, lijn: k.hoofd, lijndikte: 0.6 },
   ], binnen: m + 16, links: balk + m + 16 };
 }
 
@@ -350,11 +449,11 @@ function randSpeels(B, H, k, zaad) {
     }
   }
   const kinderen = [];
-  perKleur.forEach((lijst, i) => kinderen.push({ soort: 'pad', naam: `Bolletjes ${i + 1}`, subpaden: lijst, vulling: k.speels[i], lijn: null }));
-  confetti.forEach((lijst, i) => { if (lijst.length) kinderen.push({ soort: 'pad', naam: `Confetti ${i + 1}`, subpaden: lijst, vulling: k.speels[i], lijn: null }); });
-  kinderen.push({ soort: 'rechthoek', naam: 'Binnenlijn', x: m + r * 2.2, y: m + r * 2.2, b: B - 2 * (m + r * 2.2), h: H - 2 * (m + r * 2.2),
+  perKleur.forEach((lijst, i) => kinderen.push({ soort: 'pad', naam: vexel.t('Bolletjes {0}', i + 1), subpaden: lijst, vulling: k.speels[i], lijn: null }));
+  confetti.forEach((lijst, i) => { if (lijst.length) kinderen.push({ soort: 'pad', naam: vexel.t('Confetti {0}', i + 1), subpaden: lijst, vulling: k.speels[i], lijn: null }); });
+  kinderen.push({ soort: 'rechthoek', naam: vexel.t('Binnenlijn'), x: m + r * 2.2, y: m + r * 2.2, b: B - 2 * (m + r * 2.2), h: H - 2 * (m + r * 2.2),
     vulling: null, lijn: k.hoofd, lijndikte: 1.2, streep: [0.1, 4], lijneinde: 'round' });
-  return { soort: 'groep', naam: 'Rand', kinderen, binnen: m + r * 2.2 + 12 };
+  return { soort: 'groep', naam: vexel.t('Rand'), kinderen, binnen: m + r * 2.2 + 12 };
 }
 
 /** Sportief: een stevige lijst met schuine strepen in twee hoeken. */
@@ -370,11 +469,11 @@ function randSportief(B, H, k) {
     doel.push({ gesloten: true, punten: [pt2(c1, 0), pt2(c2, 0), pt2(0, c2), pt2(0, c1)] });
     doel.push({ gesloten: true, punten: [pt2(B - c1, H), pt2(B - c2, H), pt2(B, H - c2), pt2(B, H - c1)] });
   }
-  return { soort: 'groep', naam: 'Rand', kinderen: [
-    { soort: 'pad', naam: 'Strepen', subpaden: strepen[0], vulling: k.hoofd, lijn: null },
-    { soort: 'pad', naam: 'Strepen licht', subpaden: strepen[1], vulling: k.bij, lijn: null },
-    { soort: 'rechthoek', naam: 'Lijst', x: m, y: m, b: B - 2 * m, h: H - 2 * m, vulling: null, lijn: k.hoofd, lijndikte: 5 },
-    { soort: 'rechthoek', naam: 'Binnenlijn', x: m + 7, y: m + 7, b: B - 2 * m - 14, h: H - 2 * m - 14, vulling: null, lijn: k.bij, lijndikte: 1.2 },
+  return { soort: 'groep', naam: vexel.t('Rand'), kinderen: [
+    { soort: 'pad', naam: vexel.t('Strepen'), subpaden: strepen[0], vulling: k.hoofd, lijn: null },
+    { soort: 'pad', naam: vexel.t('Strepen licht'), subpaden: strepen[1], vulling: k.bij, lijn: null },
+    { soort: 'rechthoek', naam: vexel.t('Lijst'), x: m, y: m, b: B - 2 * m, h: H - 2 * m, vulling: null, lijn: k.hoofd, lijndikte: 5 },
+    { soort: 'rechthoek', naam: vexel.t('Binnenlijn'), x: m + 7, y: m + 7, b: B - 2 * m - 14, h: H - 2 * m - 14, vulling: null, lijn: k.bij, lijndikte: 1.2 },
   ], binnen: m + 22 };
 }
 
@@ -382,37 +481,37 @@ function randSportief(B, H, k) {
 
 function zegel(stijl, cx, cy, R, tekst, k) {
   const kinderen = [];
-  const tekstVorm = (kleur, g = R * 0.3, gewicht = 800) => ({ soort: 'tekst', naam: 'Zegeltekst', x: rond(cx), y: rond(cy + g * 0.36), inhoud: tekst || '★',
+  const tekstVorm = (kleur, g = R * 0.3, gewicht = 800) => ({ soort: 'tekst', naam: vexel.t('Zegeltekst'), x: rond(cx), y: rond(cy + g * 0.36), inhoud: tekst || '★',
     grootte: rond(Math.min(g, R * 1.15 / Math.max(2, (tekst || '★').length) * 1.6)), gewicht, uitlijning: 'midden', letterafstand: 40, vulling: kleur });
   if (stijl === 'klassiek') {
     // linten
     const lint = (zijde) => ({ gesloten: true, punten: [pt2(cx + zijde * R * 0.25, cy + R * 0.3), pt2(cx + zijde * R * 0.8, cy + R * 1.55),
       pt2(cx + zijde * R * 0.5, cy + R * 1.38), pt2(cx + zijde * R * 0.36, cy + R * 1.7), pt2(cx - zijde * R * 0.12, cy + R * 0.5)] });
-    kinderen.push({ soort: 'pad', naam: 'Linten', subpaden: [lint(-1), lint(1)], vulling: k.hoofd, lijn: null });
-    kinderen.push({ soort: 'pad', naam: 'Kartelrand', subpaden: [polair(cx, cy, 480, (a) => R * (1 + 0.05 * Math.sin(40 * a)))], vulling: k.bij, lijn: null });
-    kinderen.push({ soort: 'pad', naam: 'Ring', subpaden: [cirkel(cx, cy, R * 0.84)], vulling: null, lijn: k.hoofd, lijndikte: 0.8 });
-    kinderen.push({ soort: 'pad', naam: 'Guilloché', subpaden: [spiro(cx, cy, R * 0.8, 17, 7, 0.85, 1600)], vulling: null, lijn: k.hoofd, lijndikte: 0.3 });
-    kinderen.push({ soort: 'pad', naam: 'Hart', subpaden: [cirkel(cx, cy, R * 0.36)], vulling: k.hoofd, lijn: k.bij, lijndikte: 0.8 });
+    kinderen.push({ soort: 'pad', naam: vexel.t('Linten'), subpaden: [lint(-1), lint(1)], vulling: k.hoofd, lijn: null });
+    kinderen.push({ soort: 'pad', naam: vexel.t('Kartelrand'), subpaden: [polair(cx, cy, 480, (a) => R * (1 + 0.05 * Math.sin(40 * a)))], vulling: k.bij, lijn: null });
+    kinderen.push({ soort: 'pad', naam: vexel.t('Ring'), subpaden: [cirkel(cx, cy, R * 0.84)], vulling: null, lijn: k.hoofd, lijndikte: 0.8 });
+    kinderen.push({ soort: 'pad', naam: vexel.t('Guilloché'), subpaden: [spiro(cx, cy, R * 0.8, 17, 7, 0.85, 1600)], vulling: null, lijn: k.hoofd, lijndikte: 0.3 });
+    kinderen.push({ soort: 'pad', naam: vexel.t('Hart'), subpaden: [cirkel(cx, cy, R * 0.36)], vulling: k.hoofd, lijn: k.bij, lijndikte: 0.8 });
     kinderen.push(tekstVorm(k.papier, R * 0.24));
   } else if (stijl === 'modern') {
-    kinderen.push({ soort: 'pad', naam: 'Buitenring', subpaden: [cirkel(cx, cy, R)], vulling: null, lijn: k.hoofd, lijndikte: 1.4 });
+    kinderen.push({ soort: 'pad', naam: vexel.t('Buitenring'), subpaden: [cirkel(cx, cy, R)], vulling: null, lijn: k.hoofd, lijndikte: 1.4 });
     const stippen = [];
     for (let i = 0; i < 48; i++) {
       const a = i / 48 * Math.PI * 2;
       stippen.push(cirkel(cx + Math.cos(a) * R * 0.86, cy + Math.sin(a) * R * 0.86, R * 0.028));
     }
-    kinderen.push({ soort: 'pad', naam: 'Stippen', subpaden: stippen, vulling: k.bij, lijn: null });
-    kinderen.push({ soort: 'pad', naam: 'Schijf', subpaden: [cirkel(cx, cy, R * 0.7)], vulling: k.hoofd, lijn: null });
+    kinderen.push({ soort: 'pad', naam: vexel.t('Stippen'), subpaden: stippen, vulling: k.bij, lijn: null });
+    kinderen.push({ soort: 'pad', naam: vexel.t('Schijf'), subpaden: [cirkel(cx, cy, R * 0.7)], vulling: k.hoofd, lijn: null });
     kinderen.push(tekstVorm(k.papier, R * 0.3, 700));
   } else if (stijl === 'speels') {
-    kinderen.push({ soort: 'pad', naam: 'Ster', subpaden: [ster(cx, cy, 16, R, R * 0.8)], vulling: k.speels[1], lijn: null });
-    kinderen.push({ soort: 'pad', naam: 'Schijf', subpaden: [cirkel(cx, cy, R * 0.66)], vulling: k.papier, lijn: k.speels[0], lijndikte: 2, streep: [0.1, 3.2], lijneinde: 'round' });
+    kinderen.push({ soort: 'pad', naam: vexel.t('Ster'), subpaden: [ster(cx, cy, 16, R, R * 0.8)], vulling: k.speels[1], lijn: null });
+    kinderen.push({ soort: 'pad', naam: vexel.t('Schijf'), subpaden: [cirkel(cx, cy, R * 0.66)], vulling: k.papier, lijn: k.speels[0], lijndikte: 2, streep: [0.1, 3.2], lijneinde: 'round' });
     kinderen.push(tekstVorm(k.hoofd, R * 0.32));
   } else {
     // medaille met lint en twee lauriertakken
     const lint = (zijde) => ({ gesloten: true, punten: [pt2(cx + zijde * R * 0.05, cy - R * 0.9), pt2(cx + zijde * R * 0.65, cy - R * 2.1),
       pt2(cx + zijde * R * 1.05, cy - R * 2.1), pt2(cx + zijde * R * 0.5, cy - R * 0.75)] });
-    kinderen.push({ soort: 'pad', naam: 'Lint', subpaden: [lint(-1), lint(1)], vulling: k.hoofd, lijn: null });
+    kinderen.push({ soort: 'pad', naam: vexel.t('Lint'), subpaden: [lint(-1), lint(1)], vulling: k.hoofd, lijn: null });
     const bladeren = [];
     const stelen = [];
     const rs = R * 1.18;
@@ -437,13 +536,13 @@ function zegel(stijl, cx, cy, R, tekst, k) {
         }
       });
     }
-    kinderen.push({ soort: 'pad', naam: 'Takken', subpaden: stelen, vulling: null, lijn: k.hoofd, lijndikte: 1.1, lijneinde: 'round' });
-    kinderen.push({ soort: 'pad', naam: 'Laurier', subpaden: bladeren, vulling: k.hoofd, lijn: null });
-    kinderen.push({ soort: 'pad', naam: 'Medaille', subpaden: [cirkel(cx, cy, R * 0.92)], vulling: k.bij, lijn: k.hoofd, lijndikte: 1.2 });
-    kinderen.push({ soort: 'pad', naam: 'Ster', subpaden: [ster(cx, cy, 5, R * 0.62, R * 0.26)], vulling: null, lijn: k.papier, lijndikte: 1 });
+    kinderen.push({ soort: 'pad', naam: vexel.t('Takken'), subpaden: stelen, vulling: null, lijn: k.hoofd, lijndikte: 1.1, lijneinde: 'round' });
+    kinderen.push({ soort: 'pad', naam: vexel.t('Laurier'), subpaden: bladeren, vulling: k.hoofd, lijn: null });
+    kinderen.push({ soort: 'pad', naam: vexel.t('Medaille'), subpaden: [cirkel(cx, cy, R * 0.92)], vulling: k.bij, lijn: k.hoofd, lijndikte: 1.2 });
+    kinderen.push({ soort: 'pad', naam: vexel.t('Ster'), subpaden: [ster(cx, cy, 5, R * 0.62, R * 0.26)], vulling: null, lijn: k.papier, lijndikte: 1 });
     kinderen.push(tekstVorm(k.hoofd, R * 0.28));
   }
-  return { soort: 'groep', naam: 'Zegel', kinderen };
+  return { soort: 'groep', naam: vexel.t('Zegel'), kinderen };
 }
 
 // ---- de oorkonde ---------------------------------------------------------------------------
@@ -502,7 +601,7 @@ function bouwVormen(w, m, cmyk) {
   // het tekstblok (titel tot datum), met y vanaf 0; f maakt alles kleiner als het niet past
   const maakBlok = (f) => {
     const teksten = [];
-    const t = (naam, y, inhoud, grootte, extra = {}) => teksten.push({ soort: 'tekst', naam, x: rond(extra.x === undefined ? xM : extra.x), y: rond(y), inhoud, grootte: rond(grootte),
+    const t = (naam, y, inhoud, grootte, extra = {}) => teksten.push({ soort: 'tekst', naam: vexel.t(naam), x: rond(extra.x === undefined ? xM : extra.x), y: rond(y), inhoud, grootte: rond(grootte),
       uitlijning: extra.uitlijning || uitl, vulling: extra.vulling || k.tekst, gewicht: extra.gewicht, letterafstand: extra.letterafstand, regelafstand: extra.regelafstand });
 
     // titel, aanhef, naam
@@ -522,10 +621,10 @@ function bouwVormen(w, m, cmyk) {
     // lijn onder de naam, met een ruitje in het midden
     const lijnB = modern ? Math.min(breed * 0.55, naamG * w.naam.length * 0.55 + 20) : Math.min(breed * 0.62, kort * 0.75);
     const lx0 = modern ? xL : xM - lijnB / 2;
-    versiering.push({ soort: 'pad', naam: 'Lijn onder de naam', subpaden: [lijnStuk(rond(lx0), rond(y), rond(lx0 + lijnB), rond(y))], vulling: null, lijn: k.bij, lijndikte: 0.9 });
+    versiering.push({ soort: 'pad', naam: vexel.t('Lijn onder de naam'), subpaden: [lijnStuk(rond(lx0), rond(y), rond(lx0 + lijnB), rond(y))], vulling: null, lijn: k.bij, lijndikte: 0.9 });
     if (w.stijl === 'klassiek') {
       const r = 3.6;
-      versiering.push({ soort: 'pad', naam: 'Ruitje', subpaden: [{ gesloten: true, punten: [pt2(xM, y - r), pt2(xM + r, y), pt2(xM, y + r), pt2(xM - r, y)] }],
+      versiering.push({ soort: 'pad', naam: vexel.t('Ruitje'), subpaden: [{ gesloten: true, punten: [pt2(xM, y - r), pt2(xM + r, y), pt2(xM, y + r), pt2(xM - r, y)] }],
         vulling: k.bij, lijn: k.papier, lijndikte: 1 });
     }
     // de tekst
@@ -556,11 +655,13 @@ function bouwVormen(w, m, cmyk) {
     const naam = i === 0 ? w.naam1 : w.naam2;
     const functie = i === 0 ? w.functie1 : w.functie2;
     const x0 = modern ? px : px - lijnLang / 2;
-    const kinderen = [{ soort: 'pad', naam: 'Lijn', subpaden: [lijnStuk(rond(x0), rond(onder), rond(x0 + lijnLang), rond(onder))], vulling: null, lijn: k.tekst, lijndikte: 0.6 }];
+    const kinderen = [{ soort: 'pad', naam: vexel.t('Lijn'), subpaden: [lijnStuk(rond(x0), rond(onder), rond(x0 + lijnLang), rond(onder))], vulling: null, lijn: k.tekst, lijndikte: 0.6 }];
     const ax = modern ? x0 : px;
-    if (naam) kinderen.push({ soort: 'tekst', naam: 'Naam', x: rond(ax), y: rond(onder + tekstG * 1.5), inhoud: naam, grootte: rond(tekstG * 0.9), gewicht: 600, uitlijning: uitl, vulling: k.tekst });
-    if (functie) kinderen.push({ soort: 'tekst', naam: 'Functie', x: rond(ax), y: rond(onder + tekstG * 2.75), inhoud: functie, grootte: rond(tekstG * 0.78), uitlijning: uitl, vulling: k.zacht });
-    handGroep.push({ soort: 'groep', naam: `Handtekening ${i + 1}`, kinderen });
+    if (naam) kinderen.push({ soort: 'tekst', naam: vexel.t('Naam'), x: rond(ax), y: rond(onder + tekstG * 1.5), inhoud: naam,
+      grootte: rond(tekstG * 0.9), gewicht: 600, uitlijning: uitl, vulling: k.tekst });
+    if (functie) kinderen.push({ soort: 'tekst', naam: vexel.t('Functie'), x: rond(ax), y: rond(onder + tekstG * 2.75), inhoud: functie,
+      grootte: rond(tekstG * 0.78), uitlijning: uitl, vulling: k.zacht });
+    handGroep.push({ soort: 'groep', naam: vexel.t('Handtekening {0}', i + 1), kinderen });
   });
 
   // het tekstblok verticaal in het midden van de ruimte boven handtekeningen en zegel
@@ -570,18 +671,18 @@ function bouwVormen(w, m, cmyk) {
   const ruimte = ondergrens - bovengrens;
   let blok = maakBlok(1);
   if (blok.blokEind > ruimte) blok = maakBlok(Math.max(0.6, ruimte / blok.blokEind));
-  const tekstGroep = { soort: 'groep', naam: 'Tekst', kinderen: [...blok.teksten, ...blok.versiering] };
+  const tekstGroep = { soort: 'groep', naam: vexel.t('Tekst'), kinderen: [...blok.teksten, ...blok.versiering] };
   verschuif(tekstGroep, 0, bovengrens + Math.max(0, (ruimte - blok.blokEind) * 0.45));
   const uit = [rand];
   uit.push(tekstGroep);
-  if (handGroep.length) uit.push({ soort: 'groep', naam: 'Handtekeningen', kinderen: handGroep });
+  if (handGroep.length) uit.push({ soort: 'groep', naam: vexel.t('Handtekeningen'), kinderen: handGroep });
   if (w.zegel) {
     const zy = modern ? bovenrand + R * 0.2 + R : onder - R * 0.35;
     uit.push(zegel(w.stijl, zegelX, w.stijl === 'sportief' ? onder - R * 0.6 : zy, R, w.zegelTekst, k));
   }
   // alles verschuiven naar de plek op het tekengebied
   if (m.x || m.y) uit.forEach((o) => verschuif(o, m.x * PT, m.y * PT));
-  return [{ soort: 'groep', naam: `Oorkonde · ${STIJLEN[w.stijl].toLowerCase()} · ${w.naam || 'zonder naam'}`.slice(0, 100), kinderen: uit }];
+  return [{ soort: 'groep', naam: vexel.t('Oorkonde · {0} · {1}', vexel.t(STIJLEN[w.stijl]).toLowerCase(), w.naam || vexel.t('zonder naam')).slice(0, 100), kinderen: uit }];
 }
 
 // ---- voorvertoning: tekent dezelfde vormen op het canvas ------------------------------------
@@ -639,18 +740,22 @@ function tekenVormen(g, vormen) {
 
 // ---- het venster -----------------------------------------------------------------------------
 
-const vandaag = () => new Date().toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
+const vandaag = () => new Date().toLocaleDateString(vexel.locale, { day: 'numeric', month: 'long', year: 'numeric' });
 const STANDAARD = {
   stijl: 'klassiek', formaat: 'tekengebied', kleur: 'blauw', titel: 'Oorkonde', aanhef: 'uitgereikt aan', naam: 'Sanne de Vries',
   tekst: 'voor het met veel inzet en succes afronden van de cursus Typografie in de praktijk.', datum: '',
   handtekeningen: 2, naam1: 'J. Jansen', functie1: 'Docent', naam2: 'M. Bakker', functie2: 'Directeur', zegel: true, zegelTekst: '', zaad: 7,
 };
 
+const VOORBEELDTEKST = ['titel', 'aanhef', 'naam', 'tekst', 'naam1', 'functie1', 'naam2', 'functie2'];
+
 async function toonVenster() {
   const doc = await vexel.document();
   const cmyk = doc.kleurruimte === 'cmyk';
   const opgeslagen = (await vexel.haal('instellingen')) || {};
-  const w0 = { ...STANDAARD, datum: `Utrecht, ${vandaag()}`, zegelTekst: String(new Date().getFullYear()), ...opgeslagen };
+  // de voorbeeldteksten in de taal van Vexel
+  const standaard = { ...STANDAARD, ...Object.fromEntries(VOORBEELDTEKST.map((k) => [k, vexel.t(STANDAARD[k])])) };
+  const w0 = { ...standaard, datum: vexel.t('Utrecht, {0}', vandaag()), zegelTekst: String(new Date().getFullYear()), ...opgeslagen };
 
   const v = {
     stijl: keuze(STIJLEN, w0.stijl),
@@ -754,6 +859,8 @@ async function toonVenster() {
       await vexel.maak(bouwVormen(w, m, cmyk));
       // de naam zelf bewaren we niet (persoonsgegeven); de rest wel
       const { naam, naam1, naam2, ...bewaar } = w;
+      // een voorbeeldtekst die nog niet is aangepast ook niet: die volgt de taal van Vexel
+      for (const k of VOORBEELDTEKST) if (bewaar[k] === standaard[k]) delete bewaar[k];
       await vexel.bewaar('instellingen', bewaar);
       vexel.melding(m.tePast ? 'Oorkonde gemaakt; hij is groter dan het tekengebied.' : 'Oorkonde gemaakt.', m.tePast ? 'let' : 'ok');
       vexel.sluit();

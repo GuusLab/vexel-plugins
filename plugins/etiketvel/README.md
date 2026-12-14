@@ -54,3 +54,15 @@ Etiketvel leest je selectie niet en bewaart alleen zijn eigen instellingen.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Label Sheet places the outlines of rectangular, round or oval labels on your
+artboard, in columns and rows. Choose **Plugins › Label Sheet…**, pick a common A4
+layout under **Sheet** or type your own **Width**, **Height**, **Columns**, **Rows**
+and **Gap**. **Position** centres the labels or uses your own margins. Click
+**Make Labels**: you get one group with a thin outline per label, in grey or as a
+magenta cut line.
+
+Permission: changing the document (`document.schrijven`), to draw the outlines. The
+plugin does not read your selection and stores only its own settings.

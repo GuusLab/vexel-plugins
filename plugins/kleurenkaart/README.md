@@ -51,3 +51,18 @@ Kleurenkaart leest je selectie niet en bewaart alleen zijn eigen instellingen.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Place a proofing colour chart on the artboard: tint ramps for each ink, ink
+combinations and a comparison of plain and rich black, to print on your own
+press and paper.
+
+1. Choose **Plugins › Colour Chart…**.
+2. Choose the **Tint steps** and the **Margin**.
+3. Tick the **Combinations** you want, **Compare rich black** and **Labels on
+   the patches**, then click **Make Chart**.
+
+In an RGB document you get an RGB and greyscale chart with hex values.
+
+Permission: edit the document (`document.schrijven`), to draw the chart.

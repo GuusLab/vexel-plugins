@@ -2,6 +2,91 @@
 // Eigen werk, MIT-licentie (zie de README van deze repo).
 'use strict';
 
+// De Nederlandse tekst in de code is de sleutel; Vexel vertaalt het venster en
+// de meldingen. Wat niet in het venster komt (namen van vormen) gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    '1998; Oprichting; Start in een garagebox met één tweedehands drukpers.':
+      '1998; Founded; Started in a garage with one second-hand printing press.',
+    '2004; Eigen pand; Verhuizing naar het bedrijventerrein aan de rivier.':
+      '2004; Own premises; Moved to the business park by the river.',
+    '2011; Digitaal drukken; Korte oplagen binnen een werkdag geleverd.':
+      '2011; Digital printing; Short runs delivered within one working day.',
+    '2017; Duurzaam papier; Al het papier voortaan met keurmerk.': '2017; Sustainable paper; All paper certified from now on.',
+    '2024; 25 jaar; Jubileum met klanten, leveranciers en medewerkers.':
+      '2024; 25 years; Anniversary with customers, suppliers and staff.',
+    Momenten: 'Events',
+    'datum; titel; tekst (een moment per regel)': 'date; title; text (one event per line)',
+    'Eén per regel: datum of jaar; titel; tekst (de tekst mag je weglaten).':
+      'One per line: date or year; title; text (the text is optional).',
+    Richting: 'Direction',
+    Horizontaal: 'Horizontal',
+    Verticaal: 'Vertical',
+    Tekstblokken: 'Text blocks',
+    Afwisselend: 'Alternating',
+    'Aan één kant': 'On one side',
+    Afstand: 'Spacing',
+    'Gelijk verdeeld': 'Even',
+    'Naar tijd': 'By time',
+    Accentkleur: 'Accent colour',
+    Blauw: 'Blue',
+    Rood: 'Red',
+    Groen: 'Green',
+    Oranje: 'Orange',
+    Paars: 'Purple',
+    Petrol: 'Teal',
+    Zwart: 'Black',
+    Markering: 'Marker',
+    Cirkel: 'Circle',
+    Ring: 'Ring',
+    Punt: 'Dot',
+    Letter: 'Type size',
+    Blokbreedte: 'Block width',
+    Marge: 'Margin',
+    'Sorteer op datum': 'Sort by date',
+    'Pijl aan het eind': 'Arrow at the end',
+    'Tijdlijn maken': 'Make Timeline',
+    Annuleren: 'Cancel',
+    moment: 'event',
+    momenten: 'events',
+    '{0} {1} op een lijn van {2} mm, blokken van {3} mm.': '{0} {1} on a {2} mm line, {3} mm blocks.',
+    'Typ een of meer regels, bijvoorbeeld: 1998; Oprichting; Start van het bedrijf.':
+      'Type one or more lines, for example: 1998; Founded; Start of the company.',
+    'Dat zijn {0} regels; een tijdlijn kan er hooguit {1} hebben.': 'That is {0} lines; a timeline can have {1} at most.',
+    '"{0}" is geen datum; de afstand is daarom gelijk.': '"{0}" is not a date, so the spacing is even.',
+    'De blokken zijn versmald tot {0} mm zodat ze niet overlappen.': "The blocks were narrowed to {0} mm so they don't overlap.",
+    'Blokken van {0} mm passen niet naast elkaar: maak ze smaller of de marge kleiner.':
+      "Blocks of {0} mm don't fit side by side: make them narrower or the margin smaller.",
+    'Het blok is breder dan het tekengebied: maak het smaller of de marge kleiner.':
+      'The block is wider than the artboard: make it narrower or the margin smaller.',
+    'De tekst is hoger dan het tekengebied: kort de teksten in of maak de blokken breder.':
+      'The text is taller than the artboard: shorten the texts or make the blocks wider.',
+    'kies afwisselend,': 'choose alternating,',
+    'Sommige tekstblokken overlappen: maak ze smaller, {0}gebruik minder momenten of zet de tijdlijn verticaal.':
+      'Some text blocks overlap: make them narrower, {0}use fewer events or make the timeline vertical.',
+    'Sommige tekstblokken overlappen: kort de teksten in, {0}verklein de letter of zet de tijdlijn horizontaal.':
+      'Some text blocks overlap: shorten the texts, {0}reduce the type size or make the timeline horizontal.',
+    'Er is te weinig ruimte naast de lijn: maak de marge kleiner.':
+      'There is too little room next to the line: make the margin smaller.',
+    'De blokken zijn {0} mm breed: meer past er niet naast de lijn.':
+      'The blocks are {0} mm wide: that is all that fits next to the line.',
+    'De teksten zijn te lang voor de hoogte: kort ze in of kies horizontaal.':
+      'The texts are too long for the height: shorten them or choose horizontal.',
+    'Dit document is alleen-lezen.': 'This document is read-only.',
+    'Dit document is alleen-lezen: je kunt hier niets toevoegen.': "This document is read-only: you can't add anything here.",
+    'Er is nog niets om te maken.': 'There is nothing to make yet.',
+    'Tijdlijn gemaakt met {0} {1}.': 'Timeline made with {0} {1}.',
+    'De tijdlijn kon niet worden gemaakt.': 'The timeline could not be made.',
+    Tijdlijn: 'Timeline',
+    Lijn: 'Line',
+    Steel: 'Stem',
+    Pijl: 'Arrow',
+    Datum: 'Date',
+    Titel: 'Title',
+    Tekst: 'Text',
+  },
+});
+
 // ---- hulpjes voor het venster ----------------------------------------------
 
 function maak(tag, opties = {}, ...kinderen) {
@@ -56,7 +141,7 @@ const leesGetal = (veld, terugval) => {
 };
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
 const css = (naam, terugval) => getComputedStyle(document.documentElement).getPropertyValue(naam).trim() || terugval;
-const nl = (n, cijfers = 1) => n.toLocaleString('nl-NL', { maximumFractionDigits: cijfers });
+const nl = (n, cijfers = 1) => n.toLocaleString(vexel.locale, { maximumFractionDigits: cijfers });
 const naarMm = (pt) => pt / vexel.mm(1);
 
 /** Canvas op de juiste pixeldichtheid; geeft { g, b, h } terug. */
@@ -140,7 +225,7 @@ const VOORBEELD = [
   '2011; Digitaal drukken; Korte oplagen binnen een werkdag geleverd.',
   '2017; Duurzaam papier; Al het papier voortaan met keurmerk.',
   '2024; 25 jaar; Jubileum met klanten, leveranciers en medewerkers.',
-].join('\n');
+].map((regel) => vexel.t(regel)).join('\n');
 
 const STANDAARD = {
   tekst: VOORBEELD, richting: 'horizontaal', plaatsing: 'afwisselend', afstand: 'gelijk',
@@ -247,7 +332,7 @@ function bouwTijdlijn(doc, w, kleuren) {
   let naarTijd = w.afstand === 'tijd';
   if (naarTijd && !allemaalDatum) {
     const fout = items.find((it) => it.waarde === null);
-    waarschuwingen.push(`"${fout.datum || fout.titel}" is geen datum; de afstand is daarom gelijk.`);
+    waarschuwingen.push(vexel.t('"{0}" is geen datum; de afstand is daarom gelijk.', fout.datum || fout.titel));
     naarTijd = false;
   }
   const min = Math.min(...items.map((it) => it.waarde));
@@ -284,7 +369,7 @@ function bouwTijdlijn(doc, w, kleuren) {
       const past = (stap * lengte - vexel.mm(2) * (n - 1)) / (n - 1 + stap);
       if (bb > past && past >= vexel.mm(12)) {
         bb = past;
-        waarschuwingen.push(`De blokken zijn versmald tot ${nl(naarMm(bb), 0)} mm zodat ze niet overlappen.`);
+        waarschuwingen.push(vexel.t('De blokken zijn versmald tot {0} mm zodat ze niet overlappen.', nl(naarMm(bb), 0)));
       }
     }
     const a = marge + bb / 2;
@@ -300,9 +385,9 @@ function bouwTijdlijn(doc, w, kleuren) {
       else onder = Math.max(onder, steel + o.hoogte);
     });
     const ruimte = H - 2 * marge;
-    if (boven + onder > ruimte) waarschuwingen.push('De tekst is hoger dan het tekengebied: kort de teksten in of maak de blokken breder.');
+    if (boven + onder > ruimte) waarschuwingen.push(vexel.t('De tekst is hoger dan het tekengebied: kort de teksten in of maak de blokken breder.'));
     const ly = marge + (ruimte - boven - onder) / 2 + boven;
-    vormen.push(lijnVorm('Lijn', [{ x: marge, y: ly }, { x: B - marge - (pijl ? pijl * 0.6 : 0), y: ly }], lijnKleur, 1.2));
+    vormen.push(lijnVorm(vexel.t('Lijn'), [{ x: marge, y: ly }, { x: B - marge - (pijl ? pijl * 0.6 : 0), y: ly }], lijnKleur, 1.2));
     if (pijl) vormen.push(pijlVorm(B - marge, ly, pijl, 'rechts', lijnKleur));
     let overlap = false;
     items.forEach((it, i) => {
@@ -315,15 +400,15 @@ function bouwTijdlijn(doc, w, kleuren) {
       const kinderen = [];
       const s1 = isBoven ? ly - r - 1.5 : ly + r + 1.5;
       const s2 = isBoven ? ly - steel + 2 : ly + steel - 2;
-      if (Math.abs(s2 - s1) > 1) kinderen.push(lijnVorm('Steel', [{ x, y: s1 }, { x, y: s2 }], lijnKleur, 0.6));
+      if (Math.abs(s2 - s1) > 1) kinderen.push(lijnVorm(vexel.t('Steel'), [{ x, y: s1 }, { x, y: s2 }], lijnKleur, 0.6));
       kinderen.push(...tekstVormen(o, x, blokBoven, 'midden', kleuren));
       kinderen.push(markeringVorm(x, ly, r, w.markering, kleuren));
       vormen.push({ soort: 'groep', naam: naamVan(it), kinderen });
     });
     if (overlap) {
-      waarschuwingen.push(`Sommige tekstblokken overlappen: maak ze smaller, ${afwisselend ? '' : 'kies afwisselend, '}gebruik minder momenten of zet de tijdlijn verticaal.`);
+      waarschuwingen.push(vexel.t('Sommige tekstblokken overlappen: maak ze smaller, {0}gebruik minder momenten of zet de tijdlijn verticaal.', afwisselend ? '' : vexel.t('kies afwisselend, ')));
     }
-    samenvatting = `${n} ${n === 1 ? 'moment' : 'momenten'} op een lijn van ${nl(naarMm(B - 2 * marge), 0)} mm, blokken van ${nl(naarMm(bb), 0)} mm.`;
+    samenvatting = vexel.t('{0} {1} op een lijn van {2} mm, blokken van {3} mm.', n, vexel.t(n === 1 ? 'moment' : 'momenten'), nl(naarMm(B - 2 * marge), 0), nl(naarMm(bb), 0));
     const k0 = Math.max(0, ly - boven - vexel.mm(6));
     kader = { x: 0, y: k0, b: B, h: Math.min(H, ly + onder + vexel.mm(6)) - k0 };
   } else {
@@ -331,7 +416,7 @@ function bouwTijdlijn(doc, w, kleuren) {
     const beschikbaar = afwisselend ? (B - 2 * marge) / 2 - steel - r : B - 2 * marge - steel - r;
     if (!(beschikbaar > vexel.mm(10))) return { fout: 'Er is te weinig ruimte naast de lijn: maak de marge kleiner.' };
     const bb = Math.min(vexel.mm(w.blok), beschikbaar);
-    if (vexel.mm(w.blok) > beschikbaar + 0.5) waarschuwingen.push(`De blokken zijn ${nl(naarMm(bb), 0)} mm breed: meer past er niet naast de lijn.`);
+    if (vexel.mm(w.blok) > beschikbaar + 0.5) waarschuwingen.push(vexel.t('De blokken zijn {0} mm breed: meer past er niet naast de lijn.', nl(naarMm(bb), 0)));
     const lx = afwisselend ? B / 2 : (B - (r + steel + bb)) / 2 + r;
     const opzet = items.map((it) => blokOpzet(it, bb, w));
     const kop = Math.max(r, ...opzet.map((o) => o.kopHoogte));
@@ -341,7 +426,7 @@ function bouwTijdlijn(doc, w, kleuren) {
     if (n > 1 && !(e - a > 1)) return { fout: 'De teksten zijn te lang voor de hoogte: kort ze in of kies horizontaal.' };
     const ys = verdeel(a, e);
     const kant = (i) => (afwisselend ? (i % 2 ? 'rechts' : 'links') : 'rechts');
-    vormen.push(lijnVorm('Lijn', [{ x: lx, y: marge }, { x: lx, y: H - marge - (pijl ? pijl * 0.6 : 0) }], lijnKleur, 1.2));
+    vormen.push(lijnVorm(vexel.t('Lijn'), [{ x: lx, y: marge }, { x: lx, y: H - marge - (pijl ? pijl * 0.6 : 0) }], lijnKleur, 1.2));
     if (pijl) vormen.push(pijlVorm(lx, H - marge, pijl, 'onder', lijnKleur));
     let overlap = false;
     items.forEach((it, i) => {
@@ -353,17 +438,17 @@ function bouwTijdlijn(doc, w, kleuren) {
       const kinderen = [];
       const s1 = links ? lx - r - 1.5 : lx + r + 1.5;
       const s2 = links ? lx - steel + 2 : lx + steel - 2;
-      kinderen.push(lijnVorm('Steel', [{ x: s1, y }, { x: s2, y }], lijnKleur, 0.6));
+      kinderen.push(lijnVorm(vexel.t('Steel'), [{ x: s1, y }, { x: s2, y }], lijnKleur, 0.6));
       kinderen.push(...tekstVormen(o, links ? lx - steel : lx + steel, y - o.kopHoogte, links ? 'rechts' : 'links', kleuren));
       kinderen.push(markeringVorm(lx, y, r, w.markering, kleuren));
       vormen.push({ soort: 'groep', naam: naamVan(it), kinderen });
     });
     if (overlap) {
-      waarschuwingen.push(`Sommige tekstblokken overlappen: kort de teksten in, ${afwisselend ? '' : 'kies afwisselend, '}verklein de letter of zet de tijdlijn horizontaal.`);
+      waarschuwingen.push(vexel.t('Sommige tekstblokken overlappen: kort de teksten in, {0}verklein de letter of zet de tijdlijn horizontaal.', afwisselend ? '' : vexel.t('kies afwisselend, ')));
     }
-    samenvatting = `${n} ${n === 1 ? 'moment' : 'momenten'} op een lijn van ${nl(naarMm(H - 2 * marge), 0)} mm, blokken van ${nl(naarMm(bb), 0)} mm.`;
+    samenvatting = vexel.t('{0} {1} op een lijn van {2} mm, blokken van {3} mm.', n, vexel.t(n === 1 ? 'moment' : 'momenten'), nl(naarMm(H - 2 * marge), 0), nl(naarMm(bb), 0));
   }
-  return { vormen: [{ soort: 'groep', naam: 'Tijdlijn', kinderen: vormen }], waarschuwingen, samenvatting, kader };
+  return { vormen: [{ soort: 'groep', naam: vexel.t('Tijdlijn'), kinderen: vormen }], waarschuwingen, samenvatting, kader };
 }
 
 function lijnVorm(naam, punten, kleurLijn, dikte) {
@@ -375,11 +460,11 @@ function pijlVorm(x, y, l, richting, vul) {
   const punten = richting === 'rechts'
     ? [{ x, y }, { x: x - l, y: y - h }, { x: x - l, y: y + h }]
     : [{ x, y }, { x: x + h, y: y - l }, { x: x - h, y: y - l }];
-  return { soort: 'pad', naam: 'Pijl', subpaden: [{ gesloten: true, punten }], vulling: vul, lijn: null };
+  return { soort: 'pad', naam: vexel.t('Pijl'), subpaden: [{ gesloten: true, punten }], vulling: vul, lijn: null };
 }
 
 function markeringVorm(cx, cy, r, soort, k) {
-  const basis = { soort: 'ellips', naam: 'Punt', cx, cy, rx: r, ry: r };
+  const basis = { soort: 'ellips', naam: vexel.t('Punt'), cx, cy, rx: r, ry: r };
   if (soort === 'ring') return { ...basis, vulling: k.wit, lijn: k.accent, lijndikte: 1.4 };
   if (soort === 'punt') return { ...basis, vulling: k.accent, lijn: null };
   return { ...basis, vulling: k.accent, lijn: k.wit, lijndikte: 1.2 };
@@ -388,7 +473,7 @@ function markeringVorm(cx, cy, r, soort, k) {
 function tekstVormen(opzet, x, blokBoven, uitlijning, k) {
   const namen = { datum: 'Datum', titel: 'Titel', tekst: 'Tekst' };
   return opzet.delen.map((d) => ({
-    soort: 'tekst', naam: namen[d.soort], x, y: blokBoven + d.basis,
+    soort: 'tekst', naam: vexel.t(namen[d.soort]), x, y: blokBoven + d.basis,
     inhoud: d.regels.join('\n').slice(0, 10000), grootte: d.grootte, regelafstand: d.rh, uitlijning,
     gewicht: d.soort === 'tekst' ? 400 : 700,
     letterafstand: d.soort === 'datum' ? 20 : 0,
@@ -451,7 +536,8 @@ async function toonVenster() {
   const pijl = vinkje('Pijl aan het eind', w0.pijl);
 
   const doek = maak('canvas', { 'aria-hidden': 'true', stijl: { width: '100%', height: '170px', display: 'block' } });
-  const samenvatting = maak('p', { klasse: 'uitleg', 'aria-live': 'polite', stijl: { margin: '0', minHeight: '32px' } });
+  // hier kan een datum of titel van de gebruiker in staan, dus alles gaat zelf door vexel.t()
+  const samenvatting = maak('p', { klasse: 'uitleg', 'aria-live': 'polite', 'data-niet-vertalen': '', stijl: { margin: '0', minHeight: '32px' } });
   const { rij, hoofd } = knoppenRij('Tijdlijn maken');
 
   const formulier = maak('form', { stijl: { display: 'grid', gap: '10px', padding: '0' } },
@@ -498,8 +584,8 @@ async function toonVenster() {
     uitkomst = bouwTijdlijn(doc, w, kleurenVoor(w));
     hoofd.disabled = Boolean(uitkomst.fout) || doc.alleenLezen;
     samenvatting.className = 'uitleg';
-    if (doc.alleenLezen) samenvatting.textContent = 'Dit document is alleen-lezen: je kunt hier niets toevoegen.';
-    else if (uitkomst.fout) { samenvatting.textContent = uitkomst.fout; samenvatting.className = 'uitleg fout'; }
+    if (doc.alleenLezen) samenvatting.textContent = vexel.t('Dit document is alleen-lezen: je kunt hier niets toevoegen.');
+    else if (uitkomst.fout) { samenvatting.textContent = vexel.t(uitkomst.fout); samenvatting.className = 'uitleg fout'; }
     else samenvatting.textContent = [uitkomst.samenvatting, ...uitkomst.waarschuwingen].join(' ');
 
     const { g, b, h } = bereidDoek(doek);
@@ -540,7 +626,9 @@ async function toonVenster() {
     if (doc.alleenLezen) return vexel.melding('Dit document is alleen-lezen.', 'let');
     if (!uitkomst || uitkomst.fout) return vexel.melding(uitkomst ? uitkomst.fout : 'Er is nog niets om te maken.', 'let');
     const w = waarden();
-    try { await vexel.bewaar('instellingen', w); } catch (fout) { /* instellingen onthouden is niet nodig om te tekenen */ }
+    // de voorbeeldtekst bewaren we niet: die komt de volgende keer in de taal van Vexel
+    const { tekst, ...overig } = w;
+    try { await vexel.bewaar('instellingen', tekst === VOORBEELD ? overig : w); } catch (fout) { /* instellingen onthouden is niet nodig om te tekenen */ }
     hoofd.disabled = true;
     try {
       await vexel.maak(uitkomst.vormen);

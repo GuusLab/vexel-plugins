@@ -2,6 +2,60 @@
 // Eigen werk van GuusLab, MIT-licentie.
 'use strict';
 
+// De Nederlandse tekst in de code is de sleutel; Vexel vertaalt het venster en
+// de meldingen. Wat niet in het venster komt (namen van vormen) gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    Annuleren: 'Cancel',
+    'Variant (zaadje)': 'Variation (seed)',
+    'Dit document is alleen-lezen: maak een kopie om hierin te tekenen.': 'This document is read-only: make a copy to draw in.',
+    'Dat is te veel in één keer ({0} vormen, {1} punten). Kies minder of grotere elementen.':
+      'That is too much at once ({0} shapes, {1} points). Choose fewer or larger elements.',
+    'Dat lukte niet. Probeer het nog eens.': "That didn't work. Please try again.",
+    Kleur: 'Colour',
+    Raster: 'Grid',
+    Kolommen: 'Columns',
+    Rijen: 'Rows',
+    Tussenruimte: 'Gutter',
+    Marge: 'Margin',
+    Afloop: 'Bleed',
+    Vormen: 'Shapes',
+    Palet: 'Palette',
+    Kleuren: 'Colours',
+    'Kleur {0}': 'Colour {0}',
+    'Eigen kleuren': 'Custom colours',
+    Klassiek: 'Classic',
+    'Zacht modern': 'Soft modern',
+    Pastel: 'Pastel',
+    Nacht: 'Night',
+    Aarde: 'Earth',
+    'Zwart-wit': 'Black and white',
+    'De eerste kleur is de rustige grondkleur.': 'The first colour is the calm base colour.',
+    'Nieuwe compositie': 'New Composition',
+    'Compositie maken': 'Make Composition',
+    '{0} vakken van {1} × {2} mm.': '{0} cells of {1} × {2} mm.',
+    'Dat past niet: kies minder vakken, een kleinere marge of minder tussenruimte.':
+      "That doesn't fit: choose fewer cells, a smaller margin or a smaller gutter.",
+    'Dat zijn te veel vormen voor één keer: kies minder kolommen of rijen.':
+      'That is too many shapes at once: choose fewer columns or rows.',
+    'Compositie gemaakt: {0} vakken.': 'Composition made: {0} cells.',
+    'Geometrische compositie ({0} × {1})': 'Geometric composition ({0} × {1})',
+    'Vak {0}·{1}': 'Cell {0}·{1}',
+    Achtergrond: 'Background',
+    Vlak: 'Panel',
+    Cirkel: 'Circle',
+    Stip: 'Dot',
+    Ring: 'Ring',
+    'Ring binnen': 'Inner ring',
+    'Halve cirkel': 'Semicircle',
+    Kwartcirkel: 'Quarter circle',
+    Boog: 'Arc',
+    'Boog binnen': 'Inner arc',
+    Driehoek: 'Triangle',
+    Streep: 'Stripe',
+  },
+});
+
 // ---- algemene hulpjes -------------------------------------------------------
 
 function maak(tag, opties = {}, ...kinderen) {
@@ -22,7 +76,7 @@ const leesGetal = (veld, terugval) => {
   return Number.isFinite(n) ? n : terugval;
 };
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
-const getal = (n, cijfers = 1) => n.toLocaleString('nl-NL', { maximumFractionDigits: cijfers });
+const getal = (n, cijfers = 1) => n.toLocaleString(vexel.locale, { maximumFractionDigits: cijfers });
 const css = (naam, terugval) => getComputedStyle(document.documentElement).getPropertyValue(naam).trim() || terugval;
 const PT_NAAR_MM = 25.4 / 72;
 
@@ -567,9 +621,9 @@ function kwartSchijf(cx, cy, r, sx, sy) {
   };
 }
 
-const pad = (naam, subpaden, kleur) => ({ soort: 'pad', naam, subpaden, vulling: kleur, lijn: null, lijndikte: 0 });
-const vlak = (naam, x, y, b, h, kleur) => ({ soort: 'rechthoek', naam, x, y, b, h, vulling: kleur, lijn: null, lijndikte: 0 });
-const schijf = (naam, cx, cy, r, kleur) => ({ soort: 'ellips', naam, cx, cy, rx: r, ry: r, vulling: kleur, lijn: null, lijndikte: 0 });
+const pad = (naam, subpaden, kleur) => ({ soort: 'pad', naam: vexel.t(naam), subpaden, vulling: kleur, lijn: null, lijndikte: 0 });
+const vlak = (naam, x, y, b, h, kleur) => ({ soort: 'rechthoek', naam: vexel.t(naam), x, y, b, h, vulling: kleur, lijn: null, lijndikte: 0 });
+const schijf = (naam, cx, cy, r, kleur) => ({ soort: 'ellips', naam: vexel.t(naam), cx, cy, rx: r, ry: r, vulling: kleur, lijn: null, lijndikte: 0 });
 
 /** De vormen van één motief in vak (x, y, b, h); `k` is de motiefkleur, `g` de vlakkleur, `k2` een tweede kleur. */
 function motiefVormen(soort, r, x, y, b, h, k, g, k2) {
@@ -667,10 +721,10 @@ function bouwCompositie(w, doc, cmyk) {
         const k2 = rest.length ? kies(r, rest) : ki;
         delen.push(...motiefVormen(kies(r, MOTIEVEN), r, x, y, cb, ch, kleur(ki), kleur(gi), kleur(k2)));
       }
-      kinderen.push({ soort: 'groep', naam: `Vak ${j + 1}·${i + 1}`, kinderen: delen });
+      kinderen.push({ soort: 'groep', naam: vexel.t('Vak {0}·{1}', j + 1, i + 1), kinderen: delen });
     }
   }
-  return { vormen: [{ soort: 'groep', naam: `Geometrische compositie (${w.kolommen} × ${w.rijen})`, kinderen }], cb, ch };
+  return { vormen: [{ soort: 'groep', naam: vexel.t('Geometrische compositie ({0} × {1})', w.kolommen, w.rijen), kinderen }], cb, ch };
 }
 
 // ---- het venster ------------------------------------------------------------

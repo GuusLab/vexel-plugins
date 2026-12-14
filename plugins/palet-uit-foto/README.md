@@ -65,3 +65,19 @@ Palet uit foto bewaart alleen zijn eigen instellingen.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Pick the main colours from a photo and place them beside it as swatches with a
+name and value.
+
+1. Select a photo and choose **Plugins › Palette from Photo…**.
+2. Choose the number of **Colours**, the **Method** (clusters or median cut) and
+   how to **Sort** them. **Another Variant** searches from a different start.
+3. Choose the **Values** (CMYK, hex or both) and the **Position**, and turn on
+   **Add as swatches (spot colours)** if you want to reuse them.
+4. Click **Make Palette**.
+
+Permissions: read the selection (`selectie.lezen`), to find the photo; read
+photos (`beeld.lezen`), to measure the colours; edit the document
+(`document.schrijven`), to draw the palette. The photo itself is not changed.

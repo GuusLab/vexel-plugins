@@ -43,6 +43,8 @@ function controleer() {
 }
 
 /* ---- in het venster van de plugin, vóór plugin.js (zoals in Vexel) */
+/* de vertaler van Vexel, vóór de runtime (zoals in Vexel) */
+const VERTALER = readFileSync(new URL('./vertaler.js', import.meta.url), 'utf8');
 const RUNTIME = `(function () {
   'use strict';
   ['RTCPeerConnection', 'webkitRTCPeerConnection', 'RTCDataChannel'].forEach(function (n) {
@@ -73,7 +75,29 @@ const RUNTIME = `(function () {
   };
   function start() {
     var fn = handlers.get(gestart); if (!fn) return;
-    Promise.resolve().then(fn).catch(function (e) { vraag('melding', { tekst: String((e && e.message) || e), soort: 'fout' }); vraag('sluit'); });
+    Promise.resolve().then(fn).catch(function (e) { vraag('melding', { tekst: t((e && e.message) || e), soort: 'fout' }); vraag('sluit'); });
+  }
+  /* API 1.3: de taal van Vexel. De tekst in de plugin is zelf de sleutel; het
+     vertalen doet editor/taal.js, dat vóór dit script staat. Een tekst met een
+     gat ({0}, {1} …) is een sjabloon, de langste eerst (past het nauwst). */
+  var vertaler = window.vexelTaal || { taal: 'nl', locale: 'nl-NL', t: function (s) { return s; } };
+  var vertaald = false;
+  function vertaling(talen) {
+    var boek = talen && talen[vertaler.taal];
+    if (!boek || vertaald || !vertaler.woordenboek) return;
+    vertaald = true;
+    var w = { vast: {}, sjablonen: {} };
+    Object.keys(boek)
+      .sort(function (a, b) { return b.replace(/\\{\\d\\}/g, '').length - a.replace(/\\{\\d\\}/g, '').length; })
+      .forEach(function (k) { w[/\\{\\d\\}/.test(k) ? 'sjablonen' : 'vast'][k] = String(boek[k]); });
+    vertaler.woordenboek(w);
+  }
+  /** Eén tekst, met wat er in de gaten komt: t('{0} punten', 12). */
+  function t(tekst) {
+    var gaten = Array.prototype.slice.call(arguments, 1);
+    var s = vertaler.t(String(tekst));
+    if (gaten.length) s = s.replace(/\\{(\\d)\\}/g, function (heel, i) { return i < gaten.length ? String(gaten[i]) : heel; });
+    return vertaler.af ? vertaler.af(s) : s; // af: in het venster gaat hij er niet nog eens doorheen
   }
   var PT = 72 / 25.4;
   var vexel = {
@@ -85,12 +109,13 @@ const RUNTIME = `(function () {
     wijzig: function (l) { return vraag('wijzig', l); },
     beeld: function (id, o) { return vraag('beeld', { id: id, opties: o || null }).then(function (r) { if (r && r.pixels instanceof ArrayBuffer) r.pixels = new Uint8ClampedArray(r.pixels); return r; }); },
     zetBeeld: function (id, b) { return vraag('zetBeeld', { id: id, beeld: b }, true); },
-    melding: function (t, s) { vraag('melding', { tekst: String(t), soort: s || 'info' }); },
+    melding: function (b, s) { vraag('melding', { tekst: t(b), soort: s || 'info' }); },
     bewaar: function (k, w) { return vraag('bewaar', { sleutel: String(k), waarde: w }); },
     haal: function (k) { return vraag('haal', { sleutel: String(k) }); },
     sluit: function () { vraag('sluit'); },
     mm: function (v) { return v * PT; },
     naarMm: function (p) { return p / PT; },
+    taal: vertaler.taal, locale: vertaler.locale, vertaling: vertaling, t: t,
     thema: Object.freeze({ bg: '#1c1d22', bg2: '#24262c', lijn: '#34363e', tekst: '#e8e9ec', tekstZacht: '#b4b7bf', accent: '#c6ff3d' }),
   };
   Object.freeze(vexel);
@@ -130,11 +155,11 @@ h1,h2,h3{margin:0 0 8px;font-size:12px;font-weight:600}p{margin:0 0 10px}
 .knop:disabled{opacity:.45;cursor:not-allowed}.fout{color:var(--rood)}
 canvas{display:block;max-width:100%;border-radius:var(--radius);background:var(--bg-2)}`;
 
-function pluginPagina() {
+function pluginPagina(taal) {
   const code = lees('plugin.js');
   if (/<\/script|<!--/i.test(code)) return { status: 400, html: 'plugin.js bevat </script of <!--; dat kan Vexel niet laden.' };
-  const html = `<!doctype html><html lang="nl"><head><meta charset="utf-8"><style>${VENSTERSTIJL}</style></head><body><script>${RUNTIME}</script><script>${code}</script></body></html>`;
-  const csp = `default-src 'none'; script-src 'sha256-${sha(RUNTIME)}' 'sha256-${sha(code)}'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors http://localhost:${POORT}; sandbox allow-scripts`;
+  const html = `<!doctype html><html lang="${taal}" data-plugin-taal="${taal}"><head><meta charset="utf-8"><style>${VENSTERSTIJL}</style></head><body><script>${VERTALER}</script><script>${RUNTIME}</script><script>${code}</script></body></html>`;
+  const csp = `default-src 'none'; script-src 'sha256-${sha(VERTALER)}' 'sha256-${sha(RUNTIME)}' 'sha256-${sha(code)}'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors http://localhost:${POORT}; sandbox allow-scripts`;
   return { status: 200, html, csp };
 }
 
@@ -415,7 +440,7 @@ function stop() { if (!lopend) return; try { lopend.poort && lopend.poort.close(
 function start(c) {
   stop();
   const plek = document.getElementById('venster'), frame = document.createElement('iframe');
-  frame.setAttribute('sandbox', 'allow-scripts'); frame.src = '/plugin?c=' + encodeURIComponent(c.id) + '&t=' + Date.now();
+  frame.setAttribute('sandbox', 'allow-scripts'); frame.src = '/plugin?taal=' + document.getElementById('taal').value + '&c=' + encodeURIComponent(c.id) + '&t=' + Date.now();
   const l = { frame, poort: null, laden: 0 };
   l.luister = (e) => {
     if (lopend !== l || e.source !== frame.contentWindow || l.poort || !e.data || e.data.vexelPlugin !== 1 || !e.ports[0]) return;
@@ -465,6 +490,7 @@ select,label{font:inherit;color:#e8e9ec}select{background:#24262c;border:1px sol
   <div class="rij" id="commandos"></div>
   <div id="venster" hidden><div id="venster-kop"><span id="venster-titel"></span><button class="knop" id="sluit" title="Sluiten (Esc)">×</button></div></div>
   <div class="rij"><label>Kleurruimte <select id="ruimte"><option value="cmyk">CMYK</option><option value="rgb">RGB</option></select></label>
+    <label>Taal <select id="taal"><option value="en">English</option><option value="nl">Nederlands</option></select></label>
     <label><input type="checkbox" id="alleenLezen"> alleen-lezen</label></div>
   <div class="rij"><button class="knop" id="voorbeeld">Voorbeeldvorm (geselecteerd)</button><button class="knop" id="wis">Alles wissen</button></div>
   <div class="rij"><button class="knop" id="foto">Testfoto (geselecteerd)</button>
@@ -488,7 +514,7 @@ http.createServer((q, r) => {
     if (pad === '/') return stuur(200, 'text/html; charset=utf-8', hostPagina(), { 'content-security-policy': HOST_CSP });
     if (pad === '/bank.js') return stuur(200, 'text/javascript; charset=utf-8', HOST_JS);
     if (pad === '/plugin') {
-      const p = pluginPagina();
+      const p = pluginPagina(new URL(q.url, 'http://x').searchParams.get('taal') === 'nl' ? 'nl' : 'en');
       return stuur(p.status, 'text/html; charset=utf-8', p.html, p.csp ? { 'content-security-policy': p.csp } : {});
     }
     stuur(404, 'text/plain; charset=utf-8', 'Niet gevonden.');

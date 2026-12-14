@@ -2,6 +2,75 @@
 // Eigen werk, MIT-licentie (zie de README van deze repo).
 'use strict';
 
+// Plugin-API 1.3: de Nederlandse tekst in de code is de sleutel. Vexel vertaalt het venster en
+// de meldingen zelf; wat in de tekening komt (namen, tekst op een canvas) gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    Cyaan: 'Cyan',
+    Zwart: 'Black',
+    Rood: 'Red',
+    Blauw: 'Blue',
+    Millimeter: 'Millimetres',
+    Centimeter: 'Centimetres',
+    Inch: 'Inches',
+    inch: 'in',
+    Hulplijnen: 'Extension lines',
+    Maatlijn: 'Dimension line',
+    Pijlpunten: 'Arrowheads',
+    Streepjes: 'Ticks',
+    Label: 'Label',
+    'Maatlijn breedte': 'Width dimension',
+    'Maatlijn hoogte': 'Height dimension',
+    'Maat {0}': 'Size {0}',
+    'Maat geheel {0}': 'Overall size {0}',
+    Maatlijnen: 'Dimension lines',
+    'De selectie kon niet worden gelezen.': 'The selection could not be read.',
+    'Breedte en hoogte': 'Width and height',
+    'Alleen breedte': 'Width only',
+    'Alleen hoogte': 'Height only',
+    'Elk object apart': 'Each object',
+    'De hele selectie': 'Whole selection',
+    Boven: 'Top',
+    Onder: 'Bottom',
+    Links: 'Left',
+    Rechts: 'Right',
+    'Schuine streepjes': 'Slanted ticks',
+    'Opnieuw lezen': 'Read Again',
+    'Lees de selectie opnieuw': 'Read the selection again',
+    'Maatlijnen maken': 'Make Dimension Lines',
+    Annuleren: 'Cancel',
+    Maatvoeren: 'Measure',
+    Voor: 'For',
+    Breedtemaat: 'Width position',
+    Hoogtemaat: 'Height position',
+    Eenheid: 'Unit',
+    Decimalen: 'Decimals',
+    Afstand: 'Offset',
+    Kleur: 'Colour',
+    Lijndikte: 'Stroke',
+    Letter: 'Text size',
+    Einden: 'Ends',
+    'Eenheid in het label': 'Unit in the label',
+    '{0} {1} geselecteerd.': '{0} {1} selected.',
+    object: 'object',
+    objecten: 'objects',
+    'Niets geselecteerd.': 'Nothing selected.',
+    'Selecteer eerst een of meer objecten en klik dan op Opnieuw lezen.': 'Select one or more objects first, then click Read Again.',
+    'Dat zijn te veel objecten ({0}); kies "De hele selectie" of selecteer er hooguit {1}.':
+      'That is too many objects ({0}); choose "Whole selection" or select at most {1}.',
+    'Dit document is alleen-lezen; je kunt hier geen maatlijnen maken.': 'This document is read-only, so you cannot make dimension lines here.',
+    'Maat {0} × {1}.': 'Size {0} × {1}.',
+    'Maat {0} × {1} (de hele selectie).': 'Size {0} × {1} (whole selection).',
+    '{0} objecten krijgen elk een eigen maatvoering.': '{0} objects each get their own dimensions.',
+    'Selecteer eerst een of meer objecten.': 'Select one or more objects first.',
+    'Te veel objecten; selecteer er hooguit {0}.': 'Too many objects; select at most {0}.',
+    'Dit document is alleen-lezen.': 'This document is read-only.',
+    'Maatlijnen gemaakt: {0} × {1}.': 'Dimension lines made: {0} × {1}.',
+    'Maatlijnen gemaakt bij {0} objecten.': 'Dimension lines made for {0} objects.',
+    'De maatlijnen konden niet worden gemaakt.': 'The dimension lines could not be made.',
+  },
+});
+
 const STANDAARD = {
   wat: 'beide', voor: 'apart', plaatsB: 'boven', plaatsH: 'links', eenheid: 'mm', decimalen: 1,
   afstand: 6, kleur: 'magenta', lijndikte: 0.35, grootte: 7, einden: 'pijl', metEenheid: true,
@@ -18,7 +87,7 @@ const KLEUREN = {
 const EENHEDEN = {
   mm: { naam: 'Millimeter', achter: ' mm', pt: vexel.mm(1) },
   cm: { naam: 'Centimeter', achter: ' cm', pt: vexel.mm(10) },
-  in: { naam: 'Inch', achter: ' inch', pt: 72 },
+  in: { naam: 'Inch', achter: vexel.t(' inch'), pt: 72 },
 };
 
 const PT = vexel.mm(1);
@@ -64,10 +133,10 @@ const leesGetal = (veld, terugval) => {
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
 const css = (naam, terugval) => getComputedStyle(document.documentElement).getPropertyValue(naam).trim() || terugval;
 
-/** Een maat in pt als tekst in de gekozen eenheid, met Nederlandse komma. */
+/** Een maat in pt als tekst in de gekozen eenheid, met de komma of punt van de gekozen taal. */
 function maatTekst(pt, w, metEenheid = w.metEenheid) {
   const e = EENHEDEN[w.eenheid] || EENHEDEN.mm;
-  const getal = (pt / e.pt).toLocaleString('nl-NL', {
+  const getal = (pt / e.pt).toLocaleString(vexel.locale, {
     minimumFractionDigits: w.decimalen, maximumFractionDigits: w.decimalen, useGrouping: false,
   });
   return getal + (metEenheid ? e.achter : '');
@@ -186,25 +255,25 @@ function bouwVormen(kaders, w, cmyk) {
   const groepen = kaders.map((kader) => {
     const kinderen = maatvoering(kader, w).map((m) => {
       const delen = [
-        { soort: 'pad', naam: 'Hulplijnen', subpaden: m.hulp.map(open), ...lijn },
-        { soort: 'pad', naam: 'Maatlijn', subpaden: m.lijnen.map(open), ...lijn },
+        { soort: 'pad', naam: vexel.t('Hulplijnen'), subpaden: m.hulp.map(open), ...lijn },
+        { soort: 'pad', naam: vexel.t('Maatlijn'), subpaden: m.lijnen.map(open), ...lijn },
       ];
       if (m.pijlen.length) {
         delen.push({
-          soort: 'pad', naam: 'Pijlpunten', vulling: kleur, lijn: null,
+          soort: 'pad', naam: vexel.t('Pijlpunten'), vulling: kleur, lijn: null,
           subpaden: m.pijlen.map((p) => ({ gesloten: true, punten: p })),
         });
       }
       if (m.streepjes.length) {
-        delen.push({ soort: 'pad', naam: 'Streepjes', subpaden: m.streepjes.map(open), ...lijn, lijndikte: w.lijndikte * 2 });
+        delen.push({ soort: 'pad', naam: vexel.t('Streepjes'), subpaden: m.streepjes.map(open), ...lijn, lijndikte: w.lijndikte * 2 });
       }
-      delen.push({ soort: 'tekst', naam: 'Label', ...m.label, grootte: w.grootte, vulling: kleur, lijn: null });
-      return { soort: 'groep', naam: `Maatlijn ${m.soort}`, kinderen: delen };
+      delen.push({ soort: 'tekst', naam: vexel.t('Label'), ...m.label, grootte: w.grootte, vulling: kleur, lijn: null });
+      return { soort: 'groep', naam: vexel.t(m.soort === 'breedte' ? 'Maatlijn breedte' : 'Maatlijn hoogte'), kinderen: delen };
     });
-    const naam = `Maat ${maatTekst(kader.b, w, false)} × ${maatTekst(kader.h, w, false)}${(EENHEDEN[w.eenheid] || EENHEDEN.mm).achter}`;
-    return { soort: 'groep', naam: w.voor === 'geheel' ? naam.replace('Maat', 'Maat geheel') : naam, kinderen };
+    const maat = `${maatTekst(kader.b, w, false)} × ${maatTekst(kader.h, w, false)}${(EENHEDEN[w.eenheid] || EENHEDEN.mm).achter}`;
+    return { soort: 'groep', naam: vexel.t(w.voor === 'geheel' ? 'Maat geheel {0}' : 'Maat {0}', maat), kinderen };
   });
-  return [{ soort: 'groep', naam: 'Maatlijnen', kinderen: groepen }];
+  return [{ soort: 'groep', naam: vexel.t('Maatlijnen'), kinderen: groepen }];
 }
 
 // ---- het venster -----------------------------------------------------------------

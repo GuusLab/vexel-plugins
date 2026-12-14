@@ -2,6 +2,82 @@
 // Eigen werk van GuusLab, MIT-licentie.
 'use strict';
 
+// De Nederlandse tekst is de sleutel; Vexel vertaalt het venster en de meldingen.
+// Wat in het document of op het canvas komt, gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    Lijntjes: 'Ruled lines',
+    Ruitjes: 'Squares',
+    Stippen: 'Dots',
+    Millimeterpapier: 'Graph paper',
+    'Isometrisch raster': 'Isometric grid',
+    Zeshoeken: 'Hexagons',
+    Notenbalken: 'Music staves',
+    Regelafstand: 'Line spacing',
+    Ruitmaat: 'Square size',
+    Stipafstand: 'Dot spacing',
+    Zijde: 'Side',
+    Lijnafstand: 'Line spacing',
+    Maat: 'Size',
+    Stipgrootte: 'Dot size',
+    'Fijnste lijn': 'Finest line',
+    Lijndikte: 'Stroke weight',
+    'Lichtblauw (C)': 'Light blue (C)',
+    'Lichtgrijs (K)': 'Light grey (K)',
+    'Grijs (K)': 'Grey (K)',
+    Zwart: 'Black',
+    'Roze (M)': 'Pink (M)',
+    Oranje: 'Orange',
+    Groen: 'Green',
+    Rood: 'Red',
+    'Eigen kleur…': 'Custom…',
+    'Eigen kleur': 'Custom colour',
+    'CMYK, vier getallen': 'CMYK, four numbers',
+    Soort: 'Type',
+    Kleur: 'Colour',
+    'Tussen balken': 'Staff spacing',
+    'Marge boven': 'Top margin',
+    onder: 'bottom',
+    'Marge links': 'Left margin',
+    rechts: 'right',
+    'Marge onder': 'Bottom margin',
+    'Marge rechts': 'Right margin',
+    Kantlijn: 'Margin line',
+    'Kleur kantlijn': 'Line colour',
+    'mm van links': 'mm from left',
+    'Plaats van de kantlijn in mm van links': 'Position of the margin line in mm from the left',
+    'Papier maken': 'Make Paper',
+    Annuleren: 'Cancel',
+    '{0} regels, {1} mm uit elkaar.': '{0} lines, {1} mm apart.',
+    '{0} × {1} ruitjes van {2} mm.': '{0} × {1} squares of {2} mm.',
+    '{0} stippen, {1} mm uit elkaar.': '{0} dots, {1} mm apart.',
+    'Driehoeken met een zijde van {0} mm.': 'Triangles with {0} mm sides.',
+    'driehoeken met een zijde van {0} mm.': 'triangles with {0} mm sides.',
+    '{0} zeshoeken met een zijde van {1} mm.': '{0} hexagons with {1} mm sides.',
+    '{0} notenbalken.': '{0} music staves.',
+    '1 notenbalken.': '1 music staff.',
+    'Rechts: de hoek linksboven, vergroot.': 'Right: the top left corner, enlarged.',
+    'Papier gemaakt: {0}': 'Paper made: {0}',
+    'Het papier kon niet worden gemaakt.': 'The paper could not be made.',
+    'Dit document is alleen-lezen: je kunt hier niets aan toevoegen.': 'This document is read-only: you cannot add anything to it.',
+    'De marges zijn te groot voor dit tekengebied. Maak ze kleiner.': 'The margins are too large for this artboard. Make them smaller.',
+    'Die maat is te klein voor dit vel: dat worden te veel lijnen of stippen. Kies een grotere maat of grotere marges.':
+      'That size is too small for this sheet: it gives too many lines or dots. Choose a larger size or larger margins.',
+    'De zeshoeken zijn te groot voor het vak binnen de marges.': 'The hexagons are too large for the area inside the margins.',
+    'Er past geen notenbalk tussen de marges. Maak de marges of de lijnafstand kleiner.':
+      'No staff fits between the margins. Reduce the margins or the line spacing.',
+    'Een eigen kleur is niet goed: typ vier getallen van 0 tot 100, zoals 40 0 0 0.':
+      'A custom colour is not valid: type four numbers from 0 to 100, such as 40 0 0 0.',
+    'Dat zijn te veel punten ({0}, hooguit {1}). Kies een grotere maat of grotere marges.':
+      'That is too many points ({0}, maximum {1}). Choose a larger size or larger margins.',
+    Regels: 'Lines',
+    Millimeters: 'Millimetres',
+    'Halve centimeters': 'Half centimetres',
+    Centimeters: 'Centimetres',
+    'Papier: {0}': 'Paper: {0}',
+  },
+});
+
 // ---- venster-hulpjes -------------------------------------------------------
 
 function maak(tag, opties = {}, ...kinderen) {
@@ -22,7 +98,7 @@ const leesGetal = (veld, terugval) => {
   return Number.isFinite(n) && String(veld.value).trim() !== '' ? n : terugval;
 };
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
-const getal = (n, cijfers = 1) => n.toLocaleString('nl-NL', { maximumFractionDigits: cijfers });
+const getal = (n, cijfers = 1) => n.toLocaleString(vexel.locale, { maximumFractionDigits: cijfers });
 
 function getalVeld(waarde, min, max, stap, naam) {
   const veld = maak('input', { klasse: 'veld', type: 'number', value: waarde, min, max, step: stap, inputmode: 'decimal' });
@@ -557,11 +633,11 @@ async function toonVenster() {
       const stijl = laag.gevuld
         ? { vulling: k, lijn: null, lijndikte: 0 }
         : { vulling: null, lijn: k, lijndikte: laag.dikte, lijneinde: 'butt', lijnhoek: 'miter' };
-      kinderen.push(...alsPaden(laag.subpaden, laag.naam, stijl));
+      kinderen.push(...alsPaden(laag.subpaden, vexel.t(laag.naam), stijl));
     }
-    const soortNaam = SOORTEN[w.soort].naam;
+    const soortNaam = vexel.t(SOORTEN[w.soort].naam);
     const naam = w.soort === 'millimeter' ? soortNaam : `${soortNaam} ${getal(w.maat)} mm`;
-    const vormen = [{ soort: 'groep', naam: `Papier: ${naam}`, kinderen }];
+    const vormen = [{ soort: 'groep', naam: vexel.t('Papier: {0}', naam), kinderen }];
     const t = tel(vormen);
     if (t.punten > GRENS.punten) {
       return { fout: `Dat zijn te veel punten (${getal(t.punten, 0)}, hooguit ${getal(GRENS.punten, 0)}). Kies een grotere maat of grotere marges.` };

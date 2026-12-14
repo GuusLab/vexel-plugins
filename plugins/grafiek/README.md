@@ -66,3 +66,18 @@ Grafiek leest je selectie niet en bewaart alleen zijn eigen instellingen.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Make a bar, line, pie or donut chart as clean vectors from typed or pasted data.
+
+1. Choose **Plugins › Make Chart…** and fill in **Data**: a label and a value on
+   each line (`Jan; 12`). For more series, start with a header row
+   (`Month; 2025; 2026`). Tabs and commas also work as separators. In English
+   `1,250` is read as a thousand and `12.5` or `12,5` as a decimal.
+2. Choose the **Type**, **Colours**, size, **Text size**, **Title** and **Unit**.
+3. Turn **Grid lines**, **Show values** and **Legend** on or off.
+4. Click **Make Chart**. The chart appears in the middle of the artboard, in
+   named groups.
+
+Permission: edit the document (`document.schrijven`), to draw the chart.

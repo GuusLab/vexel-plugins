@@ -2,6 +2,54 @@
 // Eigen werk, MIT-licentie (zie de README van deze repo).
 'use strict';
 
+// Engels (API 1.3): de Nederlandse tekst in de code is de sleutel. Vexel vertaalt daarmee het venster en
+// de meldingen. Wat niet in het venster komt (namen en tekst in het document, canvas) gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    'rond {0} mm': 'round {0} mm',
+    'ovaal {0} × {1} mm': 'oval {0} × {1} mm',
+    'Dat zijn {0} etiketten; er kunnen er hooguit {1} in één keer. Kies minder kolommen of rijen.':
+      'That is {0} labels; the limit is {1} at a time. Choose fewer columns or rows.',
+    'Etiketvel {0} × {1} · {2}': 'Label sheet {0} × {1} · {2}',
+    'Etiket {0}': 'Label {0}',
+    'Eigen maten': 'Custom size',
+    Rechthoek: 'Rectangle',
+    'Rond of ovaal': 'Round or oval',
+    'Grijs (50% zwart)': 'Grey (50% black)',
+    'Snijlijn (100% magenta)': 'Cut line (100% magenta)',
+    Centreren: 'Centre',
+    'Eigen marges': 'Custom margins',
+    Hoekafronding: 'Corner radius',
+    'Marge links': 'Left margin',
+    'Marge boven': 'Top margin',
+    'Etiketten maken': 'Make Labels',
+    Annuleren: 'Cancel',
+    Vel: 'Sheet',
+    Etiket: 'Label',
+    Vorm: 'Shape',
+    Breedte: 'Width',
+    Hoogte: 'Height',
+    Lijnkleur: 'Stroke colour',
+    Indeling: 'Layout',
+    Kolommen: 'Columns',
+    Rijen: 'Rows',
+    'Tussen ↔': 'Gap ↔',
+    'Tussen ↕': 'Gap ↕',
+    Plaatsing: 'Position',
+    '{0} etiket': '{0} label',
+    '{0} etiketten': '{0} labels',
+    '{0} {1} · marge links {2}, boven {3} mm.': '{0}, {1} · left margin {2}, top margin {3} mm.',
+    '{0} van {1} · marge links {2}, boven {3} mm.': '{0} of {1} · left margin {2}, top margin {3} mm.',
+    'Hoekafronding begrensd tot {0} mm.': 'Corner radius limited to {0} mm.',
+    'Past niet op het tekengebied ({0} × {1} mm): kies minder of kleinere etiketten.': 'Does not fit on the artboard ({0} × {1} mm): choose fewer or smaller labels.',
+    'Dit document is alleen-lezen; je kunt hier geen etiketten maken.': 'This document is read-only; you cannot make labels here.',
+    'Dit document is alleen-lezen.': 'This document is read-only.',
+    'Etiketvel gemaakt: {0}.': 'Label sheet made: {0}.',
+    'Etiketvel gemaakt: {0}, maar ze vallen buiten het tekengebied.': 'Label sheet made: {0}, but they extend beyond the artboard.',
+    'Het etiketvel kon niet worden gemaakt.': 'The label sheet could not be made.',
+  },
+});
+
 const PT = vexel.mm(1);
 const MAX_ETIKETTEN = 4999;
 
@@ -69,12 +117,14 @@ const leesGetal = (veld, terugval) => {
   return Number.isFinite(n) ? n : terugval;
 };
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
-const mmTekst = (n) => (Math.abs(n) < 0.005 ? 0 : n).toLocaleString('nl-NL', { maximumFractionDigits: 2 });
+const mmTekst = (n) => (Math.abs(n) < 0.005 ? 0 : n).toLocaleString(vexel.locale, { maximumFractionDigits: 2 });
 const css = (naam, terugval) => getComputedStyle(document.documentElement).getPropertyValue(naam).trim() || terugval;
+
+const etikettenTekst = (n) => vexel.t(n === 1 ? '{0} etiket' : '{0} etiketten', n);
 
 function voorinstellingNaam(v) {
   if (v.vorm === 'rond') {
-    const maat = v.b === v.h ? `rond ${mmTekst(v.b)} mm` : `ovaal ${mmTekst(v.b)} × ${mmTekst(v.h)} mm`;
+    const maat = v.b === v.h ? vexel.t('rond {0} mm', mmTekst(v.b)) : vexel.t('ovaal {0} × {1} mm', mmTekst(v.b), mmTekst(v.h));
     return `A4 · ${v.k} × ${v.r} · ${maat}`;
   }
   return `A4 · ${v.k} × ${v.r} · ${mmTekst(v.b)} × ${mmTekst(v.h)} mm`;
@@ -95,7 +145,7 @@ function bereken(w, tekengebied) {
   const past = Object.values(marges).every((m) => m > -0.01);
   const uit = { totaalB, totaalH, aantal, x0, y0, marges, past, tb, th };
   if (aantal > MAX_ETIKETTEN) {
-    uit.fout = `Dat zijn ${aantal.toLocaleString('nl-NL')} etiketten; er kunnen er hooguit ${MAX_ETIKETTEN.toLocaleString('nl-NL')} in één keer. Kies minder kolommen of rijen.`;
+    uit.fout = `Dat zijn ${aantal.toLocaleString(vexel.locale)} etiketten; er kunnen er hooguit ${MAX_ETIKETTEN.toLocaleString(vexel.locale)} in één keer. Kies minder kolommen of rijen.`;
   }
   return uit;
 }
@@ -129,9 +179,9 @@ function etiketVorm(w, x, y, naam) {
 
 function groepNaam(w) {
   const maat = w.vorm === 'rond'
-    ? (w.breedte === w.hoogte ? `rond ${mmTekst(w.breedte)} mm` : `ovaal ${mmTekst(w.breedte)} × ${mmTekst(w.hoogte)} mm`)
+    ? (w.breedte === w.hoogte ? vexel.t('rond {0} mm', mmTekst(w.breedte)) : vexel.t('ovaal {0} × {1} mm', mmTekst(w.breedte), mmTekst(w.hoogte)))
     : `${mmTekst(w.breedte)} × ${mmTekst(w.hoogte)} mm`;
-  return `Etiketvel ${w.kolommen} × ${w.rijen} · ${maat}`;
+  return vexel.t('Etiketvel {0} × {1} · {2}', w.kolommen, w.rijen, maat);
 }
 
 function bouwVormen(w, uitkomst, cmyk) {
@@ -145,7 +195,7 @@ function bouwVormen(w, uitkomst, cmyk) {
       n += 1;
       const x = (uitkomst.x0 + k * (w.breedte + w.tussenH)) * PT;
       const y = (uitkomst.y0 + r * (w.hoogte + w.tussenV)) * PT;
-      kinderen.push({ ...etiketVorm(w, x, y, `Etiket ${n}`), vulling: null, lijn, lijndikte: 0.25 });
+      kinderen.push({ ...etiketVorm(w, x, y, vexel.t('Etiket {0}', n)), vulling: null, lijn, lijndikte: 0.25 });
     }
   }
   return [{ soort: 'groep', naam: groepNaam(w), kinderen }];
@@ -246,14 +296,14 @@ async function toonVenster() {
       v.margeB.value = Math.round(uitkomst.y0 * 100) / 100;
     }
 
-    const maat = rond && w.breedte === w.hoogte ? `rond ${mmTekst(w.breedte)} mm` : `${mmTekst(w.breedte)} × ${mmTekst(w.hoogte)} mm`;
-    let tekst = `${uitkomst.aantal} ${uitkomst.aantal === 1 ? 'etiket' : 'etiketten'} ${rond && w.breedte === w.hoogte ? '' : 'van '}${maat}`
-      + ` · marge links ${mmTekst(uitkomst.marges.l)}, boven ${mmTekst(uitkomst.marges.b)} mm.`;
+    const cirkel = rond && w.breedte === w.hoogte;
+    const maat = cirkel ? vexel.t('rond {0} mm', mmTekst(w.breedte)) : `${mmTekst(w.breedte)} × ${mmTekst(w.hoogte)} mm`;
+    let tekst = vexel.t(cirkel ? '{0} {1} · marge links {2}, boven {3} mm.' : '{0} van {1} · marge links {2}, boven {3} mm.',
+      etikettenTekst(uitkomst.aantal), maat, mmTekst(uitkomst.marges.l), mmTekst(uitkomst.marges.b));
     const afr = Math.min(w.afronding, w.breedte / 2, w.hoogte / 2);
-    if (!rond && w.afronding > afr + 0.001) tekst += ` Hoekafronding begrensd tot ${mmTekst(afr)} mm.`;
+    if (!rond && w.afronding > afr + 0.001) tekst += ` ${vexel.t('Hoekafronding begrensd tot {0} mm.', mmTekst(afr))}`;
     if (!uitkomst.past) {
-      tekst += ` Past niet op het tekengebied (${mmTekst(uitkomst.tb)} × ${mmTekst(uitkomst.th)} mm): `
-        + 'kies minder of kleinere etiketten.';
+      tekst += ` ${vexel.t('Past niet op het tekengebied ({0} × {1} mm): kies minder of kleinere etiketten.', mmTekst(uitkomst.tb), mmTekst(uitkomst.th))}`;
     }
     if (uitkomst.fout) tekst = uitkomst.fout;
     if (doc.alleenLezen) tekst = 'Dit document is alleen-lezen; je kunt hier geen etiketten maken.';
@@ -320,9 +370,9 @@ async function toonVenster() {
     try {
       await vexel.maak(bouwVormen(w, uitkomst, doc.kleurruimte === 'cmyk'));
       await vexel.bewaar('instellingen', w);
-      const wat = `${uitkomst.aantal} ${uitkomst.aantal === 1 ? 'etiket' : 'etiketten'}`;
-      if (uitkomst.past) vexel.melding(`Etiketvel gemaakt: ${wat}.`, 'ok');
-      else vexel.melding(`Etiketvel gemaakt: ${wat}, maar ze vallen buiten het tekengebied.`, 'let');
+      const wat = etikettenTekst(uitkomst.aantal);
+      if (uitkomst.past) vexel.melding(vexel.t('Etiketvel gemaakt: {0}.', wat), 'ok');
+      else vexel.melding(vexel.t('Etiketvel gemaakt: {0}, maar ze vallen buiten het tekengebied.', wat), 'let');
       vexel.sluit();
     } catch (fout) {
       maakKnop.disabled = false;

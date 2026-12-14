@@ -2,6 +2,68 @@
 // Eigen werk van GuusLab, MIT-licentie.
 'use strict';
 
+// Engels (API 1.3): de Nederlandse tekst in de code is de sleutel. Vexel vertaalt daarmee het venster en
+// de meldingen. Wat niet in het venster komt (namen en tekst in het document, canvas) gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    Recht: 'Straight',
+    'Gebogen (boog)': 'Curved (arc)',
+    'Dubbel (twee punten)': 'Double (two heads)',
+    'Rond (cirkelpijl)': 'Round (circular arrow)',
+    'U-bocht': 'U-turn',
+    Handgetekend: 'Hand-drawn',
+    'Blokpijl met inkeping': 'Block arrow with notch',
+    'Chevron-rij': 'Row of chevrons',
+    Pijl: 'Arrow',
+    'Dubbele pijl': 'Double arrow',
+    Cirkelpijl: 'Circular arrow',
+    'Handgetekende pijl': 'Hand-drawn arrow',
+    Blokpijl: 'Block arrow',
+    'Rechte pijl': 'Straight arrow',
+    'Gebogen pijl': 'Curved arrow',
+    'Rij van {0} chevrons': 'Row of {0} chevrons',
+    Verbindingspijl: 'Connecting arrow',
+    'Verbindingspijl (chevrons)': 'Connecting arrow (chevrons)',
+    'De twee objecten liggen te dicht op elkaar (of overlappen) voor een pijl ertussen.':
+      'The two objects are too close together (or overlap) for an arrow between them.',
+    'Selecteer precies twee objecten om er een pijl tussen te zetten.': 'Select exactly two objects to put an arrow between them.',
+    'Midden op het tekengebied': 'Centre of the artboard',
+    'Tussen de twee geselecteerde objecten': 'Between the two selected objects',
+    'Tussen twee objecten (selecteer er twee)': 'Between two objects (select two)',
+    vervagend: 'fade',
+    rand: 'stroke',
+    'Andere lijn': 'New Line',
+    Vulling: 'Fill',
+    Randkleur: 'Stroke colour',
+    Lengte: 'Length',
+    Richting: 'Direction',
+    Tussenruimte: 'Gap',
+    Kromming: 'Curve',
+    Boog: 'Arc',
+    Aantal: 'Count',
+    Variant: 'Variation',
+    'Variant (zaadje)': 'Variation (seed)',
+    'Pijl maken': 'Make Arrow',
+    Annuleren: 'Cancel',
+    Plaats: 'Placement',
+    Waar: 'Where',
+    Vorm: 'Shape',
+    Dikte: 'Thickness',
+    'Punt breedte': 'Head width',
+    'Punt lengte': 'Head length',
+    Kleur: 'Colour',
+    'Vulling · rand': 'Fill · stroke',
+    '{0} van {1} mm, {2} mm dik.': '{0} · {1} mm, {2} mm thick.',
+    '{0} van {1} mm, {2} mm dik, tussen de selectie.': '{0} · {1} mm, {2} mm thick, between the selection.',
+    'Dit document is alleen-lezen: maak een kopie om hierin te tekenen.': 'This document is read-only: make a copy to draw in it.',
+    'Dat is te veel in één keer ({0} vormen, {1} punten). Kies minder of grotere elementen.':
+      'That is too much at once ({0} shapes, {1} points). Choose fewer or larger elements.',
+    'Dat lukte niet. Probeer het nog eens.': 'That did not work. Try again.',
+    'Verbindingspijl gemaakt.': 'Connecting arrow made.',
+    'Pijl gemaakt.': 'Arrow made.',
+  },
+});
+
 // ---- algemene hulpjes -------------------------------------------------------
 
 function maak(tag, opties = {}, ...kinderen) {
@@ -22,7 +84,7 @@ const leesGetal = (veld, terugval) => {
   return Number.isFinite(n) ? n : terugval;
 };
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
-const getal = (n, cijfers = 1) => n.toLocaleString('nl-NL', { maximumFractionDigits: cijfers });
+const getal = (n, cijfers = 1) => n.toLocaleString(vexel.locale, { maximumFractionDigits: cijfers });
 const css = (naam, terugval) => getComputedStyle(document.documentElement).getPropertyValue(naam).trim() || terugval;
 const PT_NAAR_MM = 25.4 / 72;
 const mmVan = (pt, cijfers = 0) => getal(pt * PT_NAAR_MM, cijfers);
@@ -560,7 +622,7 @@ function toonStatus(venster, doc, tekst, fout) {
 async function maakInVexel(venster, vormen, { instellingen, sleutel = 'instellingen', melding, opties }) {
   const t = telVormen(vormen);
   if (t.n > 5000 || t.p > 50000) {
-    vexel.melding(`Dat is te veel in één keer (${getal(t.n, 0)} vormen, ${getal(t.p, 0)} punten). Kies minder of grotere elementen.`, 'let');
+    vexel.melding(vexel.t('Dat is te veel in één keer ({0} vormen, {1} punten). Kies minder of grotere elementen.', getal(t.n, 0), getal(t.p, 0)), 'let');
     return;
   }
   venster.maakKnop.disabled = true;
@@ -720,7 +782,7 @@ function pijlLokaal(w, L, cmyk) {
     lijndikte: w.lijn ? Math.max(0.5, dikte * 0.08) : 0,
     lijnhoek: 'round',
   };
-  const pad = (subpad, naam) => ({ soort: 'pad', naam, subpaden: rond([subpad]), ...stijl });
+  const pad = (subpad, naam) => ({ soort: 'pad', naam: vexel.t(naam), subpaden: rond([subpad]), ...stijl });
   switch (w.soort) {
     case 'gebogen':
       return [pad(pijlOmtrek(boogBaan(L, (L * w.kromming) / 200), { dikte, kopB, kopL }), 'Pijl')];
@@ -885,7 +947,7 @@ function bouwVormen(w, doc, paar, cmyk) {
 
 function naamGroep(vormen, naam) {
   if (!naam) return vormen;
-  return vormen.map((v) => ({ ...v, naam: v.soort === 'groep' ? `${naam} (chevrons)` : naam }));
+  return vormen.map((v) => ({ ...v, naam: vexel.t(v.soort === 'groep' ? `${naam} (chevrons)` : naam) }));
 }
 
 // ---- de plaatjes op de soortknoppen ------------------------------------------------
@@ -1016,9 +1078,10 @@ async function toonVenster() {
     tekenVoorbeeld(doek, { kader, vormen: [...extra, ...vormen], ondergrond: '#eef1f5', marge: 12 });
     const naam = {
       recht: 'Rechte pijl', gebogen: 'Gebogen pijl', dubbel: 'Dubbele pijl', rond: 'Cirkelpijl', ubocht: 'U-bocht',
-      hand: 'Handgetekende pijl', blok: 'Blokpijl', chevron: `Rij van ${w.aantal} chevrons`,
+      hand: 'Handgetekende pijl', blok: 'Blokpijl', chevron: 'Rij van {0} chevrons',
     }[s];
-    const tekst = uit && !uit.fout ? `${naam} van ${mmVan(uit.lengte)} mm, ${mmVan(vexel.mm(w.dikte), 1)} mm dik${verbinden ? ', tussen de selectie' : ''}.` : '';
+    const tekst = uit && !uit.fout ? vexel.t(verbinden ? '{0} van {1} mm, {2} mm dik, tussen de selectie.' : '{0} van {1} mm, {2} mm dik.',
+      vexel.t(naam, w.aantal), mmVan(uit.lengte), mmVan(vexel.mm(w.dikte), 1)) : '';
     toonStatus(venster, doc, tekst, fout);
   }
 

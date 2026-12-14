@@ -2,6 +2,67 @@
 // Eigen werk van GuusLab, MIT-licentie.
 'use strict';
 
+// De Nederlandse tekst in de code is de sleutel; Vexel vertaalt het venster en de meldingen.
+vexel.vertaling({
+  en: {
+    Origineel: 'Original',
+    Voorvertoning: 'Preview',
+    'Voor/na': 'Before/After',
+    'Ingedrukt houden (of de toets V) toont het origineel': 'Press and hold (or hold the V key) to see the original',
+    Passend: 'Fit',
+    '100 %': '100%',
+    Standaard: 'Reset',
+    'Alle instellingen terugzetten': 'Reset all settings',
+    Annuleren: 'Cancel',
+    Toepassen: 'Apply',
+    'Andere variant': 'New Variation',
+    'variant {0}': 'variation {0}',
+    Vorm: 'Shape',
+    Blokken: 'Blocks',
+    Stippen: 'Dots',
+    Zeshoeken: 'Hexagons',
+    Blokgrootte: 'Block size',
+    'In pixels van de volle foto.': 'In pixels of the full photo.',
+    Stipgrootte: 'Dot size',
+    Voeg: 'Gap',
+    'Ruimte tussen de tegels, in de achtergrondkleur.': 'Space between the tiles, in the background colour.',
+    Achtergrond: 'Background',
+    Wit: 'White',
+    Zwart: 'Black',
+    Kleur: 'Colour',
+    Achtergrondkleur: 'Background colour',
+    'Kleuren beperken': 'Limit colours',
+    'Aantal kleuren': 'Number of colours',
+    'Ongeveer {0} × {1} {2} van {3} px{4}.': 'About {0} × {1} {2} of {3} px{4}.',
+    blokken: 'blocks',
+    stippen: 'dots',
+    zeshoeken: 'hexagons',
+    ', in {0} kleuren': ', in {0} colours',
+    'Je selectie bevat geen foto.': 'Your selection has no photo.',
+    'Er is niets geselecteerd.': 'Nothing is selected.',
+    "Op alle {0} geselecteerde foto's (voorbeeld: de eerste).": 'Applies to all {0} selected photos (preview: the first).',
+    'Een CMYK-foto wordt na toepassen RGB.': 'A CMYK photo becomes RGB when you apply.',
+    'Dit document is alleen-lezen: je kunt kijken, niet toepassen.': 'This document is read-only: you can look, but not apply.',
+    '100 % · {0} × {1} px · sleep om te verschuiven': '100% · {0} × {1} px · drag to pan',
+    'Ware grootte laden…': 'Loading actual size…',
+    'De foto kon niet op ware grootte worden gelezen.': 'The photo could not be read at actual size.',
+    'Dit lukt niet in de voorvertoning.': "This doesn't work in the preview.",
+    'Bezig…': 'Working…',
+    'Bezig met de foto op volle resolutie…': 'Working on the photo at full resolution…',
+    'Bezig met foto {0} van {1}…': 'Working on photo {0} of {1}…',
+    'Het toepassen is niet gelukt.': 'Applying failed.',
+    'Selecteer eerst een foto (Bestand › Plaatsen).': 'Select a photo first (File › Place).',
+    'Je selectie bevat vormen, maar geen foto. Klik een foto aan en open dit venster opnieuw.':
+      'Your selection has shapes, but no photo. Click a photo and open this window again.',
+    'Klik een foto aan en open dit venster opnieuw.': 'Click a photo and open this window again.',
+    'Voorvertoning laden…': 'Loading preview…',
+    'De foto kon niet worden gelezen.': 'The photo could not be read.',
+    'Pixeleren toegepast op {0}.': 'Pixelate applied to {0}.',
+    '{0} foto': '{0} photo',
+    "{0} foto's": '{0} photos',
+  },
+});
+
 // ---- Het fotovenster ---------------------------------------------------------
 // Dezelfde opbouw in alle fotobewerkers: links een grote live voorvertoning,
 // rechts de instellingen, onderin een samenvatting en Toepassen.
@@ -24,7 +85,7 @@ function el(tag, opties = {}, ...kinderen) {
 }
 
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
-const getalTekst = (n, d = 0) => Number(n).toLocaleString('nl-NL', { minimumFractionDigits: d, maximumFractionDigits: d });
+const getalTekst = (n, d = 0) => Number(n).toLocaleString(vexel.locale, { minimumFractionDigits: d, maximumFractionDigits: d });
 const pauze = () => new Promise((klaar) => requestAnimationFrame(() => setTimeout(klaar, 0)));
 const meervoud = (n, een, veel) => `${getalTekst(n)} ${n === 1 ? een : veel}`;
 
@@ -274,7 +335,7 @@ async function fotoVenster(def) {
   }
 
   function toonLeeg(kop, uitleg) {
-    leeg.replaceChildren(el('strong', { tekst: kop }), uitleg ? el('span', { klasse: 'uitleg', tekst: uitleg }) : null);
+    leeg.replaceChildren(el('strong', { tekst: kop }), uitleg ? el('span', { klasse: 'uitleg', tekst: uitleg }) : '');
     leeg.hidden = false;
   }
 

@@ -60,3 +60,15 @@ Stippelen bewaart alleen zijn eigen instellingen.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Stippling turns a photo into a drawing of evenly spaced vector dots that sit closer
+together where the photo is dark. Select one or more photos and choose **Plugins ›
+Stippling…**. Set **Dots**, **Dot size**, **Variation** and **Evenness**, then
+**Colour**, **Brightness**, **Contrast** and **Light tones**. Hold **Before/After** to
+see the photo and use **Loupe** to zoom in. Click **Stipple**; the photo itself stays.
+
+Permissions: reading the selection (`selectie.lezen`) and its photos (`beeld.lezen`),
+to measure light and dark, and changing the document (`document.schrijven`), to draw
+the dots. It stores only its own settings.

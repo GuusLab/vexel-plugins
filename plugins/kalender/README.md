@@ -56,3 +56,16 @@ Kalender leest je selectie niet en bewaart alleen zijn eigen instellingen.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Makes a monthly or yearly calendar with ISO week numbers, Dutch public holidays
+and room for notes.
+
+Choose **Make Calendar…**, then **Month** or **Year (12 months)**, the year and
+the **Language** of the calendar itself (Dutch or English; it starts in the
+language of Vexel). Set **Colour**, **Borders** and **Margin**, tick what you want
+to show and click **Make Calendar**. Weeks start on Monday.
+
+Permission: changing the document (to draw the calendar). The plugin does not
+read your selection.

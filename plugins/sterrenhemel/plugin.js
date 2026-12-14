@@ -2,6 +2,86 @@
 // Eigen werk van GuusLab, MIT-licentie.
 'use strict';
 
+// De Nederlandse tekst is de sleutel; Vexel vertaalt het venster en de meldingen.
+// Wat in het document of op een canvas komt gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    Vullen: 'Fill',
+    'Tekengebied met afloop': 'Artboard with bleed',
+    Tekengebied: 'Artboard',
+    'Selectie (het kader)': 'Selection (its bounds)',
+    Hemel: 'Sky',
+    Verloop: 'Gradient',
+    Middernacht: 'Midnight',
+    Schemering: 'Twilight',
+    'Blauw uur': 'Blue hour',
+    Inktzwart: 'Ink black',
+    Sterren: 'Stars',
+    'per dm²': 'per dm²',
+    Stergrootte: 'Star size',
+    Melkweg: 'Milky Way',
+    Hoek: 'Angle',
+    Twinkels: 'Twinkles',
+    Beelden: 'Figures',
+    Namen: 'Names',
+    Maan: 'Moon',
+    Grootte: 'Size',
+    'Geen maan': 'No moon',
+    'Wassende sikkel': 'Waxing crescent',
+    'Eerste kwartier': 'First quarter',
+    'Wassende maan': 'Waxing gibbous',
+    'Volle maan': 'Full moon',
+    'Afnemende maan': 'Waning gibbous',
+    'Laatste kwartier': 'Last quarter',
+    'Afnemende sikkel': 'Waning crescent',
+    Zaadje: 'Seed',
+    Anders: 'Shuffle',
+    'Een ander zaadje: dezelfde instellingen, een andere hemel': 'A different seed: the same settings, another sky',
+    'Achteraan in de laag': 'At the back of the layer',
+    Annuleren: 'Cancel',
+    'Sterrenhemel maken': 'Make Starry Sky',
+    'Grote Beer': 'Great Bear',
+    Orion: 'Orion',
+    Cassiopeia: 'Cassiopeia',
+    Zwaan: 'Cygnus',
+    Leeuw: 'Leo',
+    Schorpioen: 'Scorpius',
+    'Kleine Beer': 'Little Bear',
+    'Band {0}': 'Band {0}',
+    'Sterren, zwak': 'Stars, faint',
+    'Sterren, klein': 'Stars, small',
+    'Sterren, middel': 'Stars, medium',
+    'Sterren, helder': 'Stars, bright',
+    'Nevel {0}': 'Nebula {0}',
+    'Stofbaan {0}': 'Dust lane {0}',
+    Lijnen: 'Lines',
+    Naam: 'Name',
+    'Twinkel {0}': 'Twinkle {0}',
+    Gloed: 'Glow',
+    'Gloed {0}': 'Glow {0}',
+    Ster: 'Star',
+    Sterrenbeelden: 'Constellations',
+    Schaduwkant: 'Dark side',
+    Verlicht: 'Lit side',
+    Kraters: 'Craters',
+    'Maan ({0})': 'Moon ({0})',
+    Sterrenhemel: 'Starry sky',
+    'Er is niets geselecteerd. Selecteer een vorm, of kies "Tekengebied" bij Vullen.':
+      'Nothing is selected. Select a shape, or choose "Artboard" under Fill.',
+    'De selectie is te klein voor een sterrenhemel.': 'The selection is too small for a starry sky.',
+    'Te veel sterren ({0}; hooguit ongeveer 11.000). Kies minder sterren per dm² of minder melkweg.':
+      'Too many stars ({0}; at most about 11,000). Choose fewer stars per dm² or less Milky Way.',
+    'Dit document is alleen-lezen: je kunt hier niets aan toevoegen.': 'This document is read-only: you cannot add anything here.',
+    '{0} sterren': '{0} stars',
+    '1 sterrenbeeld': '1 constellation',
+    '{0} sterrenbeelden': '{0} constellations',
+    '1 twinkel': '1 twinkle',
+    '{0} twinkels': '{0} twinkles',
+    'Sterrenhemel gemaakt: {0} sterren.': 'Starry sky made: {0} stars.',
+    'De sterrenhemel kon niet worden gemaakt.': 'The starry sky could not be made.',
+  },
+});
+
 // ---- venster-hulpjes -------------------------------------------------------
 
 function maak(tag, opties = {}, ...kinderen) {
@@ -22,7 +102,7 @@ const leesGetal = (veld, terugval) => {
   return Number.isFinite(n) && String(veld.value).trim() !== '' ? n : terugval;
 };
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
-const getal = (n, cijfers = 1) => n.toLocaleString('nl-NL', { maximumFractionDigits: cijfers });
+const getal = (n, cijfers = 1) => n.toLocaleString(vexel.locale, { maximumFractionDigits: cijfers });
 
 function getalVeld(waarde, min, max, stap, naam) {
   const veld = maak('input', { klasse: 'veld', type: 'number', value: waarde, min, max, step: stap, inputmode: 'decimal' });
@@ -433,10 +513,10 @@ function maakHemel(w, vak, cmyk) {
   for (let i = 0; i < n; i++) {
     const y0 = vak.y + (vak.h * i) / n;
     const h = vak.h / n + (i < n - 1 ? 1.5 : 0);
-    banden.push({ soort: 'rechthoek', naam: n > 1 ? `Band ${i + 1}` : 'Hemel', x: rond(vak.x), y: rond(y0), b: rond(vak.b), h: rond(h),
+    banden.push({ soort: 'rechthoek', naam: n > 1 ? vexel.t('Band {0}', i + 1) : vexel.t('Hemel'), x: rond(vak.x), y: rond(y0), b: rond(vak.b), h: rond(h),
       vulling: K(hemelKleur(w.verloop ? hemel.stops : [hemel.stops[0]], n > 1 ? (i + 0.5) / n : 0)), lijn: null, lijndikte: 0 });
   }
-  kinderen.push(n > 1 ? { soort: 'groep', naam: 'Hemel', kinderen: banden } : banden[0]);
+  kinderen.push(n > 1 ? { soort: 'groep', naam: vexel.t('Hemel'), kinderen: banden } : banden[0]);
 
   // De maan, met wat vrije ruimte eromheen.
   const fase = FASEN[w.fase] || FASEN.geen;
@@ -521,7 +601,7 @@ function maakHemel(w, vak, cmyk) {
       const sub = vlekSubpad(x, y, rx, rx * (0.3 + kans() * 0.3), hoek + (kans() - 0.5) * 0.5, vak);
       if (!sub) continue;
       const kleur = hemel.nevel[Math.floor(kans() * hemel.nevel.length)];
-      nevels.push({ soort: 'pad', naam: `Nevel ${nevels.length + 1}`, subpaden: [sub],
+      nevels.push({ soort: 'pad', naam: vexel.t('Nevel {0}', nevels.length + 1), subpaden: [sub],
         vulling: K(kleur), lijn: null, lijndikte: 0, dekking: rond((breed ? 0.035 : 0.045 + kans() * 0.04) * (0.5 + melkweg * 0.7)) });
     }
     // Een paar smalle, donkere stofbanen door het midden.
@@ -535,9 +615,9 @@ function maakHemel(w, vak, cmyk) {
       if (!sub) continue;
       const stof = hemelKleur(w.verloop ? hemel.stops : [hemel.stops[0]], (y - vak.y) / vak.h);
       stof[3] = Math.min(100, stof[3] + 25);
-      nevels.push({ soort: 'pad', naam: `Stofbaan ${i + 1}`, subpaden: [sub], vulling: K(stof), lijn: null, lijndikte: 0, dekking: 0.16 });
+      nevels.push({ soort: 'pad', naam: vexel.t('Stofbaan {0}', i + 1), subpaden: [sub], vulling: K(stof), lijn: null, lijndikte: 0, dekking: 0.16 });
     }
-    kinderen.push({ soort: 'groep', naam: 'Melkweg', kinderen: nevels });
+    kinderen.push({ soort: 'groep', naam: vexel.t('Melkweg'), kinderen: nevels });
   }
 
   // Sterrenbeelden: verspreid, niet over elkaar en niet over de maan.
@@ -588,15 +668,15 @@ function maakHemel(w, vak, cmyk) {
       ] };
     });
     const delen = [
-      { soort: 'pad', naam: 'Lijnen', subpaden: lijnen, vulling: null, lijn: lijnKleur, lijndikte: rond(0.5 * groot * begrens(korte / 500, 0.6, 1.5)), lijneinde: 'round', dekking: 0.6 },
-      { soort: 'pad', naam: 'Sterren', subpaden: punten.map((p) => cirkel(rond(p.x), rond(p.y), rond(p.r))), vulling: sterKleur, lijn: null, lijndikte: 0 },
+      { soort: 'pad', naam: vexel.t('Lijnen'), subpaden: lijnen, vulling: null, lijn: lijnKleur, lijndikte: rond(0.5 * groot * begrens(korte / 500, 0.6, 1.5)), lijneinde: 'round', dekking: 0.6 },
+      { soort: 'pad', naam: vexel.t('Sterren'), subpaden: punten.map((p) => cirkel(rond(p.x), rond(p.y), rond(p.r))), vulling: sterKleur, lijn: null, lijndikte: 0 },
     ];
     if (w.namen) {
       const onder = Math.max(...punten.map((p) => p.y));
-      delen.push({ soort: 'tekst', naam: 'Naam', x: rond(plek.x), y: rond(Math.min(vak.y + vak.h - 6, onder + 12)), inhoud: beeld.naam.toUpperCase(),
+      delen.push({ soort: 'tekst', naam: vexel.t('Naam'), x: rond(plek.x), y: rond(Math.min(vak.y + vak.h - 6, onder + 12)), inhoud: vexel.t(beeld.naam).toUpperCase(),
         grootte: rond(begrens(korte * 0.016, 5, 11)), gewicht: 500, letterafstand: 180, uitlijning: 'midden', vulling: lijnKleur, dekking: 0.75 });
     }
-    beelden.push({ soort: 'groep', naam: beeld.naam, kinderen: delen });
+    beelden.push({ soort: 'groep', naam: vexel.t(beeld.naam), kinderen: delen });
   }
 
   // Twinkels: een paar heldere sterren met vier punten en een zachte gloed.
@@ -610,9 +690,9 @@ function maakHemel(w, vak, cmyk) {
       if (vrij.every((o) => Math.hypot(o.x - x, o.y - y) > o.r * 0.8)) break;
     }
     const r = (3 + kans() * kans() * 6) * groot * begrens(korte / 500, 0.45, 2);
-    twinkels.push({ soort: 'groep', naam: `Twinkel ${i + 1}`, kinderen: [
-      { soort: 'pad', naam: 'Gloed', subpaden: [cirkel(rond(x), rond(y), rond(r * 0.55))], vulling: sterKleur, lijn: null, lijndikte: 0, dekking: 0.18 },
-      { soort: 'pad', naam: 'Ster', subpaden: [twinkelSubpad(x, y, r, (kans() - 0.5) * 0.3 - Math.PI / 2)], vulling: sterKleur, lijn: null, lijndikte: 0 },
+    twinkels.push({ soort: 'groep', naam: vexel.t('Twinkel {0}', i + 1), kinderen: [
+      { soort: 'pad', naam: vexel.t('Gloed'), subpaden: [cirkel(rond(x), rond(y), rond(r * 0.55))], vulling: sterKleur, lijn: null, lijndikte: 0, dekking: 0.18 },
+      { soort: 'pad', naam: vexel.t('Ster'), subpaden: [twinkelSubpad(x, y, r, (kans() - 0.5) * 0.3 - Math.PI / 2)], vulling: sterKleur, lijn: null, lijndikte: 0 },
     ] });
   }
 
@@ -620,13 +700,13 @@ function maakHemel(w, vak, cmyk) {
   const sterGroep = [];
   sterren.forEach((lijst, k) => {
     for (let i = 0; i < lijst.length; i += GRENS.subpaden) {
-      sterGroep.push({ soort: 'pad', naam: KLASSEN[k].naam + (lijst.length > GRENS.subpaden ? ` (${i / GRENS.subpaden + 1})` : ''),
+      sterGroep.push({ soort: 'pad', naam: vexel.t(KLASSEN[k].naam) + (lijst.length > GRENS.subpaden ? ` (${i / GRENS.subpaden + 1})` : ''),
         subpaden: lijst.slice(i, i + GRENS.subpaden), vulling: sterKleur, lijn: null, lijndikte: 0, dekking: KLASSEN[k].dekking });
     }
   });
-  if (sterGroep.length) kinderen.push({ soort: 'groep', naam: 'Sterren', kinderen: sterGroep });
-  if (twinkels.length) kinderen.push({ soort: 'groep', naam: 'Twinkels', kinderen: twinkels });
-  if (beelden.length) kinderen.push({ soort: 'groep', naam: 'Sterrenbeelden', kinderen: beelden });
+  if (sterGroep.length) kinderen.push({ soort: 'groep', naam: vexel.t('Sterren'), kinderen: sterGroep });
+  if (twinkels.length) kinderen.push({ soort: 'groep', naam: vexel.t('Twinkels'), kinderen: twinkels });
+  if (beelden.length) kinderen.push({ soort: 'groep', naam: vexel.t('Sterrenbeelden'), kinderen: beelden });
 
   if (maan) {
     const maanKleur = meng(hemel.ster, [0, 6, 22, 0], 0.6);
@@ -636,13 +716,13 @@ function maakHemel(w, vak, cmyk) {
     for (let i = 6; i >= 1; i--) {
       const gr = Math.min(maan.r * (1 + i * 0.13), ruimte);
       if (gr <= maan.r * 1.02) continue;
-      delen.push({ soort: 'ellips', naam: `Gloed ${i}`, cx: rond(maan.x), cy: rond(maan.y), rx: rond(gr), ry: rond(gr),
+      delen.push({ soort: 'ellips', naam: vexel.t('Gloed {0}', i), cx: rond(maan.x), cy: rond(maan.y), rx: rond(gr), ry: rond(gr),
         vulling: K(maanKleur), lijn: null, lijndikte: 0, dekking: 0.028 });
     }
     // Het donkere deel, net iets lichter dan de hemel (aardschijn).
-    delen.push({ soort: 'ellips', naam: 'Schaduwkant', cx: rond(maan.x), cy: rond(maan.y), rx: rond(maan.r), ry: rond(maan.r),
+    delen.push({ soort: 'ellips', naam: vexel.t('Schaduwkant'), cx: rond(maan.x), cy: rond(maan.y), rx: rond(maan.r), ry: rond(maan.r),
       vulling: K(meng(hemelKleur(hemel.stops, (maan.y - vak.y) / vak.h), maanKleur, 0.14)), lijn: null, lijndikte: 0 });
-    delen.push({ soort: 'pad', naam: 'Verlicht', subpaden: [maanSubpad(maan.x, maan.y, maan.r, fase.f, fase.kant)], vulling: K(maanKleur), lijn: null, lijndikte: 0 });
+    delen.push({ soort: 'pad', naam: vexel.t('Verlicht'), subpaden: [maanSubpad(maan.x, maan.y, maan.r, fase.f, fase.kant)], vulling: K(maanKleur), lijn: null, lijndikte: 0 });
     // Kraters, alleen op het verlichte deel.
     const k = 1 - 2 * fase.f;
     const verlicht = (x, y) => {
@@ -661,14 +741,14 @@ function maakHemel(w, vak, cmyk) {
       if (rand && kraters.every((q) => Math.hypot(q.x - x, q.y - y) > q.r + r)) kraters.push({ x, y, r });
     }
     if (kraters.length) {
-      delen.push({ soort: 'pad', naam: 'Kraters', subpaden: kraters.map((q) => ellipsSubpad(q.x, q.y, q.r, q.r * 0.9, kans())),
+      delen.push({ soort: 'pad', naam: vexel.t('Kraters'), subpaden: kraters.map((q) => ellipsSubpad(q.x, q.y, q.r, q.r * 0.9, kans())),
         vulling: K(meng(maanKleur, [10, 15, 30, 10], 0.7)), lijn: null, lijndikte: 0, dekking: 0.55 });
     }
-    kinderen.push({ soort: 'groep', naam: `Maan (${fase.naam.toLowerCase()})`, kinderen: delen });
+    kinderen.push({ soort: 'groep', naam: vexel.t('Maan ({0})', vexel.t(fase.naam).toLowerCase()), kinderen: delen });
   }
 
   const totaalSterren = sterren.reduce((s, l) => s + l.length, 0);
-  return { vormen: [{ soort: 'groep', naam: 'Sterrenhemel', kinderen }], sterren: totaalSterren, beelden: beelden.length };
+  return { vormen: [{ soort: 'groep', naam: vexel.t('Sterrenhemel'), kinderen }], sterren: totaalSterren, beelden: beelden.length };
 }
 
 // ---- het venster ----------------------------------------------------------
@@ -806,9 +886,13 @@ async function toonVenster() {
     else if (uitkomst.fout) samenvatting.textContent = uitkomst.fout;
     else {
       const fase = FASEN[w.fase] || FASEN.geen;
-      samenvatting.textContent = `${getal(uitkomst.sterren, 0)} sterren, ${uitkomst.beelden} sterrenbeeld${uitkomst.beelden === 1 ? '' : 'en'}, `
-        + `${w.twinkels} twinkel${w.twinkels === 1 ? '' : 's'}${fase.f ? ', ' + fase.naam.toLowerCase() : ''} `
-        + `(${getal(g.b / vexel.mm(1), 0)} × ${getal(g.h / vexel.mm(1), 0)} mm).`;
+      const delen = [
+        vexel.t('{0} sterren', getal(uitkomst.sterren, 0)),
+        uitkomst.beelden === 1 ? vexel.t('1 sterrenbeeld') : vexel.t('{0} sterrenbeelden', uitkomst.beelden),
+        w.twinkels === 1 ? vexel.t('1 twinkel') : vexel.t('{0} twinkels', w.twinkels),
+      ];
+      if (fase.f) delen.push(vexel.t(fase.naam).toLowerCase());
+      samenvatting.textContent = `${delen.join(', ')} (${getal(g.b / vexel.mm(1), 0)} × ${getal(g.h / vexel.mm(1), 0)} mm).`;
     }
   }
   function plan() {

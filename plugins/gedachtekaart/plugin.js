@@ -2,6 +2,69 @@
 // Eigen werk, MIT-licentie (zie de README van deze repo).
 'use strict';
 
+// Engels (API 1.3): de Nederlandse tekst in de code is de sleutel. Vexel vertaalt daarmee het venster en
+// de meldingen. Wat niet in het venster komt (namen en tekst in het document, canvas) gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    Fris: 'Fresh',
+    Zakelijk: 'Business',
+    Aarde: 'Earth',
+    'Eén kleur': 'Single colour',
+    Grijs: 'Grey',
+    Annuleren: 'Cancel',
+    'Dit lukte niet: {0}. Probeer andere invoer.': 'This did not work: {0}. Try different input.',
+    'Dit worden te veel vormen ({0}) of punten ({1}); maak het kleiner.': 'This gives too many shapes ({0}) or points ({1}); make it smaller.',
+    'Dit document is alleen-lezen: je kunt hier niets toevoegen.': 'This document is read-only: you cannot add anything here.',
+    'Verkleind tot {0}% om op het tekengebied te passen.': 'Scaled down to {0}% to fit the artboard.',
+    'De tekst wordt dan erg klein.': 'The text becomes very small.',
+    'Er is nog niets om te maken.': 'There is nothing to make yet.',
+    'Het kon niet worden gemaakt.': 'It could not be made.',
+    'Nieuwe huisstijl': 'New brand identity',
+    Beeldmerk: 'Symbol',
+    Woordmerk: 'Wordmark',
+    Kleuren: 'Colours',
+    Hoofdkleur: 'Main colour',
+    Steunkleuren: 'Accent colours',
+    Letters: 'Typefaces',
+    Koppen: 'Headings',
+    'Lopende tekst': 'Body text',
+    Drukwerk: 'Print',
+    Visitekaartjes: 'Business cards',
+    Briefpapier: 'Letterheads',
+    Folders: 'Leaflets',
+    'Sociale media': 'Social media',
+    'Typ een onderwerp, en daaronder ingesprongen (tab of twee spaties) de takken.': 'Type a topic, then the branches below it, indented with a tab or two spaces.',
+    'Dat zijn {0} regels; hooguit 300 in één gedachtekaart.': 'That is {0} lines; the limit is 300 in one concept map.',
+    'Tak · {0}': 'Branch · {0}',
+    Takken: 'Branches',
+    Teksten: 'Text',
+    'Midden · {0}': 'Centre · {0}',
+    Vorm: 'Shape',
+    Onderwerp: 'Topic',
+    'Er zijn nog geen takken: spring regels in onder het onderwerp.': 'There are no branches yet: indent lines below the topic.',
+    '{0} regel stond niet ingesprongen en is een hoofdtak geworden.': '{0} line was not indented and became a main branch.',
+    '{0} regels stonden niet ingesprongen en zijn hoofdtakken geworden.': '{0} lines were not indented and became main branches.',
+    Gedachtekaart: 'Concept map',
+    '{0} hoofdtak ({1} rechts, {2} links), {3} takken in totaal.': '{0} main branch ({1} right, {2} left), {3} branches in total.',
+    '{0} hoofdtakken ({1} rechts, {2} links), {3} takken in totaal.': '{0} main branches ({1} right, {2} left), {3} branches in total.',
+    'Gedachtekaart maken': 'Make Concept Map',
+    'Gedachtekaart gemaakt met {0} tak.': 'Concept map made with {0} branch.',
+    'Gedachtekaart gemaakt met {0} takken.': 'Concept map made with {0} branches.',
+    'Onderwerp en takken': 'Topic and branches',
+    'Eerste regel: het onderwerp. Spring in (tab of twee spaties) voor takken en subtakken.':
+      'First line: the topic. Indent (tab or two spaces) for branches and sub-branches.',
+    'Donker vlak': 'Dark fill',
+    'Wit met rand': 'White with outline',
+    Donker: 'Dark',
+    'Kleur van de tak': 'Branch colour',
+    Midden: 'Centre',
+    Tekst: 'Text',
+    Letter: 'Text size',
+    Takdikte: 'Branch thickness',
+    'Ruimte tussen takken': 'Branch spacing',
+  },
+});
+
 // ---- hulpjes voor het venster ----------------------------------------------
 
 function maak(tag, opties = {}, ...kinderen) {
@@ -78,7 +141,7 @@ const leesGetal = (veld, terugval) => {
 };
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
 const css = (naam, terugval) => getComputedStyle(document.documentElement).getPropertyValue(naam).trim() || terugval;
-const nl = (n, cijfers = 1) => n.toLocaleString('nl-NL', { maximumFractionDigits: cijfers });
+const nl = (n, cijfers = 1) => n.toLocaleString(vexel.locale, { maximumFractionDigits: cijfers });
 const naarMm = (pt) => pt / vexel.mm(1);
 
 /** Canvas op de juiste pixeldichtheid; geeft { g, b, h } terug. */
@@ -521,11 +584,11 @@ async function startVenster(opzet) {
     try {
       uitkomst = opzet.bouw(w, doc, cmyk);
     } catch (fout) {
-      uitkomst = { fout: `Dit lukte niet: ${fout && fout.message ? fout.message : fout}. Probeer andere invoer.` };
+      uitkomst = { fout: vexel.t('Dit lukte niet: {0}. Probeer andere invoer.', fout && fout.message ? fout.message : fout) };
     }
     if (uitkomst.vormen && !uitkomst.fout) {
       const t = tel(uitkomst.vormen);
-      if (t.n > 5000 || t.p > 50000) uitkomst.fout = `Dit worden te veel vormen (${t.n}) of punten (${t.p}); maak het kleiner.`;
+      if (t.n > 5000 || t.p > 50000) uitkomst.fout = vexel.t('Dit worden te veel vormen ({0}) of punten ({1}); maak het kleiner.', t.n, t.p);
       else {
         const geplaatst = zetOpTekengebied(uitkomst.vormen, doc, vexel.mm(opzet.marge ? opzet.marge(w) : 10));
         uitkomst.vormen = rondAf(geplaatst.vormen);
@@ -541,8 +604,8 @@ async function startVenster(opzet) {
     else {
       const extra = [...(uitkomst.waarschuwingen || [])];
       if (uitkomst.schaal < 0.95) {
-        extra.push(`Verkleind tot ${Math.round(uitkomst.schaal * 100)}% om op het tekengebied te passen.`);
-        if (uitkomst.kleinsteLetter && uitkomst.kleinsteLetter * uitkomst.schaal < 6) extra.push('De tekst wordt dan erg klein.');
+        extra.push(vexel.t('Verkleind tot {0}% om op het tekengebied te passen.', Math.round(uitkomst.schaal * 100)));
+        if (uitkomst.kleinsteLetter && uitkomst.kleinsteLetter * uitkomst.schaal < 6) extra.push(vexel.t('De tekst wordt dan erg klein.'));
       }
       samenvatting.textContent = [uitkomst.samenvatting, ...extra].filter(Boolean).join(' ');
     }
@@ -622,7 +685,7 @@ const VOORBEELD = [
   '  Online',
   '    Website',
   '    Sociale media',
-].join('\n');
+].map((regel) => vexel.t(regel)).join('\n');
 
 const STANDAARD = { tekst: VOORBEELD, palet: 'fris', grootte: 9, dikte: 7, midden: 'donker', tekstKleur: 'donker', ruimte: 100 };
 
@@ -689,7 +752,7 @@ function bouw(w, doc, cmyk) {
   const alle = [];
   const loop = (k) => { alle.push(k); k.kinderen.forEach(loop); };
   loop(midden);
-  if (alle.length > 300) return { fout: `Dat zijn ${alle.length} regels; hooguit 300 in één gedachtekaart.` };
+  if (alle.length > 300) return { fout: vexel.t('Dat zijn {0} regels; hooguit 300 in één gedachtekaart.', alle.length) };
   const s = w.grootte;
   const ruimte = w.ruimte / 100;
   const grootteVan = (d) => (d === 1 ? s * 1.1 : d === 2 ? s : s * 0.9);
@@ -778,30 +841,32 @@ function bouw(w, doc, cmyk) {
     };
     teken(hoofd, { x: hoofd.kant * rx * 0.35, y: 0 }, W0);
     groepen.push({
-      soort: 'groep', naam: `Tak · ${hoofd.naam}`.slice(0, 100), kinderen: [
-        { soort: 'pad', naam: 'Takken', subpaden, vulling: kl, lijn: null },
-        { soort: 'groep', naam: 'Teksten', kinderen: teksten },
+      soort: 'groep', naam: vexel.t('Tak · {0}', hoofd.naam).slice(0, 100), kinderen: [
+        { soort: 'pad', naam: vexel.t('Takken'), subpaden, vulling: kl, lijn: null },
+        { soort: 'groep', naam: vexel.t('Teksten'), kinderen: teksten },
       ],
     });
   });
   const donker = w.midden === 'donker';
   const mk = donker ? kleur([70, 50, 30, 60], '#26323f', cmyk) : wit;
   groepen.push({
-    soort: 'groep', naam: `Midden · ${midden.naam}`.slice(0, 100), kinderen: [
-      { soort: 'pad', naam: 'Vorm', subpaden: [ellipsSubpad(0, 0, rx, ry)], vulling: mk, lijn: donker ? null : kleur([70, 50, 30, 60], '#26323f', cmyk),
+    soort: 'groep', naam: vexel.t('Midden · {0}', midden.naam).slice(0, 100), kinderen: [
+      { soort: 'pad', naam: vexel.t('Vorm'), subpaden: [ellipsSubpad(0, 0, rx, ry)], vulling: mk, lijn: donker ? null : kleur([70, 50, 30, 60], '#26323f', cmyk),
         lijndikte: donker ? 0 : Math.max(1, s * 0.15) },
       {
-        soort: 'tekst', naam: 'Onderwerp', x: 0, y: -mth / 2 + mg * 0.74, inhoud: middenRegels.join('\n'), grootte: mg, gewicht: 700,
+        soort: 'tekst', naam: vexel.t('Onderwerp'), x: 0, y: -mth / 2 + mg * 0.74, inhoud: middenRegels.join('\n'), grootte: mg, gewicht: 700,
         regelafstand: mg * 1.2, uitlijning: 'midden', vulling: donker ? wit : zwart, lijn: null,
       },
     ],
   });
   const waarschuwingen = [];
-  if (!takken.length) waarschuwingen.push('Er zijn nog geen takken: spring regels in onder het onderwerp.');
-  if (los) waarschuwingen.push(`${los} ${los === 1 ? 'regel stond' : 'regels stonden'} niet ingesprongen en ${los === 1 ? 'is een hoofdtak' : 'zijn hoofdtakken'} geworden.`);
+  if (!takken.length) waarschuwingen.push(vexel.t('Er zijn nog geen takken: spring regels in onder het onderwerp.'));
+  if (los) waarschuwingen.push(vexel.t(los === 1 ? '{0} regel stond niet ingesprongen en is een hoofdtak geworden.'
+    : '{0} regels stonden niet ingesprongen en zijn hoofdtakken geworden.', los));
   return {
-    vormen: [{ soort: 'groep', naam: 'Gedachtekaart', kinderen: groepen }],
-    samenvatting: `${takken.length} ${takken.length === 1 ? 'hoofdtak' : 'hoofdtakken'} (${rechts.length} rechts, ${links.length} links), ${alle.length - 1} takken in totaal.`,
+    vormen: [{ soort: 'groep', naam: vexel.t('Gedachtekaart'), kinderen: groepen }],
+    samenvatting: vexel.t(takken.length === 1 ? '{0} hoofdtak ({1} rechts, {2} links), {3} takken in totaal.'
+      : '{0} hoofdtakken ({1} rechts, {2} links), {3} takken in totaal.', takken.length, rechts.length, links.length, alle.length - 1),
     waarschuwingen, kleinsteLetter: s * 0.9, aantal: alle.length - 1,
   };
 }
@@ -813,7 +878,7 @@ vexel.opCommando('maken', () => startVenster({
   knop: 'Gedachtekaart maken',
   voorbeeldHoogte: 220,
   marge: () => 10,
-  melding: (u) => `Gedachtekaart gemaakt met ${u.aantal} ${u.aantal === 1 ? 'tak' : 'takken'}.`,
+  melding: (u) => vexel.t(u.aantal === 1 ? 'Gedachtekaart gemaakt met {0} tak.' : 'Gedachtekaart gemaakt met {0} takken.', u.aantal),
   bouw,
   velden(w0) {
     const invoer = tekstVak('Onderwerp en takken', w0.tekst, 'Eerste regel: het onderwerp. Spring in (tab of twee spaties) voor takken en subtakken.',

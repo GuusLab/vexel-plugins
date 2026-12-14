@@ -58,3 +58,16 @@ Confetti bewaart alleen zijn eigen instellingen.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Scatter dots, strips, triangles, squiggles and stars that never touch, over the
+artboard (with or without bleed) or inside the bounds of your selection.
+
+Choose **Scatter Confetti…**, tick the **Pieces** you want, pick **Colours** and set
+**Size**, **Density**, **Max. rotation** and **Placement** (everywhere, along the edge or
+with a clear centre). **New Variation** gives another random layout; **Scatter** draws it,
+with one group per colour.
+
+Permissions: **read selection** (`selectie.lezen`) to use its colours and bounds, and
+**edit document** (`document.schrijven`) to draw the confetti.

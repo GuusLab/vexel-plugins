@@ -55,3 +55,15 @@ instellingen.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+**Speech Bubbles** draws speech, thought, shout, whisper and rectangular bubbles with
+the tail in the same path as the bubble. Choose **Plugins › Make Speech Bubble…**,
+pick the kind with the buttons below the preview, choose a **Size** (**Fit to
+text**, **Fixed size** or **Around the selection**), set the **Tail**, type your
+**Text** and click **Make Bubble**. The text stays editable. For thought and shout,
+**New Shape** gives another variant.
+
+Permissions: **read the selection** (`selectie.lezen`), only for **Around the
+selection**, and **change the document** (`document.schrijven`) to draw the bubble.

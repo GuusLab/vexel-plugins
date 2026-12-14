@@ -44,3 +44,16 @@ kleurprofiel van het document.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Add warm, cinematic light leaks and glow along the edge of a photo, with dust and
+scratches if you like.
+
+Select one or more photos and choose **Light Leak…**. Pick a **Colour** and **Position**,
+then set **Strength**, **Size** and **Glow**. Turn on **Dust and scratches** for a film
+look. **New Variation** changes the randomness, hold **Before/After** to see the original,
+and **Apply** edits the photos at full resolution.
+
+Permissions: **read selection** (`selectie.lezen`) to find the photos, **read images**
+(`beeld.lezen`) and **edit images** (`beeld.schrijven`) to add the light to them.

@@ -2,6 +2,112 @@
 // Eigen werk van GuusLab, MIT-licentie.
 'use strict';
 
+// Plugin-API 1.3: de Nederlandse tekst in de code is de sleutel. Vexel vertaalt het venster en
+// de meldingen zelf; wat in de tekening komt (namen, tekst op een canvas) gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    Wit: 'White',
+    Lichtgrijs: 'Light grey',
+    Grijs: 'Grey',
+    Donkergrijs: 'Dark grey',
+    Zwart: 'Black',
+    rood: 'red',
+    oranje: 'orange',
+    geel: 'yellow',
+    limoen: 'lime',
+    groen: 'green',
+    turkoois: 'turquoise',
+    blauw: 'blue',
+    paars: 'purple',
+    magenta: 'magenta',
+    zand: 'sand',
+    grijsbruin: 'grey brown',
+    bruin: 'brown',
+    oker: 'ochre',
+    zandgeel: 'sandy yellow',
+    olijf: 'olive',
+    roze: 'pink',
+    roodbruin: 'red brown',
+    grijs: 'grey',
+    licht: 'light',
+    diep: 'deep',
+    donker: 'dark',
+    '{0} (deel {1})': '{0} (part {1})',
+    Voorvertoning: 'Preview',
+    'Voor/na': 'Before/After',
+    'Ingedrukt houden (of de toets O) om de foto te zien': 'Press and hold (or hold the O key) to see the photo',
+    Loep: 'Loupe',
+    'Vergroot het stuk onder de muis (toets L)': 'Magnify the area under the pointer (L key)',
+    Standaard: 'Reset',
+    'Alle instellingen terugzetten': 'Reset all settings',
+    Annuleren: 'Cancel',
+    'Selecteer eerst een foto (Bestand › Plaatsen).': 'Select a photo first (File › Place).',
+    'Dit is geen foto. Selecteer eerst een foto (Bestand › Plaatsen).': 'This is not a photo. Select a photo first (File › Place).',
+    'Sluit dit venster, klik de foto aan en kies de plugin opnieuw.': 'Close this window, click the photo and choose the plugin again.',
+    'Geen foto geselecteerd.': 'No photo selected.',
+    'Foto lezen…': 'Reading photo…',
+    'De foto kon niet worden gelezen: {0}': 'The photo could not be read: {0}',
+    Origineel: 'Original',
+    'Dit document is alleen-lezen: je kunt hier niets aan toevoegen.': 'This document is read-only, so nothing can be added.',
+    '{0} vormen': '{0} shapes',
+    '{0} ankerpunten': '{0} anchor points',
+    'Te fijn: {0} ankerpunten in {1} vormen.': 'Too fine: {0} anchor points in {1} shapes.',
+    'Kies een grovere instelling.': 'Choose a coarser setting.',
+    'Te groot voor één keer: komt in {0} groepen ({0}× ongedaan maken).': 'Too large for one go: added as {0} groups (undo {0}×).',
+    'Voorvertoning van de eerste van {0} foto\'s; Maken doet ze allemaal.': 'Preview of the first of {0} photos; Make Palette does them all.',
+    'Rekenen…': 'Calculating…',
+    'Dat lukte niet: {0}': 'That did not work: {0}',
+    'Bezig…': 'Working…',
+    'Foto {0} van {1}…': 'Photo {0} of {1}…',
+    'Maken…': 'Making…',
+    'Dat zijn te veel vormen in één keer. Kies een grovere instelling.': 'That is too many shapes at once. Choose a coarser setting.',
+    '({0} groepen)': '({0} groups)',
+    'Dat lukte niet.': 'That did not work.',
+    Achtergrond: 'Background',
+    Kader: 'Frame',
+    'Meest voorkomend eerst': 'Most common first',
+    'Van licht naar donker': 'Light to dark',
+    'Op tint (kleurenwiel)': 'By hue (colour wheel)',
+    Kleurvlak: 'Swatch',
+    Naam: 'Name',
+    Waarde: 'Value',
+    Ondergrond: 'Backing',
+    'rechts naast de foto': 'to the right of the photo',
+    'onder de foto': 'below the photo',
+    'over de onderrand van de foto': 'over the bottom edge of the photo',
+    Kleuren: 'Colours',
+    Methode: 'Method',
+    'Mediaan-snede': 'Median cut',
+    Sorteren: 'Sort',
+    'Andere variant': 'Another Variant',
+    'Een andere start voor het zoeken': 'Start the search from a different point',
+    Waarden: 'Values',
+    'CMYK (dit document)': 'CMYK (document)',
+    'Hex (dit document)': 'Hex (document)',
+    'CMYK en hex': 'CMYK and hex',
+    Plaats: 'Position',
+    'Naast de foto (anders eronder)': 'Beside or below',
+    'Onder de foto': 'Below the photo',
+    'Over de onderrand': 'Over bottom edge',
+    'Als stalen (steunkleuren) toevoegen': 'Add as swatches (spot colours)',
+    'Elke steunkleur wordt in drukwerk een eigen drukplaat; laat dit uit voor gewoon vierkleurendruk.':
+      'In print, each spot colour becomes its own plate; leave this off for ordinary four-colour printing.',
+    'Kleuren zoeken': 'Find colours',
+    'Palet maken': 'Make Palette',
+    'Palet maken [kop]': 'Make palette',
+    'Gevonden kleuren': 'Colours found',
+    'Deze foto is (bijna) helemaal doorzichtig: er zijn geen kleuren om te meten.':
+      'This photo is (almost) completely transparent, so there are no colours to measure.',
+    foto: 'photo',
+    'Palet: {0}': 'Palette: {0}',
+    '1 kleuren': '1 colour',
+    '{0} kleuren': '{0} colours',
+    'als steunkleuren': 'as spot colours',
+    'Palet gemaakt: {0} {1}.': 'Palette made: {0} {1}.',
+    'Palet gemaakt: {0} {1}, bij elk van de {2} foto\'s.': 'Palette made: {0} {1}, for each of the {2} photos.',
+  },
+});
+
 // ---- algemene hulpjes -----------------------------------------------------
 
 function el(tag, opties = {}, ...kinderen) {
@@ -19,7 +125,7 @@ function el(tag, opties = {}, ...kinderen) {
 }
 
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
-const getal = (n, cijfers = 1) => Number(n).toLocaleString('nl-NL', { maximumFractionDigits: cijfers });
+const getal = (n, cijfers = 1) => Number(n).toLocaleString(vexel.locale, { maximumFractionDigits: cijfers });
 const rond = (n, d = 2) => Math.round(n * 10 ** d) / 10 ** d;
 const rust = () => new Promise((klaar) => requestAnimationFrame(() => klaar()));
 
@@ -423,7 +529,7 @@ function verdeel(vormen) {
       tt = { vormen: tt.vormen + ts.vormen, punten: tt.punten + ts.punten };
     }
     if (huidig.length) delen.push(huidig);
-    return delen.map((k, i) => ({ ...v, naam: delen.length > 1 ? `${v.naam} (deel ${i + 1})` : v.naam, kinderen: k }));
+    return delen.map((k, i) => ({ ...v, naam: delen.length > 1 ? vexel.t('{0} (deel {1})', v.naam, i + 1) : v.naam, kinderen: k }));
   };
   const stukken = vormen.flatMap(knip);
   const aanroepen = [];
@@ -607,7 +713,8 @@ async function fotoVenster(cfg) {
   const balk = el('div', { klasse: 'fv-balk' }, voorNa, loepKnop);
   const beeldVak = el('div', { klasse: 'fv-beeld' }, doek, bezig, balk, zoomTekst);
 
-  const samen = el('p', { klasse: 'uitleg fv-samen', 'aria-live': 'polite' });
+  // samengesteld uit losse zinnen die al door vexel.t() gaan
+  const samen = el('p', { klasse: 'uitleg fv-samen', 'aria-live': 'polite', 'data-niet-vertalen': '' });
   const maakKnop = el('button', { klasse: 'knop primair', type: 'submit', tekst: cfg.knop });
   const standaardKnop = el('button', { klasse: 'knop', type: 'button', tekst: 'Standaard', title: 'Alle instellingen terugzetten' });
   const annuleer = el('button', { klasse: 'knop', type: 'button', tekst: 'Annuleren', bijClick: () => vexel.sluit() });
@@ -630,7 +737,7 @@ async function fotoVenster(cfg) {
       el('p', { klasse: 'uitleg', tekst: 'Sluit dit venster, klik de foto aan en kies de plugin opnieuw.' }))));
     balk.style.display = 'none';
     maakKnop.disabled = true;
-    samen.textContent = 'Geen foto geselecteerd.';
+    samen.textContent = vexel.t('Geen foto geselecteerd.');
     return;
   }
 
@@ -640,7 +747,7 @@ async function fotoVenster(cfg) {
   try {
     bron = await laadFoto(fotos[0], cfg.maxZijde || 1200);
   } catch (fout) {
-    samen.textContent = 'De foto kon niet worden gelezen: ' + ((fout && fout.message) || fout);
+    samen.textContent = vexel.t('De foto kon niet worden gelezen: {0}', (fout && fout.message) || fout);
     samen.classList.add('fout');
     maakKnop.disabled = true;
     bezig.style.display = 'none';
@@ -740,32 +847,33 @@ async function fotoVenster(cfg) {
     const r = resultaat;
     samen.classList.toggle('fout', Boolean(r && r.fout));
     if (doc.alleenLezen) {
-      samen.textContent = 'Dit document is alleen-lezen: je kunt hier niets aan toevoegen.';
+      samen.textContent = vexel.t('Dit document is alleen-lezen: je kunt hier niets aan toevoegen.');
       maakKnop.disabled = true;
       return;
     }
     if (!r) return;
     if (r.fout) {
-      samen.textContent = r.fout;
+      samen.textContent = vexel.t(r.fout);
       maakKnop.disabled = true;
       return;
     }
     const aanroepen = verdeel(r.vormen);
     r.aanroepen = aanroepen.length;
     const t = tel(r.vormen);
-    let tekst = cfg.samenvatting(r, w, ctx) + ` · ${getal(t.vormen, 0)} vormen` + (t.punten ? `, ${getal(t.punten, 0)} ankerpunten` : '');
+    let tekst = cfg.samenvatting(r, w, ctx) + ` · ${vexel.t('{0} vormen', getal(t.vormen, 0))}` + (t.punten ? `, ${vexel.t('{0} ankerpunten', getal(t.punten, 0))}` : '');
     if (aanroepen.length > MAX_AANROEPEN) {
       samen.classList.add('fout');
-      samen.textContent = `Te fijn: ${getal(t.punten, 0)} ankerpunten in ${getal(t.vormen, 0)} vormen. ` + (cfg.teFijn ? cfg.teFijn(r, w, ctx) : 'Kies een grovere instelling.');
+      samen.textContent = `${vexel.t('Te fijn: {0} ankerpunten in {1} vormen.', getal(t.punten, 0), getal(t.vormen, 0))} `
+        + `${vexel.t(cfg.teFijn ? cfg.teFijn(r, w, ctx) : 'Kies een grovere instelling.')}`;
       maakKnop.disabled = true;
       return;
     }
     if (aanroepen.length > 1) {
-      tekst += `. Te groot voor één keer: komt in ${aanroepen.length} groepen (${aanroepen.length}× ongedaan maken).`;
-      if (cfg.teFijn && fotos.length === 1) tekst += ' ' + cfg.teFijn(r, w, ctx);
+      tekst += `. ${vexel.t('Te groot voor één keer: komt in {0} groepen ({0}× ongedaan maken).', aanroepen.length)}`;
+      if (cfg.teFijn && fotos.length === 1) tekst += ' ' + vexel.t(cfg.teFijn(r, w, ctx));
     }
     else tekst += '.';
-    if (fotos.length > 1) tekst += ` Voorvertoning van de eerste van ${fotos.length} foto's; Maken doet ze allemaal.`;
+    if (fotos.length > 1) tekst += ` ${vexel.t("Voorvertoning van de eerste van {0} foto's; Maken doet ze allemaal.", fotos.length)}`;
     samen.textContent = tekst;
     maakKnop.disabled = false;
   }
@@ -864,7 +972,7 @@ async function fotoVenster(cfg) {
       if (aanroepen.length > MAX_AANROEPEN) throw new Error('Dat zijn te veel vormen in één keer. Kies een grovere instelling.');
       for (const a of aanroepen) await vexel.maak(a);
       await vexel.bewaar('instellingen', w);
-      vexel.melding(cfg.melding(lijst[0], w, fotos.length) + (aanroepen.length > 1 ? ` (${aanroepen.length} groepen)` : ''), 'ok');
+      vexel.melding(cfg.melding(lijst[0], w, fotos.length) + (aanroepen.length > 1 ? ` ${vexel.t('({0} groepen)', aanroepen.length)}` : ''), 'ok');
       vexel.sluit();
     } catch (fout) {
       bezig.style.display = 'none';
@@ -884,8 +992,8 @@ async function fotoVenster(cfg) {
 function fotoGroep(naam, bron, kinderen, achtergrond) {
   const k = bron.kader;
   const vlak = achtergrond
-    ? { soort: 'rechthoek', naam: 'Achtergrond', x: k.x, y: k.y, b: k.b, h: k.h, vulling: achtergrond, lijn: null }
-    : { soort: 'rechthoek', naam: 'Kader', x: k.x, y: k.y, b: k.b, h: k.h, vulling: null, lijn: null };
+    ? { soort: 'rechthoek', naam: vexel.t('Achtergrond'), x: k.x, y: k.y, b: k.b, h: k.h, vulling: achtergrond, lijn: null }
+    : { soort: 'rechthoek', naam: vexel.t('Kader'), x: k.x, y: k.y, b: k.b, h: k.h, vulling: null, lijn: null };
   return { soort: 'groep', naam, kinderen: [vlak, ...kinderen] };
 }
 
@@ -921,16 +1029,16 @@ function tintVan([r, g, b]) {
   return (h * 60 + 360) % 360;
 }
 
-/** Een Nederlandse naam uit tint, licht en verzadiging, zoals "Diepblauw" of "Zandgeel". */
+/** Een naam uit tint, licht en verzadiging, zoals "Diepblauw" of "Zandgeel" (in het Engels "Deep blue"). */
 function kleurNaam(rgb) {
   const [L, a, b] = labVan(...rgb);
   const chroma = Math.hypot(a, b);
   if (chroma < 8) {
-    if (L > 93) return 'Wit';
-    if (L > 72) return 'Lichtgrijs';
-    if (L > 42) return 'Grijs';
-    if (L > 16) return 'Donkergrijs';
-    return 'Zwart';
+    if (L > 93) return vexel.t('Wit');
+    if (L > 72) return vexel.t('Lichtgrijs');
+    if (L > 42) return vexel.t('Grijs');
+    if (L > 16) return vexel.t('Donkergrijs');
+    return vexel.t('Zwart');
   }
   const h = tintVan(rgb);
   let basis;
@@ -956,7 +1064,8 @@ function kleurNaam(rgb) {
   else if (L > 80 && !['zand', 'zandgeel', 'roze'].includes(basis)) voor = 'licht';
   else if (L < 28) voor = chroma > 30 ? 'diep' : 'donker';
   else if (L < 45) voor = 'donker';
-  const naam = voor + basis;
+  // in het Nederlands één woord, in het Engels twee
+  const naam = voor && vexel.taal !== 'nl' ? `${vexel.t(voor)} ${vexel.t(basis)}` : vexel.t(voor + basis);
   return naam.charAt(0).toUpperCase() + naam.slice(1);
 }
 
@@ -1167,7 +1276,7 @@ function legPaletNeer(bron, kleuren, w, ctx) {
     soort: 'groep',
     naam: kl.naam,
     kinderen: [
-      { soort: 'rechthoek', naam: 'Kleurvlak', ...staal, vulling: vulling(kl), lijn: null },
+      { soort: 'rechthoek', naam: vexel.t('Kleurvlak'), ...staal, vulling: vulling(kl), lijn: null },
       ...teksten,
     ],
   });
@@ -1189,8 +1298,8 @@ function legPaletNeer(bron, kleuren, w, ctx) {
       const y1 = y + (staal - regelsHoog) / 2 + groot * 0.95;
       const tx = x0 + staal + ruimte;
       return kleurGroep(kl, { x: x0, y, b: staal, h: staal }, [
-        { soort: 'tekst', naam: 'Naam', x: tx, y: y1, inhoud: kl.naam, grootte: rond(groot), gewicht: 600, vulling: tekstKleur },
-        { soort: 'tekst', naam: 'Waarde', x: tx, y: y1 + klein * 1.3, inhoud: regels[i].join('\n'), grootte: rond(klein),
+        { soort: 'tekst', naam: vexel.t('Naam'), x: tx, y: y1, inhoud: kl.naam, grootte: rond(groot), gewicht: 600, vulling: tekstKleur },
+        { soort: 'tekst', naam: vexel.t('Waarde'), x: tx, y: y1 + klein * 1.3, inhoud: regels[i].join('\n'), grootte: rond(klein),
           regelafstand: rond(klein * 1.25), vulling: zachtKleur },
       ]);
     });
@@ -1226,14 +1335,14 @@ function legPaletNeer(bron, kleuren, w, ctx) {
       const yr = y0 + Math.floor(i / perRij) * (rijHoog + rijGoot);
       const ty = yr + staalH + groot * 1.35;
       return kleurGroep(kl, { x, y: yr, b: kolom, h: staalH }, [
-        { soort: 'tekst', naam: 'Naam', x, y: ty, inhoud: kl.naam, grootte: rond(groot), gewicht: 600, vulling: tekstKleur },
-        { soort: 'tekst', naam: 'Waarde', x, y: ty + klein * 1.3, inhoud: regelsVan(i).join('\n'), grootte: rond(klein),
+        { soort: 'tekst', naam: vexel.t('Naam'), x, y: ty, inhoud: kl.naam, grootte: rond(groot), gewicht: 600, vulling: tekstKleur },
+        { soort: 'tekst', naam: vexel.t('Waarde'), x, y: ty + klein * 1.3, inhoud: regelsVan(i).join('\n'), grootte: rond(klein),
           regelafstand: rond(klein * 1.25), vulling: zachtKleur },
       ]);
     });
     if (over) {
       const wit = ctx.cmyk ? { cmyk: [0, 0, 0, 0] } : { hex: '#ffffff' };
-      vormen.unshift({ soort: 'rechthoek', naam: 'Ondergrond', x: k.x, y: y0 - pad, b: k.b, h: hoog + 2 * pad, vulling: wit, lijn: null, dekking: 0.92 });
+      vormen.unshift({ soort: 'rechthoek', naam: vexel.t('Ondergrond'), x: k.x, y: y0 - pad, b: k.b, h: hoog + 2 * pad, vulling: wit, lijn: null, dekking: 0.92 });
     }
     return { plaats: over ? 'over' : 'onder', vormen, kader: { x: k.x, y: y0 - pad, b: k.b, h: hoog + 2 * pad }, past: y0 + hoog <= tg.h };
   };
@@ -1275,7 +1384,7 @@ function velden(ctx) {
   return {
     elementen: [
       kop('Kleuren zoeken'), aantal.rij, methode.rij, variantRij, sorteerVeld.rij,
-      kop('Palet maken'), waarden.rij, plaats.rij, stalen.rij, stalenUitleg,
+      el('div', { 'data-taal-context': 'kop' }, kop('Palet maken')), waarden.rij, plaats.rij, stalen.rij, stalenUitleg,
       kop('Gevonden kleuren'), lijst,
     ],
     lijst,
@@ -1310,7 +1419,7 @@ function toonLijst(r, cmykDoc) {
   el('span', { stijl: { minWidth: '0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } },
     el('span', { tekst: kl.naam, stijl: { color: 'var(--tekst)' } }),
     el('span', { klasse: 'uitleg', tekst: '  ' + (cmykDoc ? cmykTekst(kl.cmyk) : hexVanRgb(kl.rgb).toUpperCase()) })),
-  el('span', { klasse: 'fv-waarde', tekst: kl.aandeel < 0.005 ? '< 1 %' : `${getal(kl.aandeel * 100, 0)} %` }))));
+  el('span', { klasse: 'fv-waarde', tekst: (kl.aandeel < 0.005 ? '< 1' : getal(kl.aandeel * 100, 0)) + (vexel.taal === 'nl' ? ' %' : '%') }))));
 }
 
 async function bereken(bron, w, ctx) {
@@ -1329,8 +1438,8 @@ async function bereken(bron, w, ctx) {
   });
   kleuren = sorteer(kleuren, w.sorteer);
   const neer = legPaletNeer(bron, kleuren, w, ctx);
-  const fotoNaam = (bron.foto.naam || 'foto').slice(0, 60);
-  const groep = { soort: 'groep', naam: `Palet: ${fotoNaam}`, kinderen: neer.vormen };
+  const fotoNaam = (bron.foto.naam || vexel.t('foto')).slice(0, 60);
+  const groep = { soort: 'groep', naam: vexel.t('Palet: {0}', fotoNaam), kinderen: neer.vormen };
   return { vormen: [groep], kleuren, plaats: neer.plaats, kader: neer.kader, aantal: kleuren.length };
 }
 
@@ -1377,7 +1486,8 @@ vexel.opCommando('maken', () => fotoVenster({
       const s = document.querySelector('.fv-samen');
       if (s) s.textContent = s.textContent.replace(/, 0 ankerpunten/, '');
     });
-    return `${r.kleuren.length} kleuren, ${PLAATS_TEKST[r.plaats]}` + (w.stalen ? ', als steunkleuren' : '');
+    return `${vexel.t(`${r.kleuren.length} kleuren`)}, ${vexel.t(PLAATS_TEKST[r.plaats])}` + (w.stalen ? `, ${vexel.t('als steunkleuren')}` : '');
   },
-  melding: (r, w, n) => `Palet gemaakt: ${r.kleuren.length} kleuren ${PLAATS_TEKST[r.plaats]}` + (n > 1 ? `, bij elk van de ${n} foto's.` : '.'),
+  melding: (r, w, n) => vexel.t(n > 1 ? "Palet gemaakt: {0} {1}, bij elk van de {2} foto's." : 'Palet gemaakt: {0} {1}.',
+    vexel.t(`${r.kleuren.length} kleuren`), vexel.t(PLAATS_TEKST[r.plaats]), n),
 }));

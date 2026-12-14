@@ -48,3 +48,16 @@ is de machine bezig?
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+**Measure** gives the true area, the perimeter (path length), the number of points
+and the size of every selected shape, with totals. Select one or more shapes,
+choose **Plugins › Measure…** and read the table; pick a **Unit** and, if you like,
+a **Cutting speed** for an estimate of the cutting time. **Place as Label** puts
+the result next to the selection, or below it if there is no room. Holes are left
+out of the area, and stroke weight does not count. Groups and text cannot be
+measured: select the shapes inside, or convert the text to outlines first.
+
+Permissions: **read the selection** (`selectie.lezen`) to measure the paths, and
+**change the document** (`document.schrijven`) only to place the label.

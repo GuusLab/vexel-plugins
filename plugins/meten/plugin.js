@@ -5,6 +5,61 @@
 // Eigen werk, MIT-licentie (zie de README van deze repo).
 'use strict';
 
+// De Nederlandse tekst is de sleutel; Vexel vertaalt het venster en de meldingen.
+// Wat in het document of op het canvas komt, gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    'mm en mm²': 'mm and mm²',
+    'cm en cm²': 'cm and cm²',
+    'm en m²': 'm and m²',
+    'leeg = geen': 'empty = none',
+    'Oppervlakte, omtrek en maat': 'Area, perimeter and size',
+    'Alleen oppervlakte': 'Area only',
+    'Alleen omtrek (snijlijn)': 'Perimeter only (cut line)',
+    'Per object en totaal': 'Per object and total',
+    'Alleen het totaal': 'Total only',
+    Metingen: 'Measurements',
+    'Als label plaatsen': 'Place as Label',
+    Sluiten: 'Close',
+    Eenheid: 'Unit',
+    'Snijsnelheid (voor de tijd)': 'Cutting speed (for the time)',
+    Label: 'Label',
+    Regels: 'Lines',
+    'Er is niets geselecteerd. Sluit dit venster, selecteer de vormen die je wilt meten en kies Meten opnieuw.':
+      'Nothing is selected. Close this window, select the shapes you want to measure and choose Measure again.',
+    Object: 'Object',
+    Oppervlakte: 'Area',
+    Omtrek: 'Perimeter',
+    Punten: 'Points',
+    'Totaal ({0})': 'Total ({0})',
+    'groep: selecteer de vormen erin': 'group: select the shapes inside it',
+    'tekst: zet hem eerst om in paden': 'text: convert it to outlines first',
+    'heeft geen pad': 'has no path',
+    'Selecteer eerst een of meer vormen.': 'Select one or more shapes first.',
+    'Hier valt niets te meten: selecteer paden of vormen (geen groep, tekst of foto).':
+      'Nothing to measure here: select paths or shapes (not a group, text or photo).',
+    'Snijlijn in totaal {0}.': 'Total cut length {0}.',
+    'Snijlijn in totaal {0}, ca. {1} bij {2} mm/s.': 'Total cut length {0}, approx. {1} at {2} mm/s.',
+    'Open paden tellen mee in de lengte, niet in de oppervlakte.': 'Open paths count towards the length, not the area.',
+    'Dit document is alleen-lezen, dus een label plaatsen kan niet.': 'This document is read-only, so a label cannot be placed.',
+    u: 'h',
+    lengte: 'length',
+    omtrek: 'perimeter',
+    '… en nog {0}': '… and {0} more',
+    Kop: 'Heading',
+    Maten: 'Dimensions',
+    Meting: 'Measurement',
+    Pad: 'Path',
+    'Samengesteld pad': 'Compound path',
+    Tekst: 'Text',
+    Groep: 'Group',
+    Knipgroep: 'Clip group',
+    Foto: 'Photo',
+    'Label met de maten geplaatst.': 'Label with the measurements placed.',
+    'Het label kon niet worden geplaatst.': 'The label could not be placed.',
+  },
+});
+
 const STANDAARD = { eenheid: 'mm', snelheid: '', labelInhoud: 'alles', labelPer: 'object' };
 const MM2_PER_PT2 = (25.4 / 72) ** 2;
 const MM_PER_PT = 25.4 / 72;
@@ -170,7 +225,7 @@ function meet(o) {
 
 // ---- getallen -----------------------------------------------------------------
 
-const getal = (n, cijfers) => n.toLocaleString('nl-NL', { minimumFractionDigits: cijfers, maximumFractionDigits: cijfers });
+const getal = (n, cijfers) => n.toLocaleString(vexel.locale, { minimumFractionDigits: cijfers, maximumFractionDigits: cijfers });
 
 function lengteTekst(mm, eenheid) {
   if (eenheid === 'cm') return getal(mm / 10, mm < 100 ? 2 : 1) + ' cm';
@@ -187,7 +242,7 @@ function tijdTekst(s) {
   if (s < 60) return Math.round(s) + ' s';
   const m = Math.floor(s / 60);
   if (m < 60) return `${m} min ${Math.round(s - m * 60)} s`;
-  return `${Math.floor(m / 60)} u ${m % 60} min`;
+  return `${Math.floor(m / 60)} ${vexel.t('u')} ${m % 60} min`;
 }
 
 // ---- venster-hulpjes ----------------------------------------------------------
@@ -223,7 +278,7 @@ const kolommenRij = (sjabloon, ...kinderen) =>
     ...kinderen);
 
 const SOORTNAAM = { pad: 'Pad', samengesteld: 'Samengesteld pad', tekst: 'Tekst', groep: 'Groep', knipgroep: 'Knipgroep', beeld: 'Foto' };
-const naamVan = (o) => o.naam || SOORTNAAM[o.soort] || 'Object';
+const naamVan = (o) => o.naam || vexel.t(SOORTNAAM[o.soort] || 'Object');
 
 // ---- voorvertoning -------------------------------------------------------------
 
@@ -341,12 +396,12 @@ async function toonVenster() {
         if (!m.meetbaar) {
           const reden = m.o.soort === 'groep' ? 'groep: selecteer de vormen erin' : m.o.soort === 'tekst' ? 'tekst: zet hem eerst om in paden' : 'heeft geen pad';
           tabel.append(maak('div', { klasse: 't niet', role: 'row' },
-            maak('span', { tekst: naamVan(m.o), title: naamVan(m.o) }), maak('span', { tekst: reden, stijl: { gridColumn: 'span 3', textAlign: 'left' } })));
+            maak('span', { tekst: naamVan(m.o), title: naamVan(m.o), 'data-niet-vertalen': '' }), maak('span', { tekst: reden, stijl: { gridColumn: 'span 3', textAlign: 'left' } })));
           continue;
         }
         const i = index++;
         const rij = maak('div', { klasse: 't', role: 'row' },
-          maak('span', { title: naamVan(m.o) }, naamVan(m.o), maak('span', { klasse: 'sub', tekst: maatTekst(m.b, m.h) })),
+          maak('span', { title: naamVan(m.o), 'data-niet-vertalen': '' }, naamVan(m.o), maak('span', { klasse: 'sub', tekst: maatTekst(m.b, m.h) })),
           maak('span', { tekst: m.open === m.subpaden ? '—' : oppTekst(m.oppervlakte, w.eenheid) }),
           maak('span', { tekst: lengteTekst(m.lengte, w.eenheid) }),
           maak('span', { tekst: String(m.punten) }));
@@ -373,13 +428,14 @@ async function toonVenster() {
       fout = true;
     } else {
       const t = totalen();
-      tekst = `Snijlijn in totaal ${lengteTekst(t.lengte, w.eenheid)}`;
+      const lengte = lengteTekst(t.lengte, w.eenheid);
       const v = Number(String(w.snelheid).replace(',', '.'));
-      if (w.snelheid && Number.isFinite(v) && v > 0) tekst += `, ca. ${tijdTekst(t.lengte / v)} bij ${getal(v, 0)} mm/s`;
-      tekst += '.';
-      if (meetbaar.some((m) => m.open)) tekst += ' Open paden tellen mee in de lengte, niet in de oppervlakte.';
+      tekst = w.snelheid && Number.isFinite(v) && v > 0
+        ? vexel.t('Snijlijn in totaal {0}, ca. {1} bij {2} mm/s.', lengte, tijdTekst(t.lengte / v), getal(v, 0))
+        : vexel.t('Snijlijn in totaal {0}.', lengte);
+      if (meetbaar.some((m) => m.open)) tekst += ' ' + vexel.t('Open paden tellen mee in de lengte, niet in de oppervlakte.');
       if (doc.alleenLezen) {
-        tekst += ' Dit document is alleen-lezen, dus een label plaatsen kan niet.';
+        tekst += ' ' + vexel.t('Dit document is alleen-lezen, dus een label plaatsen kan niet.');
       }
     }
     samenvatting.textContent = tekst;
@@ -394,21 +450,21 @@ async function toonVenster() {
     const regel = (m) => {
       const delen = [];
       if (w.labelInhoud !== 'omtrek' && m.open !== m.subpaden) delen.push(oppTekst(m.oppervlakte, w.eenheid));
-      if (w.labelInhoud !== 'opp') delen.push((m.open === m.subpaden ? 'lengte ' : 'omtrek ') + lengteTekst(m.lengte, w.eenheid));
+      if (w.labelInhoud !== 'opp') delen.push(vexel.t(m.open === m.subpaden ? 'lengte' : 'omtrek') + ' ' + lengteTekst(m.lengte, w.eenheid));
       if (w.labelInhoud === 'alles') delen.push(maatTekst(m.b, m.h));
       return delen.join(' · ');
     };
     const regels = [];
     if (w.labelPer === 'object' || meetbaar.length === 1) {
       for (const m of meetbaar.slice(0, 60)) regels.push(naamVan(m.o) + ': ' + regel(m));
-      if (meetbaar.length > 60) regels.push(`… en nog ${meetbaar.length - 60}`);
+      if (meetbaar.length > 60) regels.push(vexel.t('… en nog {0}', meetbaar.length - 60));
     }
     if (meetbaar.length > 1) {
       const t = totalen();
       const delen = [];
       if (w.labelInhoud !== 'omtrek') delen.push(oppTekst(t.oppervlakte, w.eenheid));
-      if (w.labelInhoud !== 'opp') delen.push('omtrek ' + lengteTekst(t.lengte, w.eenheid));
-      regels.push(`Totaal (${meetbaar.length}): ` + delen.join(' · '));
+      if (w.labelInhoud !== 'opp') delen.push(vexel.t('omtrek') + ' ' + lengteTekst(t.lengte, w.eenheid));
+      regels.push(vexel.t('Totaal ({0})', meetbaar.length) + ': ' + delen.join(' · '));
     }
     // rechts naast de selectie; past dat niet, dan eronder
     let x0 = Infinity;
@@ -433,11 +489,11 @@ async function toonVenster() {
       x = x0;
       y = y1 + vexel.mm(5) + grootte;
     }
-    const kinderen = [{ soort: 'tekst', naam: 'Kop', x, y, inhoud: 'Meting', grootte: 7, gewicht: 600, letterafstand: 60, vulling: zacht }];
+    const kinderen = [{ soort: 'tekst', naam: vexel.t('Kop'), x, y, inhoud: vexel.t('Meting'), grootte: 7, gewicht: 600, letterafstand: 60, vulling: zacht }];
     kinderen.push({
-      soort: 'tekst', naam: 'Maten', x, y: y + regelafstand + 1, inhoud: regels.join('\n'), grootte, regelafstand, gewicht: 400, vulling: kleur,
+      soort: 'tekst', naam: vexel.t('Maten'), x, y: y + regelafstand + 1, inhoud: regels.join('\n'), grootte, regelafstand, gewicht: 400, vulling: kleur,
     });
-    return [{ soort: 'groep', naam: 'Meting', kinderen }];
+    return [{ soort: 'groep', naam: vexel.t('Meting'), kinderen }];
   }
 
   formulier.addEventListener('input', bijwerken);

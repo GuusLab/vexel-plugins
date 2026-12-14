@@ -3,6 +3,68 @@
 // Eigen werk, MIT-licentie (zie de README van deze repo).
 'use strict';
 
+// De Nederlandse tekst is de sleutel; Vexel vertaalt het venster en de meldingen.
+// Wat in het document of op een canvas komt gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    Avondlucht: 'Evening sky',
+    Zee: 'Sea',
+    Bos: 'Forest',
+    Zand: 'Sand',
+    Vuur: 'Fire',
+    IJs: 'Ice',
+    Leisteen: 'Slate',
+    'Eigen kleuren': 'Custom colours',
+    Soort: 'Type',
+    Driehoeken: 'Triangles',
+    Cellen: 'Cells',
+    Punten: 'Points',
+    'Vrij verspreid': 'Scattered',
+    'Verspringend raster': 'Staggered grid',
+    Celmaat: 'Cell size',
+    Onregelmatig: 'Irregularity',
+    Variant: 'Variant',
+    Kleuren: 'Colours',
+    'Kleur {0}': 'Colour {0}',
+    'Drie kleuren gebruiken': 'Use three colours',
+    'Begin · midden · eind': 'Start · middle · end',
+    midden: 'middle',
+    Verloop: 'Gradient',
+    Lineair: 'Linear',
+    Radiaal: 'Radial',
+    Hoek: 'Angle',
+    Variatie: 'Variation',
+    Lijnen: 'Strokes',
+    Geen: 'None',
+    Licht: 'Light',
+    Donker: 'Dark',
+    Lijndikte: 'Stroke weight',
+    Achteraan: 'Send to back',
+    Vullen: 'Fill',
+    'Met afloop': 'With bleed',
+    Tekengebied: 'Artboard',
+    Selectiekader: 'Selection bounds',
+    Afloop: 'Bleed',
+    'De afloop van het document': 'The document bleed',
+    'Andere variant': 'New Variant',
+    Annuleren: 'Cancel',
+    'Mozaïek maken': 'Make Mosaic',
+    'Dat worden veel te veel cellen. Maak de celmaat groter.': 'That would be far too many cells. Increase the cell size.',
+    'Dat worden {0} driehoeken; hooguit {1}. Maak de celmaat groter.': 'That would be {0} triangles; at most {1}. Increase the cell size.',
+    'Dat worden {0} cellen; hooguit {1}. Maak de celmaat groter.': 'That would be {0} cells; at most {1}. Increase the cell size.',
+    'Dit document is alleen-lezen; je kunt hier niets aan toevoegen.': 'This document is read-only; you cannot add anything here.',
+    '{0} driehoeken over {1} × {2} mm ({3}).': '{0} triangles across {1} × {2} mm ({3}).',
+    '{0} cellen over {1} × {2} mm ({3}).': '{0} cells across {1} × {2} mm ({3}).',
+    'kader van de selectie': 'selection bounds',
+    'tekengebied met {0} mm afloop': 'artboard with {0} mm bleed',
+    tekengebied: 'artboard',
+    'Mozaïek, {0} driehoeken': 'Mosaic, {0} triangles',
+    'Mozaïek, {0} cellen': 'Mosaic, {0} cells',
+    '{0} gemaakt.': '{0} made.',
+    'Het mozaïek kon niet worden gemaakt.': 'The mosaic could not be made.',
+  },
+});
+
 const MAX_CELLEN = 4000;
 
 const STANDAARD = {
@@ -399,8 +461,8 @@ function berekenMozaiek(w, A, d) {
   }
   if (stukjes.length > MAX_CELLEN) {
     return {
-      fout: `Dat worden ${stukjes.length.toLocaleString('nl-NL')} ${w.soort === 'driehoeken' ? 'driehoeken' : 'cellen'};`
-        + ` hooguit ${MAX_CELLEN.toLocaleString('nl-NL')}. Maak de celmaat groter.`,
+      fout: `Dat worden ${stukjes.length.toLocaleString(vexel.locale)} ${w.soort === 'driehoeken' ? 'driehoeken' : 'cellen'};`
+        + ` hooguit ${MAX_CELLEN.toLocaleString(vexel.locale)}. Maak de celmaat groter.`,
       aantal: stukjes.length,
     };
   }
@@ -448,7 +510,7 @@ const leesGetal = (veld, terugval) => {
   return Number.isFinite(n) ? n : terugval;
 };
 const css = (naam, terugval) => getComputedStyle(document.documentElement).getPropertyValue(naam).trim() || terugval;
-const getal = (n, cijfers = 1) => n.toLocaleString('nl-NL', { maximumFractionDigits: cijfers });
+const getal = (n, cijfers = 1) => n.toLocaleString(vexel.locale, { maximumFractionDigits: cijfers });
 
 const getalVeld = (waarde, min, max, stap) =>
   maak('input', { klasse: 'veld', type: 'number', min, max, step: stap, value: waarde, stijl: { width: '100%' } });
@@ -645,11 +707,11 @@ async function toonVenster() {
 
     const naam = w.soort === 'driehoeken' ? 'driehoeken' : 'cellen';
     const waar = w.gebied === 'selectie' ? 'kader van de selectie'
-      : w.gebied === 'afloop' ? `tekengebied met ${afloop.value.replace('.', ',')} mm afloop` : 'tekengebied';
+      : w.gebied === 'afloop' ? `tekengebied met ${vexel.taal === 'nl' ? afloop.value.replace('.', ',') : afloop.value} mm afloop` : 'tekengebied';
     if (doc.alleenLezen) samenvatting.textContent = 'Dit document is alleen-lezen; je kunt hier niets aan toevoegen.';
     else if (uitkomst.fout) samenvatting.textContent = uitkomst.fout;
     else {
-      samenvatting.textContent = `${uitkomst.stukjes.length.toLocaleString('nl-NL')} ${naam} over `
+      samenvatting.textContent = `${uitkomst.stukjes.length.toLocaleString(vexel.locale)} ${naam} over `
         + `${getal(A.b / vexel.mm(1))} × ${getal(A.h / vexel.mm(1))} mm (${waar}).`;
     }
     samenvatting.classList.toggle('fout', Boolean(uitkomst.fout));
@@ -696,14 +758,14 @@ async function toonVenster() {
         lijnhoek: 'round',
       };
     });
-    const naam = `Mozaïek, ${kinderen.length} ${w.soort === 'driehoeken' ? 'driehoeken' : 'cellen'}`;
+    const naam = vexel.t(w.soort === 'driehoeken' ? 'Mozaïek, {0} driehoeken' : 'Mozaïek, {0} cellen', kinderen.length);
 
     maakKnop.disabled = true;
     try {
       await vexel.maak([{ soort: 'groep', naam, kinderen }], w.achteraan ? { achteraan: true } : undefined);
       const { cmyk, ...bewaren } = w;
       await vexel.bewaar('instellingen', bewaren);
-      vexel.melding(`${naam} gemaakt.`, 'ok');
+      vexel.melding(vexel.t('{0} gemaakt.', naam), 'ok');
       vexel.sluit();
     } catch (fout) {
       maakKnop.disabled = false;

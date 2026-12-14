@@ -47,3 +47,16 @@ instellingen.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Fills a shape or the artboard with placeholder text: natural-looking Dutch
+sentences or classic lorem ipsum, wrapped to the width you choose.
+
+Choose **Plugins › Placeholder Text…**, pick the **Text**, the **Amount** and the
+**Unit** (paragraphs, sentences, words or **until full**), set **Size**,
+**Leading**, **Width** and **Alignment**, and click **Place**. With a shape
+selected, the text goes inside it. **Vary** gives different sentences.
+
+Permissions: read the selection (to know where the text goes) and change the
+document (to place the text).

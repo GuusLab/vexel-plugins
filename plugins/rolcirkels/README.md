@@ -62,3 +62,14 @@ Rolcirkels bewaart alleen zijn eigen instellingen.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Draws the layered figures you get when a pen in a small wheel rolls inside or
+outside a ring. Start from a **Preset**, or set the teeth of the **Ring** and
+**Wheel**, the **Pen** position and the number of **Layers**, with a turn or
+shrink per layer. Choose a **Style** and a **Palette** and click **Make
+Figure**. Every layer is one smooth closed path in a group.
+
+Permissions: *read the selection* (`selectie.lezen`) to fit the figure inside
+it, and *change the document* (`document.schrijven`) to draw the figure.

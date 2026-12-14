@@ -48,3 +48,14 @@ Golven bewaart alleen zijn eigen instellingen.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Waves fills the artboard or your selection with stacked wavy lines or filled
+bands that blend from one colour to another. Choose what to **Fill**, the
+**Style** (filled bands or lines) and the **Direction**, then set the number of
+**Lines**, the **Wavelength**, **Amplitude** and **Noise**. Click **Shuffle**
+for a different wave with the same settings, and **Make Waves** to place it.
+
+Permissions: *read the selection* (`selectie.lezen`) to fill its bounds, and
+*change the document* (`document.schrijven`) to draw the waves.

@@ -51,3 +51,15 @@ anders RGB. Je laatste instellingen worden onthouden.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+**Ornamental Border** puts a decorative frame around the artboard or the selection,
+for invitations, menus and certificates. Choose **Plugins › Make Ornamental
+Border…**, pick a **Style** (scrolls, art deco, notched corners, double or triple
+frame), choose what it goes **Around**, set the **Margin**, **Spacing**, **Corner
+size** and **Stroke weight**, and click **Make Border**. Below the preview you see
+the top left corner enlarged. A negative margin puts the frame outside.
+
+Permissions: **read the selection** (`selectie.lezen`) to know its bounding box, and
+**change the document** (`document.schrijven`) to draw the border.

@@ -64,3 +64,14 @@ Sudoku leest je selectie niet en bewaart alleen zijn eigen instellingen.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Sudoku makes puzzles with exactly one solution. Choose the **Grid** (9 × 9 or
+6 × 6) and the **Difficulty**, set the number of **Puzzles** and the
+**Margin**, and decide where the **Solution** goes: hidden in the grid, small at
+the bottom, or next to the sheet. Click **New** for other puzzles; the same
+**Seed** always gives the same ones. **Make Sudokus** places them.
+
+Permission: *change the document* (`document.schrijven`), to draw the grids,
+digits and solutions. Sudoku does not read your selection.

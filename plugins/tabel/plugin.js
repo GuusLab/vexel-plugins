@@ -2,6 +2,84 @@
 // Eigen werk, MIT-licentie (zie de README van deze repo).
 'use strict';
 
+// Plugin-API 1.3: de Nederlandse tekst in de code is de sleutel. Vexel vertaalt het venster en
+// de meldingen zelf; wat in de tekening komt (namen, tekst op een canvas) gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    Annuleren: 'Cancel',
+    'Product\tAantal\tPrijs\tTotaal\nVisitekaartjes\t500\t€ 39,95\t€ 39,95\nFolder A5, 4/4\t2.500\t€ 0,12\t€ 300,00\nPoster A2\t25\t€ 8,50\t€ 212,50\nBriefpapier\t1.000\t€ 0,09\t€ 90,00':
+      'Product\tQuantity\tPrice\tTotal\nBusiness cards\t500\t£39.95\t£39.95\nFlyer A5, 4/4\t2,500\t£0.12\t£300.00\nPoster A2\t25\t£8.50\t£212.50\nLetterheads\t1,000\t£0.09\t£90.00',
+    Antraciet: 'Charcoal',
+    Blauw: 'Blue',
+    Groen: 'Green',
+    Rood: 'Red',
+    'Geen (alleen vet)': 'None (bold only)',
+    'Plak of typ eerst de gegevens: één rij per regel, met de cellen gescheiden door een tab, puntkomma of komma.':
+      'Paste or type the data first: one row per line, with cells separated by a tab, semicolon or comma.',
+    puntkomma: 'semicolon',
+    komma: 'comma',
+    Kopvlak: 'Header fill',
+    Streep: 'Stripe',
+    Kopregel: 'Header row',
+    'Rij {0}': 'Row {0}',
+    Rijlijnen: 'Row lines',
+    'Kop- en eindlijn': 'Header and end lines',
+    Rasterlijnen: 'Grid lines',
+    Buitenrand: 'Outer border',
+    Randen: 'Borders',
+    Tabel: 'Table',
+    'Plak hier je gegevens: één rij per regel, cellen gescheiden door tab, ; of ,': 'Paste your data here: one row per line, cells separated by tab, ; or ,',
+    'Zelf herkennen': 'Auto-detect',
+    Puntkomma: 'Semicolon',
+    Komma: 'Comma',
+    'Eerste regel is kop': 'First row is header',
+    Zebrastrepen: 'Zebra stripes',
+    'Op tekstlengte': 'Fit to text',
+    Gelijk: 'Equal',
+    Geen: 'None',
+    Horizontaal: 'Horizontal',
+    Raster: 'Grid',
+    'Tabel maken': 'Make Table',
+    Gegevens: 'Data',
+    Scheiding: 'Separator',
+    'Totale breedte': 'Total width',
+    Letter: 'Text size',
+    Celmarge: 'Cell padding',
+    Kolombreedte: 'Column width',
+    Kopkleur: 'Header colour',
+    'Uitlijning per kolom': 'Alignment per column',
+    Links: 'Left',
+    Midden: 'Centre',
+    Rechts: 'Right',
+    'Kolom {0}': 'Column {0}',
+    'Kolom {0} en verder: automatisch.': 'Column {0} onwards: automatic.',
+    'Er is alleen een kopregel. Voeg rijen toe, of zet "Eerste regel is kop" uit.': 'There is only a header row. Add rows, or turn off "First row is header".',
+    'Dat zijn {0} cellen; hooguit {1} passen in één keer. Verdeel de gegevens over meer tabellen.':
+      'That is {0} cells; at most {1} fit at once. Split the data over several tables.',
+    'Scheiding: {0} · {1} {2} · {3} {4}': 'Separator: {0} · {1} {2} · {3} {4}',
+    'Scheiding: {0} (herkend) · {1} {2} · {3} {4}': 'Separator: {0} (detected) · {1} {2} · {3} {4}',
+    'Scheiding: {0} · {1} {2} + kop · {3} {4}': 'Separator: {0} · {1} {2} + header · {3} {4}',
+    'Scheiding: {0} (herkend) · {1} {2} + kop · {3} {4}': 'Separator: {0} (detected) · {1} {2} + header · {3} {4}',
+    rij: 'row',
+    rijen: 'rows',
+    kolom: 'column',
+    kolommen: 'columns',
+    'Komt zodra er gegevens zijn.': 'Appears once there is data.',
+    'Dit document is alleen-lezen; je kunt hier geen tabel maken.': 'This document is read-only, so you cannot make a table here.',
+    'Tabel van {0} × {1} mm.': 'Table of {0} × {1} mm.',
+    'Let op: sommige woorden zijn breder dan hun kolom; maak de tabel breder of de letter kleiner.':
+      'Note: some words are wider than their column; make the table wider or the text smaller.',
+    'Let op: de tabel is hoger dan het tekengebied.': 'Note: the table is taller than the artboard.',
+    'Let op: de tabel is breder dan het tekengebied.': 'Note: the table is wider than the artboard.',
+    'Geen voorbeeld': 'No preview',
+    'Dit document is alleen-lezen.': 'This document is read-only.',
+    'Deze tabel heeft te veel onderdelen voor één keer. Verdeel de gegevens over meer tabellen.':
+      'This table has too many parts to make at once. Split the data over several tables.',
+    'Tabel gemaakt: {0} {1} × {2} {3}.': 'Table made: {0} {1} × {2} {3}.',
+    'De tabel kon niet worden gemaakt.': 'The table could not be made.',
+  },
+});
+
 // ---- hulpjes voor het venster ----------------------------------------------
 
 function maak(tag, opties = {}, ...kinderen) {
@@ -56,7 +134,7 @@ const leesGetal = (veld, terugval) => {
 };
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
 const css = (naam, terugval) => getComputedStyle(document.documentElement).getPropertyValue(naam).trim() || terugval;
-const nl = (n, cijfers = 1) => n.toLocaleString('nl-NL', { maximumFractionDigits: cijfers });
+const nl = (n, cijfers = 1) => n.toLocaleString(vexel.locale, { maximumFractionDigits: cijfers });
 const naarMm = (pt) => pt / vexel.mm(1);
 
 /** Canvas op de juiste pixeldichtheid; geeft { g, b, h } terug. */
@@ -123,13 +201,13 @@ function knoppenRij(hoofdTekst, ...extra) {
 
 // ---- instellingen ---------------------------------------------------------------
 
-const VOORBEELD = [
+const VOORBEELD = vexel.t([
   'Product\tAantal\tPrijs\tTotaal',
   'Visitekaartjes\t500\t€ 39,95\t€ 39,95',
   'Folder A5, 4/4\t2.500\t€ 0,12\t€ 300,00',
   'Poster A2\t25\t€ 8,50\t€ 212,50',
   'Briefpapier\t1.000\t€ 0,09\t€ 90,00',
-].join('\n');
+].join('\n'));
 
 const STANDAARD = {
   gegevens: VOORBEELD, scheiding: 'auto', kop: true, zebra: true, breedte: 0, grootte: 9, marge: 2,
@@ -304,9 +382,9 @@ function bouwVormen(data, w, z, uitlijning, cmyk, ox, oy) {
     const lijfIndex = w.kop ? r - 1 : r;
     const vormen = [];
     if (isKop && kopVlak) {
-      vormen.push({ soort: 'rechthoek', naam: 'Kopvlak', x: ox, y: oy + z.ys[r], b: z.breedte, h: z.hoogtes[r], vulling: kl(accent), lijn: null });
+      vormen.push({ soort: 'rechthoek', naam: vexel.t('Kopvlak'), x: ox, y: oy + z.ys[r], b: z.breedte, h: z.hoogtes[r], vulling: kl(accent), lijn: null });
     } else if (!isKop && w.zebra && lijfIndex % 2 === 1) {
-      vormen.push({ soort: 'rechthoek', naam: 'Streep', x: ox, y: oy + z.ys[r], b: z.breedte, h: z.hoogtes[r], vulling: kl(STREEP), lijn: null });
+      vormen.push({ soort: 'rechthoek', naam: vexel.t('Streep'), x: ox, y: oy + z.ys[r], b: z.breedte, h: z.hoogtes[r], vulling: kl(STREEP), lijn: null });
     }
     rij.forEach((cel, k) => {
       const regels = z.regels[r][k];
@@ -321,7 +399,7 @@ function bouwVormen(data, w, z, uitlijning, cmyk, ox, oy) {
       if (uitlijning[k] !== 'links') vorm.uitlijning = uitlijning[k];
       vormen.push(vorm);
     });
-    const naam = isKop ? 'Kopregel' : `Rij ${lijfIndex + 1}`;
+    const naam = isKop ? vexel.t('Kopregel') : vexel.t('Rij {0}', lijfIndex + 1);
     if (vormen.length) kinderen.push({ soort: 'groep', naam, kinderen: vormen });
   });
 
@@ -335,17 +413,17 @@ function bouwVormen(data, w, z, uitlijning, cmyk, ox, oy) {
     for (let r = 1; r < z.ys.length - 1; r++) if (!(w.kop && r === 1)) binnen.push(lijn(0, z.ys[r], b, z.ys[r]));
     const zwaar = [lijn(0, 0, b, 0), lijn(0, h, b, h)];
     if (w.kop && z.ys.length > 2) zwaar.push(lijn(0, z.ys[1], b, z.ys[1]));
-    if (binnen.length) lijnen.push(pad('Rijlijnen', binnen, 0.25));
-    lijnen.push(pad('Kop- en eindlijn', zwaar, 0.75));
+    if (binnen.length) lijnen.push(pad(vexel.t('Rijlijnen'), binnen, 0.25));
+    lijnen.push(pad(vexel.t('Kop- en eindlijn'), zwaar, 0.75));
   } else if (w.randen === 'raster') {
     const binnen = [];
     for (let r = 1; r < z.ys.length - 1; r++) binnen.push(lijn(0, z.ys[r], b, z.ys[r]));
     for (let k = 1; k < z.xs.length - 1; k++) binnen.push(lijn(z.xs[k], 0, z.xs[k], h));
-    if (binnen.length) lijnen.push(pad('Rasterlijnen', binnen, 0.25));
-    lijnen.push({ soort: 'rechthoek', naam: 'Buitenrand', x: ox, y: oy, b, h, vulling: null, lijn: kl(LIJN), lijndikte: 0.5 });
+    if (binnen.length) lijnen.push(pad(vexel.t('Rasterlijnen'), binnen, 0.25));
+    lijnen.push({ soort: 'rechthoek', naam: vexel.t('Buitenrand'), x: ox, y: oy, b, h, vulling: null, lijn: kl(LIJN), lijndikte: 0.5 });
   }
-  if (lijnen.length) kinderen.push({ soort: 'groep', naam: 'Randen', kinderen: lijnen });
-  return { soort: 'groep', naam: 'Tabel', kinderen };
+  if (lijnen.length) kinderen.push({ soort: 'groep', naam: vexel.t('Randen'), kinderen: lijnen });
+  return { soort: 'groep', naam: vexel.t('Tabel'), kinderen };
 }
 
 const telVormen = (v) => 1 + (v.kinderen ? v.kinderen.reduce((a, k) => a + telVormen(k), 0) : 0);
@@ -433,7 +511,8 @@ async function toonVenster() {
       const titel = (kopNamen[k] || `Kolom ${k + 1}`).slice(0, 14);
       uitlijnVelden.push(veld);
       uitlijnVak.append(maak('label', { stijl: { display: 'grid', gap: '2px', width: '64px' } },
-        maak('span', { klasse: 'uitleg', tekst: titel, title: kopNamen[k] || '', stijl: { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } }), veld));
+        maak('span', { klasse: 'uitleg', tekst: titel, title: kopNamen[k] || '',
+          'data-niet-vertalen': kopNamen[k] ? '' : null, stijl: { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } }), veld));
     }
     if (data.kolommen > toon) uitlijnVak.append(maak('span', { klasse: 'uitleg', tekst: `Kolom ${toon + 1} en verder: automatisch.`, stijl: { alignSelf: 'end' } }));
   }
@@ -482,7 +561,7 @@ async function toonVenster() {
       g.fillStyle = css('--tekst-zacht', '#999');
       g.font = '11px Inter, system-ui, sans-serif';
       g.textAlign = 'center';
-      g.fillText('Geen voorbeeld', b / 2, h / 2 + 4);
+      g.fillText(vexel.t('Geen voorbeeld'), b / 2, h / 2 + 4);
       return;
     }
     const z = u.z;

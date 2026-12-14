@@ -2,6 +2,69 @@
 // Eigen werk van GuusLab, MIT-licentie.
 'use strict';
 
+// De Nederlandse tekst in de code is de sleutel; Vexel vertaalt het venster en
+// de meldingen. Wat daarbuiten komt (namen en teksten in het document) gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    Annuleren: 'Cancel',
+    'Eigen kleur…': 'Custom colour…',
+    'Eigen kleur': 'Custom colour',
+    'CMYK, vier getallen': 'CMYK, four numbers',
+    Stippen: 'Dots',
+    Vierkantjes: 'Squares',
+    Ruiten: 'Diamonds',
+    Lijnen: 'Lines',
+    Lineair: 'Linear',
+    'Radiaal (vanuit het midden)': 'Radial (from the centre)',
+    'Van het midden naar de rand': 'From the centre to the edge',
+    Zwart: 'Black',
+    'Grijs (K 50)': 'Grey (K 50)',
+    Cyaan: 'Cyan',
+    Magenta: 'Magenta',
+    Geel: 'Yellow',
+    Diepblauw: 'Deep blue',
+    Rood: 'Red',
+    Oranje: 'Orange',
+    Groen: 'Green',
+    Wit: 'White',
+    Tekengebied: 'Artboard',
+    'Selectie (binnen de vorm)': 'Selection (inside the shape)',
+    'Rasterhoek in graden': 'Screen angle in degrees',
+    'Grootste grootte in procent': 'Largest size in per cent',
+    'Halftoon maken': 'Make Halftone',
+    Afloop: 'Bleed',
+    Richting: 'Direction',
+    Vullen: 'Fill',
+    Vorm: 'Shape',
+    Raster: 'Screen',
+    Verloop: 'Gradient',
+    Grootte: 'Size',
+    tot: 'to',
+    Omkeren: 'Reverse',
+    'klein en groot omwisselen': 'swap small and large',
+    Kleur: 'Colour',
+    'Er is niets geselecteerd. Selecteer een vorm, of kies "Tekengebied" bij Vullen.':
+      'Nothing is selected. Select a shape, or choose "Artboard" under Fill.',
+    'De selectie is te klein om te vullen.': 'The selection is too small to fill.',
+    'De eigen kleur is niet goed: typ vier getallen van 0 tot 100, zoals 0 0 0 100.':
+      'The custom colour is not valid: type four numbers from 0 to 100, such as 0 0 0 100.',
+    'Dat raster is te fijn voor dit gebied (ongeveer {0} cellen). Kies een grotere rastermaat.':
+      'That screen is too fine for this area (about {0} cells). Choose a larger screen size.',
+    'Er blijft niets over: maak de grootte groter, of controleer het gebied.': 'Nothing is left: increase the size, or check the area.',
+    'Te fijn: {0} punten (hooguit {1}). Kies een rastermaat van minstens {2} mm of een kleiner gebied.':
+      'Too fine: {0} points (at most {1}). Choose a screen size of at least {2} mm or a smaller area.',
+    'Rij {0}': 'Row {0}',
+    'Halftoon: {0}, {1} mm': 'Halftone: {0}, {1} mm',
+    'Dit document is alleen-lezen: je kunt hier niets aan toevoegen.': 'This document is read-only: you cannot add anything here.',
+    '{0} lijnstukken in {1} paden, {2} punten.': '{0} line segments in {1} paths, {2} points.',
+    '{0} stippen in {1} paden, {2} punten.': '{0} dots in {1} paths, {2} points.',
+    '{0} vierkantjes in {1} paden, {2} punten.': '{0} squares in {1} paths, {2} points.',
+    '{0} ruiten in {1} paden, {2} punten.': '{0} diamonds in {1} paths, {2} points.',
+    'Halftoon gemaakt: {0} vormen.': 'Halftone made: {0} shapes.',
+    'Het halftoonraster kon niet worden gemaakt.': 'The halftone could not be made.',
+  },
+});
+
 // ---- venster-hulpjes -------------------------------------------------------
 
 function maak(tag, opties = {}, ...kinderen) {
@@ -22,7 +85,7 @@ const leesGetal = (veld, terugval) => {
   return Number.isFinite(n) && String(veld.value).trim() !== '' ? n : terugval;
 };
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
-const getal = (n, cijfers = 1) => n.toLocaleString('nl-NL', { maximumFractionDigits: cijfers });
+const getal = (n, cijfers = 1) => n.toLocaleString(vexel.locale, { maximumFractionDigits: cijfers });
 
 function getalVeld(waarde, min, max, stap, naam) {
   const veld = maak('input', { klasse: 'veld', type: 'number', value: waarde, min, max, step: stap, inputmode: 'decimal' });
@@ -518,8 +581,8 @@ async function toonVenster() {
     const r = bouwRaster(w, gebied, gebied.vorm);
     if (!r.aantal) return { fout: 'Er blijft niets over: maak de grootte groter, of controleer het gebied.', gebied };
     const stijl = { vulling: k, lijn: null, lijndikte: 0 };
-    const kinderen = r.rijen.map((subpaden, i) => ({ soort: 'pad', naam: `Rij ${i + 1}`, subpaden, ...stijl }));
-    const vormen = [{ soort: 'groep', naam: `Halftoon: ${VORMEN[w.vorm].toLowerCase()}, ${getal(w.raster)} mm`, kinderen }];
+    const kinderen = r.rijen.map((subpaden, i) => ({ soort: 'pad', naam: vexel.t('Rij {0}', i + 1), subpaden, ...stijl }));
+    const vormen = [{ soort: 'groep', naam: vexel.t('Halftoon: {0}, {1} mm', vexel.t(VORMEN[w.vorm]).toLowerCase(), getal(w.raster)), kinderen }];
     const t = tel(vormen);
     if (t.punten > GRENS.punten || t.vormen > GRENS.vormen) {
       const minder = Math.ceil(w.raster * Math.sqrt(t.punten / GRENS.punten) * 2 + 0.5) / 2;

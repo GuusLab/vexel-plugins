@@ -2,6 +2,66 @@
 // Eigen werk van GuusLab, MIT-licentie.
 'use strict';
 
+// Plugin-API 1.3: de Nederlandse tekst in de code is de sleutel. Vexel vertaalt het venster en
+// de meldingen zelf; wat in de tekening komt (namen, tekst op een canvas) gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    Voorvertoning: 'Preview',
+    Origineel: 'Original',
+    'Voor/na': 'Before/After',
+    'Ingedrukt houden (of de toets V) toont het origineel': 'Press and hold (or hold the V key) to see the original',
+    Passend: 'Fit',
+    '100 %': '100%',
+    Standaard: 'Reset',
+    'Alle instellingen terugzetten': 'Reset all settings',
+    Annuleren: 'Cancel',
+    Toepassen: 'Apply',
+    'Andere variant': 'Another Variant',
+    'variant {0}': 'variant {0}',
+    'Ware grootte laden…': 'Loading actual size…',
+    'Dit lukt niet in de voorvertoning.': 'This does not work in the preview.',
+    'De foto kon niet op ware grootte worden gelezen.': 'The photo could not be read at actual size.',
+    'Je selectie bevat geen foto.': 'Your selection has no photo.',
+    'Er is niets geselecteerd.': 'Nothing is selected.',
+    'Op alle {0} geselecteerde foto\'s (voorbeeld: de eerste).': 'For all {0} selected photos (preview: the first).',
+    'Een CMYK-foto wordt na toepassen RGB.': 'A CMYK photo becomes RGB once applied.',
+    'Dit document is alleen-lezen: je kunt kijken, niet toepassen.': 'This document is read-only: you can look, but not apply.',
+    '100 % · {0} × {1} px · sleep om te verschuiven': '100% · {0} × {1} px · drag to pan',
+    'Bezig…': 'Working…',
+    'Bezig met de foto op volle resolutie…': 'Working on the photo at full resolution…',
+    'Bezig met foto {0} van {1}…': 'Working on photo {0} of {1}…',
+    'Het toepassen is niet gelukt.': 'The effect could not be applied.',
+    'Selecteer eerst een foto (Bestand › Plaatsen).': 'Select a photo first (File › Place).',
+    'Je selectie bevat vormen, maar geen foto. Klik een foto aan en open dit venster opnieuw.':
+      'Your selection has shapes, but no photo. Click a photo and open this window again.',
+    'Klik een foto aan en open dit venster opnieuw.': 'Click a photo and open this window again.',
+    'Voorvertoning laden…': 'Loading preview…',
+    'De foto kon niet worden gelezen.': 'The photo could not be read.',
+    Straal: 'Radius',
+    'In pixels van de volle foto.': 'In pixels of the full photo.',
+    'Gaussische vervaging met een straal van {0} px op de volle foto.': 'Gaussian blur with a radius of {0} px on the full photo.',
+    foto: 'photo',
+    'foto\'s': 'photos',
+    'Vervaagd: {0} {1}.': 'Blurred: {0} {1}.',
+    'Verscherpt: {0} {1}.': 'Sharpened: {0} {1}.',
+    'Bewegingsonscherpte toegepast op {0} {1}.': 'Motion blur applied to {0} {1}.',
+    Hoeveelheid: 'Amount',
+    'Hoe breed de randjes worden: klein voor fijne details, groot voor meer diepte.': 'How wide the edges become: small for fine detail, large for more depth.',
+    Drempel: 'Threshold',
+    'Kleine verschillen (ruis, huid, lucht) onder deze waarde blijven met rust.': 'Small differences (noise, skin, sky) below this value are left alone.',
+    'Onscherpmasker: {0} %, straal {1} px, drempel {2}.': 'Unsharp mask: {0}%, radius {1} px, threshold {2}.',
+    'Bekijk het op 100 %: verkleind zie je verscherping maar half.': 'View it at 100%: zoomed out, you see only half the sharpening.',
+    Hoek: 'Angle',
+    horizontaal: 'horizontal',
+    verticaal: 'vertical',
+    '0° is horizontaal, 90° verticaal.': '0° is horizontal, 90° vertical.',
+    Afstand: 'Distance',
+    'Hoe ver de beweging gaat, in pixels van de volle foto.': 'How far the motion goes, in pixels of the full photo.',
+    'Beweging van {0} px onder {1}°.': 'Motion of {0} px at {1}°.',
+    'Houd de muis op de voorvertoning om de richting te zien.': 'Hover over the preview to see the direction.',
+  },
+});
+
 // ---- Het fotovenster ---------------------------------------------------------
 // Dezelfde opbouw in alle fotobewerkers: links een grote live voorvertoning,
 // rechts de instellingen, onderin een samenvatting en Toepassen.
@@ -24,7 +84,7 @@ function el(tag, opties = {}, ...kinderen) {
 }
 
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
-const getalTekst = (n, d = 0) => Number(n).toLocaleString('nl-NL', { minimumFractionDigits: d, maximumFractionDigits: d });
+const getalTekst = (n, d = 0) => Number(n).toLocaleString(vexel.locale, { minimumFractionDigits: d, maximumFractionDigits: d });
 const pauze = () => new Promise((klaar) => requestAnimationFrame(() => setTimeout(klaar, 0)));
 const meervoud = (n, een, veel) => `${getalTekst(n)} ${n === 1 ? een : veel}`;
 
@@ -140,7 +200,7 @@ async function fotoVenster(def) {
   const voorNa = el('button', { klasse: 'knop', type: 'button', tekst: 'Voor/na', title: 'Ingedrukt houden (of de toets V) toont het origineel' });
   const maatTekst = el('span', { klasse: 'uitleg' });
   let modus = 'passend';
-  const zoomKeus = def.ware ? keuzeKnoppen([['passend', 'Passend'], ['ware', '100 %']], () => modus, (v) => {
+  const zoomKeus = def.ware ? keuzeKnoppen([['passend', 'Passend'], ['ware', vexel.t('100 %')]], () => modus, (v) => {
     modus = v;
     zetModus();
   }) : null;
@@ -274,7 +334,7 @@ async function fotoVenster(def) {
   }
 
   function toonLeeg(kop, uitleg) {
-    leeg.replaceChildren(el('strong', { tekst: kop }), uitleg ? el('span', { klasse: 'uitleg', tekst: uitleg }) : null);
+    leeg.replaceChildren(el('strong', { tekst: kop }), uitleg ? el('span', { klasse: 'uitleg', tekst: uitleg }) : '');
     leeg.hidden = false;
   }
 

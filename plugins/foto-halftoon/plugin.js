@@ -2,6 +2,91 @@
 // Eigen werk van GuusLab, MIT-licentie.
 'use strict';
 
+// De Nederlandse tekst is de sleutel; Vexel vertaalt het venster en de meldingen.
+// Wat in het document of op het canvas komt, gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    Zwart: 'Black',
+    'Diepzwart (40 30 30 100)': 'Rich black',
+    Cyaan: 'Cyan',
+    Magenta: 'Magenta',
+    Geel: 'Yellow',
+    Rood: 'Red',
+    Donkerblauw: 'Dark blue',
+    Sepia: 'Sepia',
+    Wit: 'White',
+    Voorvertoning: 'Preview',
+    'Ingedrukt houden (of de toets O) om de foto te zien': 'Hold down (or press O) to see the photo',
+    'Voor/na': 'Before/After',
+    'Vergroot het stuk onder de muis (toets L)': 'Magnify the area under the pointer (press L)',
+    Loep: 'Magnifier',
+    Standaard: 'Reset',
+    'Alle instellingen terugzetten': 'Reset all settings',
+    Annuleren: 'Cancel',
+    'Halftoon maken': 'Make Halftone',
+    'Dit is geen foto. Selecteer eerst een foto (Bestand › Plaatsen).': 'This is not a photo. Select a photo first (File › Place).',
+    'Selecteer eerst een foto (Bestand › Plaatsen).': 'Select a photo first (File › Place).',
+    'Sluit dit venster, klik de foto aan en kies de plugin opnieuw.': 'Close this window, click the photo and choose the plugin again.',
+    'Geen foto geselecteerd.': 'No photo selected.',
+    'Foto lezen…': 'Reading photo…',
+    'De foto kon niet worden gelezen: {0}': 'The photo could not be read: {0}',
+    Origineel: 'Original',
+    'Dit document is alleen-lezen: je kunt hier niets aan toevoegen.': 'This document is read-only: you cannot add anything to it.',
+    'Rekenen…': 'Calculating…',
+    'Bezig…': 'Working…',
+    'Maken…': 'Making…',
+    'Foto {0} van {1}…': 'Photo {0} of {1}…',
+    'Dat lukte niet: {0}': 'That did not work: {0}',
+    'Dat lukte niet.': 'That did not work.',
+    'Dat zijn te veel vormen in één keer. Kies een grovere instelling.': 'That is too many shapes at once. Choose a coarser setting.',
+    Raster: 'Screen',
+    Kleuren: 'Colours',
+    'Eén kleur': 'One colour',
+    'CMYK-scheiding (4 lagen)': 'CMYK (4 layers)',
+    Punt: 'Dot',
+    Rond: 'Round',
+    Vierkant: 'Square',
+    Ruit: 'Diamond',
+    Lijnen: 'Lines',
+    Eenheid: 'Unit',
+    'Rastermaat in mm': 'Dot spacing in mm',
+    'Lijnen per inch (lpi)': 'Lines per inch (lpi)',
+    Rasterhoek: 'Screen angle',
+    'Hoeken: cyaan 15°, magenta 75°, geel 0°, zwart 45°. De lagen overdrukken elkaar, zoals op de pers.':
+      'Angles: cyan 15°, magenta 75°, yellow 0°, black 45°. The layers overprint each other, as on press.',
+    'Kleur en toon': 'Colour and tone',
+    Kleur: 'Colour',
+    Helderheid: 'Brightness',
+    Contrast: 'Contrast',
+    'Omkeren (negatief: punten in het licht)': 'Invert (negative: dots in highlights)',
+    'Witte punten op een vlak in de kleur': 'White dots on a solid colour',
+    stippen: 'dots',
+    vierkantjes: 'squares',
+    ruitjes: 'diamonds',
+    lijnstukken: 'line segments',
+    '{0} {1}, {2} mm = {3} lpi': '{0} {1}, {2} mm = {3} lpi',
+    '{0} {1}, {2} mm = {3} lpi, 4 lagen': '{0} {1}, {2} mm = {3} lpi, 4 layers',
+    '{0} vormen, {1} ankerpunten.': '{0} shapes, {1} anchor points.',
+    'Te groot voor één keer: komt in {0} groepen ({1}× ongedaan maken).': 'Too large for one go: placed as {0} groups (undo {1} times).',
+    'Kies een raster van minstens {0} mm ({1} lpi), dan past het in één keer.': 'Choose a screen of at least {0} mm ({1} lpi) to make it in one go.',
+    'Voorvertoning van de eerste van {0} foto\'s; Maken doet ze allemaal.': 'Preview of the first of {0} photos; all of them will be made.',
+    'Te fijn: {0} ankerpunten in {1} vormen.': 'Too fine: {0} anchor points in {1} shapes.',
+    'Kies een grovere instelling.': 'Choose a coarser setting.',
+    'Dat raster is te fijn voor deze foto ({0} rastercellen). Kies een grotere rastermaat.':
+      'That screen is too fine for this photo ({0} halftone cells). Choose a larger dot spacing.',
+    'Er blijven geen punten over: maak de foto donkerder of het contrast lager.': 'No dots are left: make the photo darker or lower the contrast.',
+    'Halftoon gemaakt: {0} {1}.': 'Halftone made: {0} {1}.',
+    'Halftoon gemaakt: {0} {1} (eerste van {2} foto\'s).': 'Halftone made: {0} {1} (first of {2} photos).',
+    '{0} groepen': '{0} groups',
+    '{0} (deel {1})': '{0} (part {1})',
+    Achtergrond: 'Background',
+    Kader: 'Frame',
+    'rij {0}': 'row {0}',
+    'Rij {0}': 'Row {0}',
+    'Halftoon {0}, {1} mm ({2} lpi)': 'Halftone {0}, {1} mm ({2} lpi)',
+  },
+});
+
 // ---- algemene hulpjes -----------------------------------------------------
 
 function el(tag, opties = {}, ...kinderen) {
@@ -19,7 +104,7 @@ function el(tag, opties = {}, ...kinderen) {
 }
 
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
-const getal = (n, cijfers = 1) => Number(n).toLocaleString('nl-NL', { maximumFractionDigits: cijfers });
+const getal = (n, cijfers = 1) => Number(n).toLocaleString(vexel.locale, { maximumFractionDigits: cijfers });
 const rond = (n, d = 2) => Math.round(n * 10 ** d) / 10 ** d;
 const rust = () => new Promise((klaar) => requestAnimationFrame(() => klaar()));
 
@@ -423,7 +508,7 @@ function verdeel(vormen) {
       tt = { vormen: tt.vormen + ts.vormen, punten: tt.punten + ts.punten };
     }
     if (huidig.length) delen.push(huidig);
-    return delen.map((k, i) => ({ ...v, naam: delen.length > 1 ? `${v.naam} (deel ${i + 1})` : v.naam, kinderen: k }));
+    return delen.map((k, i) => ({ ...v, naam: delen.length > 1 ? vexel.t('{0} (deel {1})', v.naam, i + 1) : v.naam, kinderen: k }));
   };
   const stukken = vormen.flatMap(knip);
   const aanroepen = [];
@@ -884,8 +969,8 @@ async function fotoVenster(cfg) {
 function fotoGroep(naam, bron, kinderen, achtergrond) {
   const k = bron.kader;
   const vlak = achtergrond
-    ? { soort: 'rechthoek', naam: 'Achtergrond', x: k.x, y: k.y, b: k.b, h: k.h, vulling: achtergrond, lijn: null }
-    : { soort: 'rechthoek', naam: 'Kader', x: k.x, y: k.y, b: k.b, h: k.h, vulling: null, lijn: null };
+    ? { soort: 'rechthoek', naam: vexel.t('Achtergrond'), x: k.x, y: k.y, b: k.b, h: k.h, vulling: achtergrond, lijn: null }
+    : { soort: 'rechthoek', naam: vexel.t('Kader'), x: k.x, y: k.y, b: k.b, h: k.h, vulling: null, lijn: null };
   return { soort: 'groep', naam, kinderen: [vlak, ...kinderen] };
 }
 
@@ -1071,7 +1156,9 @@ async function bereken(bron, w, ctx) {
       });
       aantal += r.aantal;
       if (r.rijen.length) {
-        lagen.push({ soort: 'groep', naam: `${p.naam} ${p.hoek}°`, kinderen: r.rijen.flatMap((sp, i) => splitsSubpaden(pad(`${p.naam}, rij ${i + 1}`, sp, kleur, true))) });
+        const plaatNaam = vexel.t(p.naam);
+        lagen.push({ soort: 'groep', naam: `${plaatNaam} ${p.hoek}°`,
+          kinderen: r.rijen.flatMap((sp, i) => splitsSubpaden(pad(`${plaatNaam}, ${vexel.t('rij {0}', i + 1)}`, sp, kleur, true))) });
       }
       if (ctx.verlopen()) return null;
       await rust();
@@ -1087,12 +1174,12 @@ async function bereken(bron, w, ctx) {
       return w.opVlak ? 1 - t : t;
     });
     aantal = r.aantal;
-    r.rijen.forEach((sp, i) => lagen.push(...splitsSubpaden(pad(`Rij ${i + 1}`, sp, kleur, false))));
+    r.rijen.forEach((sp, i) => lagen.push(...splitsSubpaden(pad(vexel.t('Rij {0}', i + 1), sp, kleur, false))));
   }
   if (!aantal) return { fout: 'Er blijven geen punten over: maak de foto donkerder of het contrast lager.' };
   const achter = w.opVlak && w.modus !== 'cmyk' ? drukKleur(w.kleur, ctx.cmyk) : null;
-  const wat = w.modus === 'cmyk' ? 'CMYK' : DRUKKLEUREN[w.kleur] ? DRUKKLEUREN[w.kleur].naam.toLowerCase().replace(/ \(.*/, '') : '';
-  const naam = `Halftoon ${wat}, ${getal(w.raster)} mm (${getal(lpiVanMm(w.raster), 0)} lpi)`;
+  const wat = w.modus === 'cmyk' ? 'CMYK' : DRUKKLEUREN[w.kleur] ? vexel.t(DRUKKLEUREN[w.kleur].naam).toLowerCase().replace(/ \(.*/, '') : '';
+  const naam = vexel.t('Halftoon {0}, {1} mm ({2} lpi)', wat, getal(w.raster), getal(lpiVanMm(w.raster), 0));
   return { vormen: [fotoGroep(naam, bron, lagen, achter)], aantal };
 }
 

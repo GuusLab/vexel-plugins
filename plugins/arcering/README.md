@@ -62,3 +62,17 @@ Arcering bewaart alleen zijn eigen instellingen.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Fills closed shapes with parallel lines, cross-hatching, dots or tapering
+lines, clipped exactly to the shape; holes stay open.
+
+Select one or more closed shapes and choose **Hatch…**. Pick a **Type**, set
+**Angle**, **Spacing** (mm) and **Stroke weight** (pt), choose the **Colour**, and
+under **Shape** decide whether to keep the outline, only the hatching or the
+whole shape. Click **Hatch**; one undo puts everything back.
+
+Permissions: reading the selection (to know the shape and its colours) and
+changing the document (to draw the hatching and, if you choose so, replace the
+shapes).

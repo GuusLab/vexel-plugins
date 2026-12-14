@@ -2,6 +2,60 @@
 // Eigen werk van GuusLab, MIT-licentie.
 'use strict';
 
+// De Nederlandse tekst in de code is de sleutel; Vexel vertaalt het venster en
+// de meldingen. Wat daarbuiten komt (namen en teksten in het document) gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    Annuleren: 'Cancel',
+    'Variant (zaadje)': 'Variation (seed)',
+    'Dit document is alleen-lezen: maak een kopie om hierin te tekenen.': 'This document is read-only: make a copy to draw in it.',
+    'Dat is te veel in één keer ({0} vormen, {1} punten). Kies minder of grotere elementen.':
+      'That is too much at once ({0} shapes, {1} points). Choose fewer or larger elements.',
+    'Dat lukte niet. Probeer het nog eens.': 'That did not work. Please try again.',
+    'Eigen kleuren': 'Custom colours',
+    'Kleur {0}': 'Colour {0}',
+    Kronkels: 'Squiggles',
+    Kronkel: 'Squiggle',
+    Driehoekjes: 'Triangles',
+    Driehoekje: 'Triangle',
+    Stippenraster: 'Dot grid',
+    Streepjes: 'Dashes',
+    Cirkels: 'Circles',
+    Cirkel: 'Circle',
+    Zigzagjes: 'Zigzags',
+    Zigzagje: 'Zigzag',
+    Kruisjes: 'Crosses',
+    Kruisje: 'Cross',
+    Stippen: 'Dots',
+    Stip: 'Dot',
+    'Jaren tachtig': 'Eighties',
+    Pastel: 'Pastel',
+    Primair: 'Primary',
+    'Neon op zwart': 'Neon on black',
+    'Zand en zee': 'Sand and sea',
+    'Kies minstens één motief.': 'Choose at least one motif.',
+    Achtergrond: 'Background',
+    'Er past niets: kies kleinere motieven of minder vrije ruimte.': 'Nothing fits: choose smaller motifs or less clear space.',
+    'Speels patroon ({0})': 'Playful pattern ({0})',
+    'Nieuw patroon': 'New Pattern',
+    geen: 'none',
+    'Achtergrond vullen': 'Fill background',
+    Afloop: 'Bleed',
+    'Patroon maken': 'Make Pattern',
+    Motieven: 'Motifs',
+    Grootte: 'Size',
+    Dichtheid: 'Density',
+    'Vrij midden': 'Clear centre',
+    Kleur: 'Colour',
+    Palet: 'Palette',
+    'Vlak · motief': 'Base · motif',
+    'Dat zijn te veel motieven: kies een lagere dichtheid of grotere motieven.':
+      'That is too many motifs: choose a lower density or larger motifs.',
+    '{0} motieven van ongeveer {1} mm, zonder overlap.': '{0} motifs of about {1} mm, no overlap.',
+    'Speels patroon gemaakt: {0} motieven.': 'Playful pattern made: {0} motifs.',
+  },
+});
+
 // ---- algemene hulpjes -------------------------------------------------------
 
 function maak(tag, opties = {}, ...kinderen) {
@@ -22,7 +76,7 @@ const leesGetal = (veld, terugval) => {
   return Number.isFinite(n) ? n : terugval;
 };
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
-const getal = (n, cijfers = 1) => n.toLocaleString('nl-NL', { maximumFractionDigits: cijfers });
+const getal = (n, cijfers = 1) => n.toLocaleString(vexel.locale, { maximumFractionDigits: cijfers });
 const css = (naam, terugval) => getComputedStyle(document.documentElement).getPropertyValue(naam).trim() || terugval;
 const PT_NAAR_MM = 25.4 / 72;
 
@@ -663,7 +717,7 @@ function bouwPatroon(w, vak, cmyk) {
     if (ki === laatsteKleur) ki = (ki + 1) % kleuren.length;
     laatsteKleur = ki;
     const kleur = kleurVoor(kleuren[ki], cmyk);
-    const naam = MOTIEVEN.find(([k]) => k === soort)[2];
+    const naam = vexel.t(MOTIEVEN.find(([k]) => k === soort)[2]);
     if (m.lijnen) {
       groepen.get(soort).push({ soort: 'pad', naam, subpaden: plaats(m.lijnen), vulling: null, lijn: kleur,
         lijndikte: m.dikte * schaal, lijneinde: 'round', lijnhoek: 'round' });
@@ -674,13 +728,13 @@ function bouwPatroon(w, vak, cmyk) {
   }
   const kinderen = [];
   if (w.achtergrond) {
-    kinderen.push({ soort: 'rechthoek', naam: 'Achtergrond', x: vak.x, y: vak.y, b: vak.b, h: vak.h, vulling: kleurVoor(w.kleuren[0], cmyk), lijn: null, lijndikte: 0 });
+    kinderen.push({ soort: 'rechthoek', naam: vexel.t('Achtergrond'), x: vak.x, y: vak.y, b: vak.b, h: vak.h, vulling: kleurVoor(w.kleuren[0], cmyk), lijn: null, lijndikte: 0 });
   }
   for (const [soort, lijst] of groepen) {
-    if (lijst.length) kinderen.push({ soort: 'groep', naam: `${MOTIEVEN.find(([k]) => k === soort)[1]} (${lijst.length})`, kinderen: lijst });
+    if (lijst.length) kinderen.push({ soort: 'groep', naam: `${vexel.t(MOTIEVEN.find(([k]) => k === soort)[1])} (${lijst.length})`, kinderen: lijst });
   }
   if (!aantal) return { fout: 'Er past niets: kies kleinere motieven of minder vrije ruimte.' };
-  return { vormen: [{ soort: 'groep', naam: `Speels patroon (${aantal})`, kinderen }], aantal };
+  return { vormen: [{ soort: 'groep', naam: vexel.t('Speels patroon ({0})', aantal), kinderen }], aantal };
 }
 
 // ---- het venster ------------------------------------------------------------

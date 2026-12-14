@@ -2,6 +2,67 @@
 // Eigen werk, MIT-licentie (zie de README van deze repo).
 'use strict';
 
+// Plugin-API 1.3: de Nederlandse tekst in de code is de sleutel. Vexel vertaalt het venster en
+// de meldingen zelf; wat in de tekening komt (namen, tekst op een canvas) gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    'Stappen van 5%': 'Steps of 5%',
+    'Stappen van 10%': 'Steps of 10%',
+    'Stappen van 20%': 'Steps of 20%',
+    'Stappen van 25%': 'Steps of 25%',
+    Cyaan: 'Cyan',
+    Geel: 'Yellow',
+    Zwart: 'Black',
+    'Cyaan + magenta': 'Cyan + magenta',
+    'Cyaan + geel': 'Cyan + yellow',
+    'Magenta + geel': 'Magenta + yellow',
+    'Cyaan + magenta + geel': 'Cyan + magenta + yellow',
+    Rood: 'Red',
+    Groen: 'Green',
+    Blauw: 'Blue',
+    Grijs: 'Grey',
+    'Rood + groen (geel)': 'Red + green (yellow)',
+    'Rood + blauw (magenta)': 'Red + blue (magenta)',
+    'Groen + blauw (cyaan)': 'Green + blue (cyan)',
+    Papier: 'Paper',
+    'Rijk zwart (K100 naast opgebouwd zwart)': 'Rich black (K100 next to built-up black)',
+    'Rijk zwart': 'Rich black',
+    'TAC {0}%, te hoog': 'TAC {0}%, too high',
+    'De vlakjes worden te smal: kies grotere stappen, een kleinere marge of een breder tekengebied.':
+      'The patches become too narrow: choose larger steps, a smaller margin or a wider artboard.',
+    'Dat past niet op het tekengebied: zet combinaties uit, kies grotere stappen of maak de marge kleiner.':
+      'That does not fit on the artboard: turn off combinations, choose larger steps or reduce the margin.',
+    'Kleurenkaart CMYK': 'CMYK colour chart',
+    'Kleurenkaart RGB': 'RGB colour chart',
+    Titel: 'Title',
+    '{0} · stappen van {1}%': '{0} · steps of {1}%',
+    Uitleg: 'Notes',
+    Lijn: 'Line',
+    Kop: 'Heading',
+    'Label {0}': 'Label {0}',
+    'Tintladders per inkt in procent rasterdekking. TAC = totale inktdekking (som van C, M, Y en K).':
+      'Tint ramps for each ink in percent dot coverage. TAC = total area coverage (sum of C, M, Y and K).',
+    'RGB-tintladders van wit naar volle kleur, met de hexwaarde per vlakje. Niet bedoeld als drukproef.':
+      'RGB tint ramps from white to full colour, with the hex value on each patch. Not intended as a proof.',
+    'Rijk zwart vergelijken': 'Compare rich black',
+    'Labels in de vlakjes': 'Labels on the patches',
+    'CMYK-document: ladders per inkt in procent rasterdekking.': 'CMYK document: ramps for each ink in percent dot coverage.',
+    'Dit document is RGB, dus je krijgt een RGB- en grijswaardenkaart met hexwaarden. Voor een drukproef-kaart in CMYK: zet het document eerst op CMYK.':
+      'This document is RGB, so you get an RGB and greyscale chart with hex values. For a CMYK proofing chart, set the document to CMYK first.',
+    'Kaart maken': 'Make Chart',
+    Annuleren: 'Cancel',
+    Tintstappen: 'Tint steps',
+    Marge: 'Margin',
+    Combinaties: 'Combinations',
+    '{0} rijen, {1} vlakjes van {2} × {3} mm.': '{0} rows, {1} patches of {2} × {3} mm.',
+    'Dit document is alleen-lezen; je kunt hier geen kaart maken.': 'This document is read-only, so you cannot make a chart here.',
+    'Dit document is alleen-lezen.': 'This document is read-only.',
+    'Dat worden te veel vormen; kies grotere stappen.': 'That makes too many shapes; choose larger steps.',
+    'Kleurenkaart gemaakt: {0} vlakjes in {1} rijen.': 'Colour chart made: {0} patches in {1} rows.',
+    'De kleurenkaart kon niet worden gemaakt.': 'The colour chart could not be made.',
+  },
+});
+
 const STANDAARD = { stap: 10, combi: [true, true, true, true], rijkZwart: true, labels: true, marge: 12 };
 const STAPPEN = { 5: 'Stappen van 5%', 10: 'Stappen van 10%', 20: 'Stappen van 20%', 25: 'Stappen van 25%' };
 const PT = vexel.mm(1);
@@ -72,7 +133,7 @@ const leesGetal = (veld, terugval) => {
   return Number.isFinite(n) ? n : terugval;
 };
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
-const mmTekst = (n) => n.toLocaleString('nl-NL', { maximumFractionDigits: 1 });
+const mmTekst = (n) => n.toLocaleString(vexel.locale, { maximumFractionDigits: 1 });
 const css = (naam, terugval) => getComputedStyle(document.documentElement).getPropertyValue(naam).trim() || terugval;
 
 // ---- kleur -------------------------------------------------------------------
@@ -85,7 +146,7 @@ function cmykNaarRgb([c, m, y, k]) {
 }
 const hexVan = (rgb) => '#' + rgb.map((n) => Math.round(n).toString(16).padStart(2, '0')).join('').toUpperCase();
 const helderheid = ([r, g, b]) => (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-const cmykTekst = (cmyk) => cmyk.map((n, i) => (n ? LETTERS[i] + n : '')).filter(Boolean).join(' ') || 'Papier';
+const cmykTekst = (cmyk) => cmyk.map((n, i) => (n ? LETTERS[i] + n : '')).filter(Boolean).join(' ') || vexel.t('Papier');
 const tac = (cmyk) => cmyk.reduce((a, b) => a + b, 0);
 
 /** Eén vlakje: de kleur, het rgb voor de voorvertoning en de labelregels. */
@@ -122,14 +183,14 @@ function indeling(doc, w) {
       const r = [0, 1, 2].map((c) => Math.round(!l.grijs && l.kanalen.includes(c) ? 255 : 255 * (1 - p / 100)));
       return vlakRgb(r, [`${p}%`, hexVan(r)]);
     });
-    rijen.push({ naam: l.naam, vlakken, kolommen: n });
+    rijen.push({ naam: vexel.t(l.naam), vlakken, kolommen: n });
   }
   if (cmyk && w.rijkZwart) {
     rijen.push({
-      naam: 'Rijk zwart (K100 naast opgebouwd zwart)',
-      groepNaam: 'Rijk zwart',
+      naam: vexel.t('Rijk zwart (K100 naast opgebouwd zwart)'),
+      groepNaam: vexel.t('Rijk zwart'),
       kolommen: RIJK_ZWART.length,
-      vlakken: RIJK_ZWART.map((k) => vlakCmyk(k, [cmykTekst(k), `TAC ${tac(k)}%${tac(k) > 330 ? ', te hoog' : ''}`])),
+      vlakken: RIJK_ZWART.map((k) => vlakCmyk(k, [cmykTekst(k), tac(k) > 330 ? vexel.t('TAC {0}%, te hoog', tac(k)) : `TAC ${tac(k)}%`])),
     });
   }
 
@@ -166,22 +227,22 @@ function bouwVormen(w, ind) {
   const wit = kleur([0, 0, 0, 0], '#FFFFFF');
   const zacht = kleur([0, 0, 0, 70], '#4d4d4d');
   const m = ind.marge;
-  const titel = ind.cmyk ? 'Kleurenkaart CMYK' : 'Kleurenkaart RGB';
+  const titel = vexel.t(ind.cmyk ? 'Kleurenkaart CMYK' : 'Kleurenkaart RGB');
   const kopGroep = {
-    soort: 'groep', naam: 'Titel',
+    soort: 'groep', naam: vexel.t('Titel'),
     kinderen: [
-      { soort: 'tekst', naam: 'Titel', x: m, y: m + 5 * PT, inhoud: `${titel} · stappen van ${w.stap}%`, grootte: 13, gewicht: 700, vulling: zwart, lijn: null },
+      { soort: 'tekst', naam: vexel.t('Titel'), x: m, y: m + 5 * PT, inhoud: vexel.t('{0} · stappen van {1}%', titel, w.stap), grootte: 13, gewicht: 700, vulling: zwart, lijn: null },
       {
-        soort: 'tekst', naam: 'Uitleg', x: m, y: m + 10 * PT, grootte: 6.5, vulling: zacht, lijn: null,
-        inhoud: ind.cmyk
+        soort: 'tekst', naam: vexel.t('Uitleg'), x: m, y: m + 10 * PT, grootte: 6.5, vulling: zacht, lijn: null,
+        inhoud: vexel.t(ind.cmyk
           ? 'Tintladders per inkt in procent rasterdekking. TAC = totale inktdekking (som van C, M, Y en K).'
-          : 'RGB-tintladders van wit naar volle kleur, met de hexwaarde per vlakje. Niet bedoeld als drukproef.',
+          : 'RGB-tintladders van wit naar volle kleur, met de hexwaarde per vlakje. Niet bedoeld als drukproef.'),
       },
-      { soort: 'rechthoek', naam: 'Lijn', x: m, y: m + 12.5 * PT, b: ind.breedte, h: 0.35, vulling: zwart, lijn: null },
+      { soort: 'rechthoek', naam: vexel.t('Lijn'), x: m, y: m + 12.5 * PT, b: ind.breedte, h: 0.35, vulling: zwart, lijn: null },
     ],
   };
   const blokken = ind.rijen.map((rij) => {
-    const kinderen = [{ soort: 'tekst', naam: 'Kop', x: m, y: rij.kopY, inhoud: rij.naam, grootte: 7.5, gewicht: 600, vulling: zwart, lijn: null }];
+    const kinderen = [{ soort: 'tekst', naam: vexel.t('Kop'), x: m, y: rij.kopY, inhoud: rij.naam, grootte: 7.5, gewicht: 600, vulling: zwart, lijn: null }];
     for (const v of rij.vlakken) {
       const vulling = v.cmyk ? { cmyk: v.cmyk } : { hex: hexVan(v.rgb) };
       kinderen.push({ soort: 'rechthoek', naam: v.regels.join(' '), x: v.x, y: v.y, b: v.b, h: v.h, vulling, lijn: null });
@@ -193,7 +254,7 @@ function bouwVormen(w, ind) {
         const grootte = begrens(Math.min((v.b - 2 * pad) / (langste * 0.6), (v.h - 2 * pad) / (v.regels.length * 1.2)), 3.5, 6.5);
         const lh = grootte * 1.2;
         kinderen.push({
-          soort: 'tekst', naam: `Label ${v.regels.join(' ')}`, inhoud: v.regels.join('\n'),
+          soort: 'tekst', naam: vexel.t('Label {0}', v.regels.join(' ')), inhoud: v.regels.join('\n'),
           x: v.x + pad, y: v.y + v.h - pad - (v.regels.length - 1) * lh - grootte * 0.1,
           grootte, regelafstand: lh, gewicht: 500, vulling: v.donker ? wit : zwart, lijn: null,
         });

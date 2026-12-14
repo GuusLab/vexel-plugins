@@ -16,7 +16,8 @@
 > network and talks to Vexel only through a small API. Everything here is
 > written in Dutch, but contributions in English are welcome too: open a pull
 > request with your plugin in `plugins/<id>/`, CI checks it automatically, a
-> maintainer reviews the code, and once merged it is live within minutes.
+> maintainer reviews the code, and once merged it is live within minutes. Inside
+> Vexel every plugin speaks English and Dutch.
 > Start with [docs/api.md](docs/api.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---

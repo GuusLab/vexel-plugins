@@ -45,3 +45,17 @@ instellingen worden onthouden.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Makes a speckled or stippled texture of real vector dots that fades from dense to
+sparse.
+
+Select an area if you want to fill one (otherwise the artboard and its bleed are
+filled) and choose **Plugins › Make Grain…**. Set the **Density** in dots per
+square centimetre, the **Dot size** and the **Shape** (grainy or round), and use
+**Direction** and **Strength** for the gradient. **New Grain** gives another
+variation. Click **Make Grain**. At most 12,000 dots are made at once.
+
+Permissions: read the selection (to know its frame) and change the document (to
+draw the dots).

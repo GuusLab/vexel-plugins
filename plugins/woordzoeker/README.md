@@ -55,3 +55,15 @@ Woordzoeker leest je selectie niet.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Word Search makes a word search puzzle from your own word list. Choose **Plugins › Make
+Word Search…** and type one word per line. Set the **Grid size** (or leave it on
+**Automatic**), the directions, **Fill with** and **Lines**, and use **Shuffle Again**
+for another arrangement. **Word list** puts the words below the grid, and **Solution**
+adds a hidden group on top or a separate copy beside the artboard. Click **Make Word
+Search**.
+
+Permission: changing the document (`document.schrijven`), to draw the puzzle. The
+plugin does not read your selection and stores only its settings, not your words.

@@ -2,6 +2,57 @@
 // Eigen werk, MIT-licentie (zie de README van deze repo).
 'use strict';
 
+// Engels (API 1.3): de Nederlandse tekst in de code is de sleutel. Vexel vertaalt daarmee het venster en
+// de meldingen. Wat niet in het venster komt (namen en tekst in het document, canvas) gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    Linksboven: 'Top left',
+    Boven: 'Top',
+    Rechtsboven: 'Top right',
+    Links: 'Left',
+    Midden: 'Centre',
+    Rechts: 'Right',
+    Linksonder: 'Bottom left',
+    Onder: 'Bottom',
+    Rechtsonder: 'Bottom right',
+    'Zoals ze staan (rij voor rij)': 'As placed (row by row)',
+    'Volgorde van selecteren': 'Selection order',
+    'Op grootte, groot eerst': 'By size, largest first',
+    'Op grootte, klein eerst': 'By size, smallest first',
+    'Op kleur': 'By colour',
+    'Zo groot als het grootste object': 'Size of the largest object',
+    'Vaste maat': 'Fixed size',
+    Schikken: 'Arrange',
+    Annuleren: 'Cancel',
+    Celbreedte: 'Cell width',
+    Celhoogte: 'Cell height',
+    Kolommen: 'Columns',
+    'Uitlijnen in de cel': 'Align in cell',
+    'Tussen kolommen': 'Column gap',
+    'Tussen rijen': 'Row gap',
+    Volgorde: 'Order',
+    Celmaat: 'Cell size',
+    'Even groot maken: elk object passend in de cel schalen': 'Same size: scale each object to fit its cell',
+    'De selectie kon niet worden gelezen: {0}': 'The selection could not be read: {0}',
+    'Dit document is alleen-lezen.': 'This document is read-only.',
+    'Selecteer eerst minstens twee objecten en open dit venster opnieuw.': 'Select at least two objects first, then open this window again.',
+    '0 is automatisch.': '0 is automatic.',
+    'Automatisch: {0}.': 'Automatic: {0}.',
+    '{0} kolom': '{0} column',
+    '{0} kolommen': '{0} columns',
+    '{0} rij': '{0} row',
+    '{0} rijen': '{0} rows',
+    '{0} objecten in {1} × {2}, cellen van {3} × {4} mm.': '{0} objects in {1} × {2}, cells of {3} × {4} mm.',
+    'Let op: één object is groter dan de cel.': 'Note: one object is larger than the cell.',
+    'Let op: {0} objecten zijn groter dan de cel.': 'Note: {0} objects are larger than the cell.',
+    'Let op: Vexel geeft hooguit 5000 objecten door; de rest blijft staan.': 'Note: Vexel passes on at most 5000 objects; the rest stay where they are.',
+    'De selectie is veranderd. Bekijk het voorbeeld en klik nog eens op Schikken.': 'The selection has changed. Check the preview and click Arrange again.',
+    '{0} objecten in {1} × {2} gezet.': 'Arranged {0} objects in {1} × {2}.',
+    'Alles stond al op zijn plek.': 'Everything was already in place.',
+    'Schikken lukte niet.': 'Arranging failed.',
+  },
+});
+
 const STANDAARD = {
   kolommen: 0, tussenX: 5, tussenY: 5, uitlijning: 'mm', volgorde: 'staan',
   cel: 'grootste', celB: 30, celH: 30, gelijk: false,
@@ -51,7 +102,7 @@ const leesGetal = (veld, terugval) => {
   return Number.isFinite(n) ? n : terugval;
 };
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
-const getalTekst = (n, cijfers = 1) => n.toLocaleString('nl-NL', { maximumFractionDigits: cijfers, useGrouping: false });
+const getalTekst = (n, cijfers = 1) => n.toLocaleString(vexel.locale, { maximumFractionDigits: cijfers, useGrouping: false });
 const css = (naam, terugval) => getComputedStyle(document.documentElement).getPropertyValue(naam).trim() || terugval;
 
 // ---- selectie ------------------------------------------------------------
@@ -297,7 +348,7 @@ async function toonVenster() {
   });
 
   function probleem() {
-    if (leesFout) return 'De selectie kon niet worden gelezen: ' + leesFout.message;
+    if (leesFout) return vexel.t('De selectie kon niet worden gelezen: {0}', leesFout.message);
     if (doc.alleenLezen) return 'Dit document is alleen-lezen.';
     if (items.length < 2) return 'Selecteer eerst minstens twee objecten en open dit venster opnieuw.';
     return null;
@@ -318,10 +369,11 @@ async function toonVenster() {
     samenvatting.classList.remove('fout');
     const u = bereken(items, w);
     kolUitleg.textContent = u.auto ? `Automatisch: ${u.kolommen}.` : '0 is automatisch.';
-    let tekst = `${items.length} objecten in ${u.kolommen} ${u.kolommen === 1 ? 'kolom' : 'kolommen'} × ${u.rijen} `
-      + `${u.rijen === 1 ? 'rij' : 'rijen'}, cellen van ${getalTekst(u.celB / pt)} × ${getalTekst(u.celH / pt)} mm.`;
-    if (u.teGroot) tekst += ` Let op: ${u.teGroot === 1 ? 'één object is' : u.teGroot + ' objecten zijn'} groter dan de cel.`;
-    if (items.length >= 5000) tekst += ' Let op: Vexel geeft hooguit 5000 objecten door; de rest blijft staan.';
+    let tekst = vexel.t('{0} objecten in {1} × {2}, cellen van {3} × {4} mm.', items.length,
+      vexel.t(u.kolommen === 1 ? '{0} kolom' : '{0} kolommen', u.kolommen), vexel.t(u.rijen === 1 ? '{0} rij' : '{0} rijen', u.rijen),
+      getalTekst(u.celB / pt), getalTekst(u.celH / pt));
+    if (u.teGroot) tekst += ` ${vexel.t(u.teGroot === 1 ? 'Let op: één object is groter dan de cel.' : 'Let op: {0} objecten zijn groter dan de cel.', u.teGroot)}`;
+    if (items.length >= 5000) tekst += ` ${vexel.t('Let op: Vexel geeft hooguit 5000 objecten door; de rest blijft staan.')}`;
     samenvatting.textContent = tekst;
     tekenVoorbeeld(voorbeeld, u);
   }

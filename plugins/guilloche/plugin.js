@@ -2,6 +2,75 @@
 // Eigen werk van GuusLab, MIT-licentie.
 'use strict';
 
+// De Nederlandse tekst is de sleutel; Vexel vertaalt het venster en de meldingen.
+// Wat in het document of op het canvas komt, gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    Diepgroen: 'Deep green',
+    Goud: 'Gold',
+    Diepblauw: 'Deep blue',
+    Bordeaux: 'Burgundy',
+    Brons: 'Bronze',
+    Cyaan: 'Cyan',
+    Magenta: 'Magenta',
+    Zwart: 'Black',
+    'Grijs (K 60)': 'Grey (K 60)',
+    'Eigen kleur…': 'Custom…',
+    'Eigen kleur': 'Custom colour',
+    'CMYK, vier getallen': 'CMYK, four numbers',
+    Sierrand: 'Ornamental border',
+    Medaillon: 'Medallion',
+    Tekengebied: 'Artboard',
+    'Selectie (het kader)': 'Selection (bounding box)',
+    Vorm: 'Shape',
+    Plaats: 'Position',
+    Inspringen: 'Inset',
+    'mm van de rand': 'mm from the edge',
+    Breedte: 'Width',
+    Golflengte: 'Wavelength',
+    Diameter: 'Diameter',
+    Golven: 'Waves',
+    rondom: 'around',
+    Lagen: 'Layers',
+    'lijnen per laag': 'lines per layer',
+    'Lijnen per laag': 'Lines per layer',
+    Uitslag: 'Amplitude',
+    Lijndikte: 'Stroke weight',
+    Randlijnen: 'Edge lines',
+    'dunne lijnen langs de band': 'thin lines along the band',
+    'Kleur 1': 'Colour 1',
+    'Kleur 2': 'Colour 2',
+    'Guilloche maken': 'Make Guilloche',
+    Annuleren: 'Cancel',
+    laag: 'layer',
+    lagen: 'layers',
+    'Een sierrand van {0} golven rondom, {1} {2} van {3} lijnen ({4} punten).': 'A border of {0} waves, {1} {2} of {3} lines ({4} points).',
+    'Een medaillon van {0} mm met {1} golven, {2} {3} van {4} lijnen ({5} punten).':
+      'A {0} mm medallion with {1} waves, {2} {3} of {4} lines ({5} points).',
+    'Guilloche gemaakt: een sierrand van {0} golven rondom.': 'Guilloche made: a border of {0} waves.',
+    'Guilloche gemaakt: een medaillon van {0} mm met {1} golven.': 'Guilloche made: a {0} mm medallion with {1} waves.',
+    'De guilloche kon niet worden gemaakt.': 'The guilloche could not be made.',
+    'Dit document is alleen-lezen: je kunt hier niets aan toevoegen.': 'This document is read-only: you cannot add anything to it.',
+    'De rand past niet: maak de inspringing of de breedte kleiner, of kies een groter gebied.':
+      'The border does not fit: reduce the inset or the width, or choose a larger area.',
+    'Er is niets geselecteerd. Selecteer een vorm, of kies "Tekengebied" bij Plaats.':
+      'Nothing is selected. Select a shape, or set Position to Artboard.',
+    'De selectie is te klein.': 'The selection is too small.',
+    'Een eigen kleur is niet goed: typ vier getallen van 0 tot 100, zoals 100 0 0 0.':
+      'A custom colour is not valid: type four numbers from 0 to 100, such as 100 0 0 0.',
+    'Te veel punten (ongeveer {0}, hooguit {1}). Kies minder lijnen per laag of langere golven.':
+      'Too many points (about {0}, maximum {1}). Choose fewer lines per layer or longer waves.',
+    'Te veel punten ({0}, hooguit {1}). Kies minder lijnen per laag, minder lagen of langere golven.':
+      'Too many points ({0}, maximum {1}). Choose fewer lines per layer, fewer layers or longer waves.',
+    'Band {0}': 'Band {0}',
+    Buitenring: 'Outer ring',
+    Lobbenring: 'Lobed ring',
+    Rozet: 'Rosette',
+    'Guilloche-rand': 'Guilloche border',
+    'Guilloche-medaillon': 'Guilloche medallion',
+  },
+});
+
 // ---- venster-hulpjes -------------------------------------------------------
 
 function maak(tag, opties = {}, ...kinderen) {
@@ -22,7 +91,7 @@ const leesGetal = (veld, terugval) => {
   return Number.isFinite(n) && String(veld.value).trim() !== '' ? n : terugval;
 };
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
-const getal = (n, cijfers = 1) => n.toLocaleString('nl-NL', { maximumFractionDigits: cijfers });
+const getal = (n, cijfers = 1) => n.toLocaleString(vexel.locale, { maximumFractionDigits: cijfers });
 
 function getalVeld(waarde, min, max, stap, naam) {
   const veld = maak('input', { klasse: 'veld', type: 'number', value: waarde, min, max, step: stap, inputmode: 'decimal' });
@@ -493,9 +562,9 @@ async function toonVenster() {
       const stijl = {
         vulling: null, lijn: laag.kleur === 2 ? k2 : k1, lijndikte: laag.dik ? Math.max(0.35, w.dikte * 1.6) : w.dikte, lijnhoek: 'round',
       };
-      kinderen.push(...alsPaden(laag.subpaden, laag.naam, stijl));
+      kinderen.push(...alsPaden(laag.subpaden, vexel.t(laag.naam), stijl));
     }
-    const vormen = [{ soort: 'groep', naam: w.vorm === 'rand' ? 'Guilloche-rand' : 'Guilloche-medaillon', kinderen }];
+    const vormen = [{ soort: 'groep', naam: vexel.t(w.vorm === 'rand' ? 'Guilloche-rand' : 'Guilloche-medaillon'), kinderen }];
     const t = tel(vormen);
     if (t.punten > GRENS.punten) {
       return { fout: `Te veel punten (${getal(t.punten, 0)}, hooguit ${getal(GRENS.punten, 0)}). Kies minder lijnen per laag, minder lagen of langere golven.`, vak };

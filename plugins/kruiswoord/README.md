@@ -45,3 +45,15 @@ Kruiswoordraster leest je selectie niet.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Crossword turns your own words and clues into a compact crossword puzzle. Choose
+**Plugins › Make Crossword…** and type one `word: clue` per line. **New Layout** tries
+another arrangement, **Show solution** previews the letters, and **Empty squares** are
+left out or filled with black. Click **Make Crossword**: the grid with numbers comes on
+the artboard, with the clues Across and Down below it. The answers are in a hidden
+Solution group that you can show in the Layers panel.
+
+Permission: changing the document (`document.schrijven`), to draw the puzzle. The
+plugin does not read your selection and stores only its settings, not your words.

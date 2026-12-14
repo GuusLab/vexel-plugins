@@ -2,6 +2,86 @@
 // Eigen werk, MIT-licentie (zie de README van deze repo).
 'use strict';
 
+// De Nederlandse tekst is de sleutel; Vexel vertaalt het venster en de meldingen.
+// Wat in het document of op een canvas komt gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    'Leest elke dag: 8 van de 10\nLeest weleens een boek: 6,5 van de 10\nKoopt boeken online: 3 van de 10':
+      'Reads every day: 8 out of 10\nSometimes reads a book: 6.5 out of 10\nBuys books online: 3 out of 10',
+    '1 pictogram = 10% van de lezers': '1 pictogram = 10% of readers',
+    van: 'out of',
+    Waarden: 'Values',
+    'Per regel: label: 8 van de 10, label: 8 (van het aantal hieronder) of label: 80%.':
+      'One per line: label: 8 out of 10, label: 8 (of the count below) or label: 80%.',
+    'Lezers: 8 van de 10': 'Readers: 8 out of 10',
+    Pictogram: 'Pictogram',
+    Standaardaantal: 'Default count',
+    'Per regel': 'Per line',
+    Hoogte: 'Height',
+    Tussenruimte: 'Spacing',
+    Letter: 'Text size',
+    Kleuren: 'Colours',
+    Leeg: 'Empty',
+    Labels: 'Labels',
+    Legenda: 'Legend',
+    'Leeg laten voor geen legenda': 'Leave empty for no legend',
+    Persoon: 'Person',
+    Huis: 'House',
+    Hart: 'Heart',
+    Ster: 'Star',
+    Druppel: 'Drop',
+    Boom: 'Tree',
+    Rondje: 'Circle',
+    Blokje: 'Square',
+    'Eigen vorm': 'Custom shape',
+    'Eigen vorm (geen pad)': 'Custom shape (no path)',
+    Fris: 'Fresh',
+    Zakelijk: 'Business',
+    Aarde: 'Earth',
+    Pastel: 'Pastel',
+    'Eén kleur': 'One colour',
+    Grijs: 'Grey',
+    Lichtgrijs: 'Light grey',
+    'Lichte tint': 'Light tint',
+    'Elke rij een eigen kleur': 'Different colour per row',
+    'Waarde tonen': 'Show value',
+    'Boven de rij': 'Above the row',
+    'Links ervan': 'To the left',
+    Annuleren: 'Cancel',
+    'Grafiek maken': 'Make Chart',
+    Label: 'Label',
+    Waarde: 'Value',
+    Gevuld: 'Filled',
+    Rij: 'Row',
+    Uitleg: 'Caption',
+    Pictogramgrafiek: 'Pictogram chart',
+    'Dit lukte niet: {0}. Probeer andere invoer.': 'That didn’t work: {0}. Try different input.',
+    'Dit worden te veel vormen ({0}) of punten ({1}); maak het kleiner.': 'That would be too many shapes ({0}) or points ({1}); make it smaller.',
+    'Dit document is alleen-lezen: je kunt hier niets toevoegen.': 'This document is read-only: you cannot add anything here.',
+    'Verkleind tot {0}% om op het tekengebied te passen.': 'Reduced to {0}% to fit on the artboard.',
+    'De tekst wordt dan erg klein.': 'The text will be very small.',
+    'Er is nog niets om te maken.': 'There is nothing to make yet.',
+    'Het kon niet worden gemaakt.': 'It could not be made.',
+    'Regel {0} herken ik niet. Schrijf bijvoorbeeld "Lezers: 8 van de 10", "Lezers: 8" of "Lezers: 80%".':
+      'Line {0} is not recognised. Write, for example, "Readers: 8 out of 10", "Readers: 8" or "Readers: 80%".',
+    'Typ minstens één regel, bijvoorbeeld "Leest elke dag: 8 van de 10".': 'Type at least one line, for example "Reads every day: 8 out of 10".',
+    'Dat zijn {0} pictogrammen; hooguit 1500 in één grafiek.': 'That is {0} pictograms; at most 1,500 in one chart.',
+    'Selecteer eerst een pad als eigen pictogram (vóór je dit venster opent), of kies een ander pictogram.':
+      'First select a path to use as your own pictogram (before opening this window), or choose another pictogram.',
+    'Dit pictogram heeft {0} delen; met zoveel stuks wordt het te zwaar. Kies minder pictogrammen of een eenvoudiger vorm.':
+      'This pictogram has {0} parts; with this many copies it gets too heavy. Choose fewer pictograms or a simpler shape.',
+    '1 waarde is groter dan het aantal pictogrammen en is afgekapt.': '1 value is higher than the number of pictograms and has been capped.',
+    '{0} waarden zijn groter dan het aantal pictogrammen en zijn afgekapt.':
+      '{0} values are higher than the number of pictograms and have been capped.',
+    '{0} rij, {1} pictogrammen van {2} mm hoog ({3} punten).': '{0} row, {1} pictograms {2} mm high ({3} points).',
+    '{0} rijen, {1} pictogrammen van {2} mm hoog ({3} punten).': '{0} rows, {1} pictograms {2} mm high ({3} points).',
+    'De selectie is geen pad: zet tekst of een groep eerst om naar een pad.': 'The selection is not a path: convert text or a group to a path first.',
+    'Het geselecteerde pad is te ingewikkeld (meer dan 3000 punten).': 'The selected path is too complex (more than 3,000 points).',
+    'Pictogramgrafiek gemaakt met {0} rij.': 'Pictogram chart made with {0} row.',
+    'Pictogramgrafiek gemaakt met {0} rijen.': 'Pictogram chart made with {0} rows.',
+  },
+});
+
 // ---- hulpjes voor het venster ----------------------------------------------
 
 function maak(tag, opties = {}, ...kinderen) {
@@ -78,7 +158,7 @@ const leesGetal = (veld, terugval) => {
 };
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
 const css = (naam, terugval) => getComputedStyle(document.documentElement).getPropertyValue(naam).trim() || terugval;
-const nl = (n, cijfers = 1) => n.toLocaleString('nl-NL', { maximumFractionDigits: cijfers });
+const nl = (n, cijfers = 1) => n.toLocaleString(vexel.locale, { maximumFractionDigits: cijfers });
 const naarMm = (pt) => pt / vexel.mm(1);
 
 /** Canvas op de juiste pixeldichtheid; geeft { g, b, h } terug. */
@@ -690,7 +770,7 @@ function leesWaarde(tekst) {
   return t !== '' && Number.isFinite(n) ? n : null;
 }
 
-/** "Label: 8" (van het standaardaantal), "Label: 8/10" of "8 van de 10", "Label: 72%". */
+/** "Label: 8" (van het standaardaantal), "Label: 8/10" of "8 van de 10" (in het Engels "8 out of 10" of "8 of 10"), "Label: 72%". */
 function leesRijen(invoer, standaardAantal) {
   const rijen = [], fout = [];
   String(invoer).split(/\r?\n/).forEach((ruw, nr) => {
@@ -700,12 +780,12 @@ function leesRijen(invoer, standaardAantal) {
     const label = m ? m[1].trim() : '';
     const deel = (m ? m[2] : regel).trim();
     let waarde = null, aantal = standaardAantal, weergave = deel;
-    const breuk = deel.match(/^([\d.,]+)\s*(?:\/|van de|van)\s*([\d.,]+)$/i);
+    const breuk = deel.match(/^([\d.,]+)\s*(?:\/|van de|van|out of|of)\s*([\d.,]+)$/i);
     const procent = deel.match(/^([\d.,]+)\s*%$/);
     if (breuk) {
       waarde = leesWaarde(breuk[1]); aantal = leesWaarde(breuk[2]);
       if (aantal !== null && (aantal < 1 || aantal > 500 || !Number.isInteger(aantal))) aantal = null;
-      weergave = `${breuk[1]} van ${breuk[2]}`;
+      weergave = `${breuk[1]} ${vexel.t('van')} ${breuk[2]}`;
     } else if (procent) {
       const p = leesWaarde(procent[1]);
       waarde = p === null ? null : (p / 100) * standaardAantal;
@@ -719,9 +799,9 @@ function leesRijen(invoer, standaardAantal) {
 // ---- instellingen --------------------------------------------------------------------------
 
 const STANDAARD = {
-  tekst: 'Leest elke dag: 8 van de 10\nLeest weleens een boek: 6,5 van de 10\nKoopt boeken online: 3 van de 10',
+  tekst: vexel.t('Leest elke dag: 8 van de 10\nLeest weleens een boek: 6,5 van de 10\nKoopt boeken online: 3 van de 10'),
   pictogram: 'persoon', aantal: 10, perRegel: 10, hoogte: 9, tussen: 30, palet: 'fris', perRij: true, leeg: 'grijs',
-  labels: 'boven', waardeTonen: true, grootte: 9, legenda: '1 pictogram = 10% van de lezers',
+  labels: 'boven', waardeTonen: true, grootte: 9, legenda: vexel.t('1 pictogram = 10% van de lezers'),
 };
 
 // ---- bouwen ---------------------------------------------------------------------------------------
@@ -764,10 +844,10 @@ function bouw(w, doc, cmyk, eigen) {
     let rijTop = y;
     if (!labelsLinks && (r.label || w.waardeTonen)) {
       const basisY = y + s * 0.95;
-      if (r.label) kinderen.push({ soort: 'tekst', naam: 'Label', x: 0, y: basisY, inhoud: r.label, grootte: s, gewicht: 600, vulling: zwart, lijn: null });
+      if (r.label) kinderen.push({ soort: 'tekst', naam: vexel.t('Label'), x: 0, y: basisY, inhoud: r.label, grootte: s, gewicht: 600, vulling: zwart, lijn: null });
       if (w.waardeTonen) {
         const rechts = (perRegel - 1) * stap + icoon.b;
-        kinderen.push({ soort: 'tekst', naam: 'Waarde', x: rechts, y: basisY, inhoud: r.weergave, grootte: s, gewicht: 700, uitlijning: 'rechts', vulling: vol, lijn: null });
+        kinderen.push({ soort: 'tekst', naam: vexel.t('Waarde'), x: rechts, y: basisY, inhoud: r.weergave, grootte: s, gewicht: 700, uitlijning: 'rechts', vulling: vol, lijn: null });
       }
       rijTop = y + s * 1.55;
     }
@@ -788,27 +868,27 @@ function bouw(w, doc, cmyk, eigen) {
         }
       }
     }
-    if (leegPaden.length) kinderen.push({ soort: 'pad', naam: 'Leeg', subpaden: leegPaden, vulregel: bron.vulregel, vulling: leeg, lijn: null });
-    if (gevuld.length) kinderen.push({ soort: 'pad', naam: 'Gevuld', subpaden: gevuld, vulregel: bron.vulregel, vulling: vol, lijn: null });
+    if (leegPaden.length) kinderen.push({ soort: 'pad', naam: vexel.t('Leeg'), subpaden: leegPaden, vulregel: bron.vulregel, vulling: leeg, lijn: null });
+    if (gevuld.length) kinderen.push({ soort: 'pad', naam: vexel.t('Gevuld'), subpaden: gevuld, vulregel: bron.vulregel, vulling: vol, lijn: null });
     const blokH = (regels - 1) * regelStap + H;
     if (labelsLinks) {
       const midden = rijTop + blokH / 2 + s * 0.36;
       if (r.label) {
         const lr = breekAf(r.label, labelB, s, 600);
         kinderen.push({
-          soort: 'tekst', naam: 'Label', x: labelB, y: midden - (lr.length - 1) * s * 0.6, inhoud: lr.join('\n'), grootte: s, gewicht: 600,
+          soort: 'tekst', naam: vexel.t('Label'), x: labelB, y: midden - (lr.length - 1) * s * 0.6, inhoud: lr.join('\n'), grootte: s, gewicht: 600,
           regelafstand: s * 1.2, uitlijning: 'rechts', vulling: zwart, lijn: null,
         });
       }
       if (w.waardeTonen) {
         kinderen.push({
-          soort: 'tekst', naam: 'Waarde', x: x0 + (perRegel - 1) * stap + icoon.b + s * 1.0, y: midden, inhoud: r.weergave, grootte: s,
+          soort: 'tekst', naam: vexel.t('Waarde'), x: x0 + (perRegel - 1) * stap + icoon.b + s * 1.0, y: midden, inhoud: r.weergave, grootte: s,
           gewicht: 700, vulling: vol, lijn: null,
         });
       }
     }
     y = rijTop + blokH + Math.max(s * 1.6, H * 0.7);
-    groepen.push({ soort: 'groep', naam: `Rij · ${r.label || r.weergave}`.slice(0, 100), kinderen });
+    groepen.push({ soort: 'groep', naam: `${vexel.t('Rij')} · ${r.label || r.weergave}`.slice(0, 100), kinderen });
   });
   // legenda: één pictogram met uitleg
   if (w.legenda.trim()) {
@@ -816,10 +896,10 @@ function bouw(w, doc, cmyk, eigen) {
     const klein = normaliseer(bron.subpaden, lh);
     const k0 = paletKleur(w.palet, 0);
     groepen.push({
-      soort: 'groep', naam: 'Legenda', kinderen: [
-        { soort: 'pad', naam: 'Pictogram', subpaden: transformeerVormen([{ soort: 'pad', subpaden: klein.subpaden }], 1, x0, y)[0].subpaden,
+      soort: 'groep', naam: vexel.t('Legenda'), kinderen: [
+        { soort: 'pad', naam: vexel.t('Pictogram'), subpaden: transformeerVormen([{ soort: 'pad', subpaden: klein.subpaden }], 1, x0, y)[0].subpaden,
           vulregel: bron.vulregel, vulling: kleur(k0.cmyk, k0.hex, cmyk), lijn: null },
-        { soort: 'tekst', naam: 'Uitleg', x: x0 + klein.b + s * 0.6, y: y + lh / 2 + s * 0.34, inhoud: w.legenda.trim().slice(0, 300), grootte: s * 0.9,
+        { soort: 'tekst', naam: vexel.t('Uitleg'), x: x0 + klein.b + s * 0.6, y: y + lh / 2 + s * 0.34, inhoud: w.legenda.trim().slice(0, 300), grootte: s * 0.9,
           vulling: grijs, lijn: null },
       ],
     });
@@ -831,7 +911,7 @@ function bouw(w, doc, cmyk, eigen) {
   const teVeel = rijen.filter((r) => r.teVeel).length;
   if (teVeel) waarschuwingen.push(`${teVeel} ${teVeel === 1 ? 'waarde is' : 'waarden zijn'} groter dan het aantal pictogrammen en ${teVeel === 1 ? 'is' : 'zijn'} afgekapt.`);
   return {
-    vormen: [{ soort: 'groep', naam: 'Pictogramgrafiek', kinderen: groepen }],
+    vormen: [{ soort: 'groep', naam: vexel.t('Pictogramgrafiek'), kinderen: groepen }],
     samenvatting: `${rijen.length} ${rijen.length === 1 ? 'rij' : 'rijen'}, ${totaal} pictogrammen van ${nl(w.hoogte)} mm hoog (${t.p} punten).`,
     waarschuwingen, kleinsteLetter: s * 0.9, aantal: rijen.length,
   };

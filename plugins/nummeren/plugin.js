@@ -2,6 +2,88 @@
 // Eigen werk, MIT-licentie (zie de README van deze repo).
 'use strict';
 
+// Engels (API 1.3): de Nederlandse tekst in de code is de sleutel. Vexel vertaalt daarmee het venster en
+// de meldingen. Wat niet in het venster komt (namen en tekst in het document, canvas) gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    Rood: 'Red',
+    Zwart: 'Black',
+    Blauw: 'Blue',
+    Snijlijn: 'Cut line',
+    Perforatie: 'Perforation',
+    'Een vak van {0} × {1} mm past niet op het tekengebied ({2} × {3} mm) met deze marge. Kies een kleiner vak of een kleinere marge.':
+      'A ticket of {0} × {1} mm does not fit on the artboard ({2} × {3} mm) with this margin. Choose a smaller ticket or margin.',
+    'De strook ({0} mm) is te groot voor een vak van {1} × {2} mm.': 'The stub ({0} mm) is too large for a ticket of {1} × {2} mm.',
+    Titel: 'Title',
+    Omschrijving: 'Description',
+    Nummer: 'Number',
+    Naam: 'Name',
+    Telefoon: 'Phone',
+    Invulregels: 'Write-in lines',
+    Strook: 'Stub',
+    'Perforatie (steunkleur)': 'Perforation (spot colour)',
+    Stippellijn: 'Dotted line',
+    'Vel {0}': 'Sheet {0}',
+    'Nummeren {0} – {1}': 'Numbering {0} – {1}',
+    'Vlakken naast het tekengebied (hulplijn)': 'Areas beside the artboard (guide)',
+    'Nr.': 'No.',
+    Loterij: 'Raffle',
+    'Trekking zaterdag 21 juni · € 2,50 per lot': 'Draw Saturday 21 June · £2.50 a ticket',
+    Geen: 'None',
+    Links: 'Left',
+    Rechts: 'Right',
+    Boven: 'Top',
+    Onder: 'Bottom',
+    'bijv. Nr.': 'e.g. No.',
+    'Op snijstapel': 'Cut and stack',
+    'Per vel': 'Sheet by sheet',
+    Rechtsonder: 'Bottom right',
+    Rechtsboven: 'Top right',
+    Linksonder: 'Bottom left',
+    Midden: 'Centre',
+    'Geen titel': 'No title',
+    'Geen omschrijving': 'No description',
+    'Alleen nummers': 'Numbers only',
+    Snijlijnen: 'Cut lines',
+    'Stippellijn drukken': 'Print dotted line',
+    'Naam en telefoon op strook': 'Name and phone on stub',
+    'Geselecteerde tekst als sjabloon: «{0}»': 'Selected text as template: «{0}»',
+    'Maat {0} × {1} mm': 'Size {0} × {1} mm',
+    'Neem de maat van de geselecteerde rechthoek over': 'Use the size of the selected rectangle',
+    Nummeren: 'Make Numbers',
+    Annuleren: 'Cancel',
+    Voorvoegsel: 'Prefix',
+    Cijfers: 'Digits',
+    Achtervoegsel: 'Suffix',
+    Vak: 'Ticket',
+    Breedte: 'Width',
+    Hoogte: 'Height',
+    Beginnummer: 'Start number',
+    Stap: 'Step',
+    Aantal: 'Quantity',
+    Volgorde: 'Order',
+    Plek: 'Position',
+    Kleur: 'Colour',
+    'Opmaak en vel': 'Design and sheet',
+    Marge: 'Margin',
+    Snijruimte: 'Gutter',
+    'Zoveel nummers kunnen niet in één keer (hooguit {0} met deze opmaak). Maak ze in delen: begin het volgende deel bij nummer {1}.':
+      'That is too many numbers at once (at most {0} with this design). Make them in parts: start the next part at number {1}.',
+    'Dit document is alleen-lezen; je kunt hier niet nummeren.': 'This document is read-only; you cannot add numbers here.',
+    'Dit document is alleen-lezen.': 'This document is read-only.',
+    '{0} vel': '{0} sheet',
+    '{0} vellen': '{0} sheets',
+    '{0} nummers: {1} tot en met {2} · {3} per vel ({4} × {5}) · {6}.': '{0} numbers: {1} to {2} · {3} per sheet ({4} × {5}) · {6}.',
+    'Afgerond op hele vellen ({0} gevraagd).': 'Rounded up to full sheets ({0} requested).',
+    'Na het snijden ligt elke stapel op volgorde.': 'After cutting, each stack is in order.',
+    'De andere vellen komen naast het tekengebied.': 'The other sheets go beside the artboard.',
+    'Let op: {0} heeft meer dan {1} cijfers.': 'Note: {0} has more than {1} digits.',
+    '{0} nummers gemaakt ({1} – {2}) op {3}.': '{0} numbers made ({1} – {2}) on {3}.',
+    'De andere vellen staan naast het tekengebied.': 'The other sheets are beside the artboard.',
+    'Het nummeren is niet gelukt.': 'The numbers could not be made.',
+  },
+});
+
 // ---- kleine hulpjes (venster, getallen, kleuren, toeval) ---------------------
 
 const PT = vexel.mm(1);
@@ -56,8 +138,9 @@ const leesGetal = (veld, terugval) => {
   return String(veld.value).trim() !== '' && Number.isFinite(n) ? n : terugval;
 };
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
-const mmTekst = (n, dec = 1) => (Math.abs(n) < 0.005 ? 0 : n).toLocaleString('nl-NL', { maximumFractionDigits: dec });
-const getalTekst = (n) => n.toLocaleString('nl-NL');
+const mmTekst = (n, dec = 1) => (Math.abs(n) < 0.005 ? 0 : n).toLocaleString(vexel.locale, { maximumFractionDigits: dec });
+const getalTekst = (n) => n.toLocaleString(vexel.locale);
+const vellenTekst = (n) => vexel.t(n === 1 ? '{0} vel' : '{0} vellen', n);
 const themaKleur = (naam, terugval) => getComputedStyle(document.documentElement).getPropertyValue(naam).trim() || terugval;
 
 /** Een kleur voor het document: CMYK in een CMYK-document, anders hex. */
@@ -138,8 +221,8 @@ const NUMMERKLEUREN = {
   blauw: { naam: 'Blauw', cmyk: [100, 60, 0, 0], hex: '#0f5fb5' },
 };
 // Hulplijnen voor de drukker: eigen steunkleuren, overdrukkend, zodat ze er makkelijk uit kunnen.
-const SNIJLIJN = { steunkleur: { naam: 'Snijlijn', cmyk: [0, 100, 0, 0] } };
-const PERFORATIE = { steunkleur: { naam: 'Perforatie', cmyk: [100, 0, 0, 0] } };
+const SNIJLIJN = { steunkleur: { naam: vexel.t('Snijlijn'), cmyk: [0, 100, 0, 0] } };
+const PERFORATIE = { steunkleur: { naam: vexel.t('Perforatie'), cmyk: [100, 0, 0, 0] } };
 
 // ---- nummers -----------------------------------------------------------------------
 
@@ -174,14 +257,14 @@ function indeling(w, doc) {
   const rij = Math.floor((th - 2 * w.marge + w.tussen) / (w.hoogte + w.tussen));
   const uit = { tb, th, kol, rij, perVel: Math.max(0, kol * rij) };
   if (uit.perVel < 1) {
-    uit.fout = `Een vak van ${mmTekst(w.breedte)} × ${mmTekst(w.hoogte)} mm past niet op het tekengebied (${mmTekst(tb)} × ${mmTekst(th)} mm) `
-      + 'met deze marge. Kies een kleiner vak of een kleinere marge.';
+    uit.fout = vexel.t('Een vak van {0} × {1} mm past niet op het tekengebied ({2} × {3} mm) met deze marge. Kies een kleiner vak of een kleinere marge.',
+      mmTekst(w.breedte), mmTekst(w.hoogte), mmTekst(tb), mmTekst(th));
     return uit;
   }
   if (w.strook !== 'geen') {
     const lang = w.strook === 'links' || w.strook === 'rechts' ? w.breedte : w.hoogte;
     if (w.strookMaat > lang - 10) {
-      uit.fout = `De strook (${mmTekst(w.strookMaat)} mm) is te groot voor een vak van ${mmTekst(w.breedte)} × ${mmTekst(w.hoogte)} mm.`;
+      uit.fout = vexel.t('De strook ({0} mm) is te groot voor een vak van {1} × {2} mm.', mmTekst(w.strookMaat), mmTekst(w.breedte), mmTekst(w.hoogte));
       return uit;
     }
   }
@@ -222,7 +305,7 @@ function vakVormen(w, n, x, y, k) {
   const pad = Math.min(4, w.hoogte * 0.1) * PT;
   const h = { x: x + d.hoofd.x * PT, y: y + d.hoofd.y * PT, b: d.hoofd.b * PT, h: d.hoofd.h * PT };
   if (w.snijlijn) {
-    kinderen.push({ soort: 'rechthoek', naam: 'Snijlijn', x, y, b: w.breedte * PT, h: w.hoogte * PT, vulling: null, lijn: SNIJLIJN, lijndikte: 0.25, overdrukLijn: true });
+    kinderen.push({ soort: 'rechthoek', naam: vexel.t('Snijlijn'), x, y, b: w.breedte * PT, h: w.hoogte * PT, vulling: null, lijn: SNIJLIJN, lijndikte: 0.25, overdrukLijn: true });
   }
   let ty = h.y + pad;
   if (!w.alleenNummers) {
@@ -230,12 +313,12 @@ function vakVormen(w, n, x, y, k) {
       const ruimte = (h.b - 2 * pad) * (w.plek === 'rechtsboven' ? 0.6 : 1);
       const g = rond(pasGrootte(w.titel, ruimte, Math.min(22, h.h * 0.24), 700));
       ty += g * 0.95;
-      kinderen.push({ soort: 'tekst', naam: 'Titel', x: rond(h.x + pad), y: rond(ty), inhoud: w.titel, grootte: g, gewicht: 700, vulling: k.tekst });
+      kinderen.push({ soort: 'tekst', naam: vexel.t('Titel'), x: rond(h.x + pad), y: rond(ty), inhoud: w.titel, grootte: g, gewicht: 700, vulling: k.tekst });
     }
     if (w.omschrijving) {
       const g = rond(pasGrootte(w.omschrijving, h.b - 2 * pad, Math.min(10, h.h * 0.12)));
       ty += g * 1.7;
-      kinderen.push({ soort: 'tekst', naam: 'Omschrijving', x: rond(h.x + pad), y: rond(ty), inhoud: w.omschrijving, grootte: g, vulling: k.zacht });
+      kinderen.push({ soort: 'tekst', naam: vexel.t('Omschrijving'), x: rond(h.x + pad), y: rond(ty), inhoud: w.omschrijving, grootte: g, vulling: k.zacht });
     }
   }
   // het nummer in het hoofddeel
@@ -249,17 +332,17 @@ function vakVormen(w, n, x, y, k) {
     linksonder: { x: h.x + pad, y: h.y + h.h - pad, u: 'links' },
     midden: { x: h.x + h.b / 2, y: (tekstOnder + h.y + h.h) / 2 + ng * 0.36, u: 'midden' },
   }[w.plek];
-  kinderen.push({ soort: 'tekst', naam: 'Nummer', x: rond(plek.x), y: rond(plek.y), inhoud: nr, grootte: ng, gewicht: st ? undefined : 700,
+  kinderen.push({ soort: 'tekst', naam: vexel.t('Nummer'), x: rond(plek.x), y: rond(plek.y), inhoud: nr, grootte: ng, gewicht: st ? undefined : 700,
     uitlijning: plek.u, letterafstand: st ? undefined : 40, vulling: st && st.vulling ? st.vulling : k.nummer });
   // de afscheurstrook
   if (d.strook) {
     const s = { x: x + d.strook.x * PT, y: y + d.strook.y * PT, b: d.strook.b * PT, h: d.strook.h * PT };
     const sp = Math.min(3, w.strookMaat * 0.12) * PT;
     const sg = rond(Math.min(ng, pasGrootte(nr, s.b - 2 * sp, 14, 700)));
-    const strook = [{ soort: 'tekst', naam: 'Nummer', x: rond(s.x + s.b / 2), y: rond(s.y + sp + sg * 0.8), inhoud: nr, grootte: sg, gewicht: st ? undefined : 700,
+    const strook = [{ soort: 'tekst', naam: vexel.t('Nummer'), x: rond(s.x + s.b / 2), y: rond(s.y + sp + sg * 0.8), inhoud: nr, grootte: sg, gewicht: st ? undefined : 700,
       uitlijning: 'midden', vulling: st && st.vulling ? st.vulling : k.nummer }];
     if (w.invulregels) {
-      const labels = ['Naam', 'Telefoon'];
+      const labels = [vexel.t('Naam'), vexel.t('Telefoon')];
       const beschikbaar = s.y + s.h - sp - (s.y + sp + sg * 1.4);
       const regelH = Math.min(9 * PT, beschikbaar / 2);
       const lg = rond(Math.max(4.5, Math.min(6.5, regelH * 0.32)));
@@ -270,15 +353,15 @@ function vakVormen(w, n, x, y, k) {
           lijnen.push(lijnStuk(rond(s.x + sp), rond(ly), rond(s.x + s.b - sp), rond(ly)));
           strook.push({ soort: 'tekst', naam: label, x: rond(s.x + sp), y: rond(ly - regelH + lg * 1.3), inhoud: label, grootte: lg, vulling: k.zacht });
         });
-        strook.push({ soort: 'pad', naam: 'Invulregels', subpaden: lijnen, vulling: null, lijn: k.regel, lijndikte: 0.4 });
+        strook.push({ soort: 'pad', naam: vexel.t('Invulregels'), subpaden: lijnen, vulling: null, lijn: k.regel, lijndikte: 0.4 });
       }
     }
-    kinderen.push({ soort: 'groep', naam: 'Strook', kinderen: strook });
+    kinderen.push({ soort: 'groep', naam: vexel.t('Strook'), kinderen: strook });
     const [a, b, c, e] = d.perf.map((v, i) => rond((i % 2 ? y : x) + v * PT));
-    kinderen.push({ soort: 'pad', naam: 'Perforatie (steunkleur)', subpaden: [lijnStuk(a, b, c, e)], vulling: null, lijn: PERFORATIE, lijndikte: 0.5,
+    kinderen.push({ soort: 'pad', naam: vexel.t('Perforatie (steunkleur)'), subpaden: [lijnStuk(a, b, c, e)], vulling: null, lijn: PERFORATIE, lijndikte: 0.5,
       streep: [3, 2], overdrukLijn: true });
     if (w.stippel) {
-      kinderen.push({ soort: 'pad', naam: 'Stippellijn', subpaden: [lijnStuk(a, b, c, e)], vulling: null, lijn: k.regel, lijndikte: 0.5,
+      kinderen.push({ soort: 'pad', naam: vexel.t('Stippellijn'), subpaden: [lijnStuk(a, b, c, e)], vulling: null, lijn: k.regel, lijndikte: 0.5,
         streep: [0.1, 2.2], lijneinde: 'round' });
     }
   }
@@ -303,18 +386,18 @@ function bouwVormen(w, lay, cmyk) {
       const pl = lay.plek(p);
       vakken.push(vakVormen(w, w.begin + i * w.stap, (o.x + pl.x) * PT, (o.y + pl.y) * PT, k));
     }
-    if (vakken.length) vellen.push({ soort: 'groep', naam: `Vel ${v + 1}`, kinderen: vakken });
+    if (vakken.length) vellen.push({ soort: 'groep', naam: vexel.t('Vel {0}', v + 1), kinderen: vakken });
   }
   const eerste = nummerTekst(w, w.begin);
   const laatste = nummerTekst(w, w.begin + (lay.totaal - 1) * w.stap);
-  const uit = [{ soort: 'groep', naam: `Nummeren ${eerste} – ${laatste}`.slice(0, 100), kinderen: vellen }];
+  const uit = [{ soort: 'groep', naam: vexel.t('Nummeren {0} – {1}', eerste, laatste).slice(0, 100), kinderen: vellen }];
   if (lay.vellen > 1) {
     const kaders = [];
     for (let v = 1; v < lay.vellen; v++) {
       const o = lay.vel(v);
       kaders.push(rechthoekPunten(rond(o.x * PT), rond(o.y * PT), rond(lay.tb * PT), rond(lay.th * PT)));
     }
-    uit.push({ soort: 'pad', naam: 'Vlakken naast het tekengebied (hulplijn)', subpaden: kaders, vulling: null,
+    uit.push({ soort: 'pad', naam: vexel.t('Vlakken naast het tekengebied (hulplijn)'), subpaden: kaders, vulling: null,
       lijn: kleurIn([0, 0, 0, 30], '#b3b3b3', cmyk), lijndikte: 0.5, streep: [4, 3] });
   }
   return uit;
@@ -323,8 +406,8 @@ function bouwVormen(w, lay, cmyk) {
 // ---- het venster ------------------------------------------------------------------------
 
 const STANDAARD = {
-  breedte: 95, hoogte: 50, strook: 'links', strookMaat: 30, voor: 'Nr. ', cijfers: 4, achter: '', begin: 1, stap: 1, aantal: 100,
-  volgorde: 'stapel', plek: 'rechtsonder', kleur: 'rood', titel: 'Loterij', omschrijving: 'Trekking zaterdag 21 juni · € 2,50 per lot',
+  breedte: 95, hoogte: 50, strook: 'links', strookMaat: 30, voor: vexel.t('Nr. '), cijfers: 4, achter: '', begin: 1, stap: 1, aantal: 100,
+  volgorde: 'stapel', plek: 'rechtsonder', kleur: 'rood', titel: vexel.t('Loterij'), omschrijving: vexel.t('Trekking zaterdag 21 juni · € 2,50 per lot'),
   alleenNummers: false, snijlijn: true, stippel: true, invulregels: true, marge: 10, tussen: 0, gebruikSjabloon: true,
 };
 
@@ -389,7 +472,8 @@ async function toonVenster() {
   if (uitSelectie.sjabloon || uitSelectie.maat) {
     sjabloonRij.style.display = 'flex';
     if (uitSelectie.sjabloon) {
-      vink.sjabloon.label.lastChild.textContent = `Geselecteerde tekst als sjabloon: «${uitSelectie.sjabloon.inhoud}»`;
+      vink.sjabloon.label.lastChild.textContent = vexel.t('Geselecteerde tekst als sjabloon: «{0}»', uitSelectie.sjabloon.inhoud);
+      vink.sjabloon.label.lastChild.setAttribute('data-niet-vertalen', '');
       vink.sjabloon.label.style.flex = '1';
       vink.sjabloon.label.style.overflow = 'hidden';
       sjabloonRij.append(vink.sjabloon.label);
@@ -465,8 +549,8 @@ async function toonVenster() {
     let hoog = w.aantal - 1;
     while (laag < hoog) { const mid = Math.ceil((laag + hoog) / 2); if (past(mid)) laag = mid; else hoog = mid - 1; }
     const kan = laag;
-    return `Zoveel nummers kunnen niet in één keer (hooguit ${getalTekst(kan)} met deze opmaak). Maak ze in delen: `
-      + `begin het volgende deel bij nummer ${getalTekst(w.begin + kan * w.stap)}.`;
+    return vexel.t('Zoveel nummers kunnen niet in één keer (hooguit {0} met deze opmaak). Maak ze in delen: begin het volgende deel bij nummer {1}.',
+      getalTekst(kan), getalTekst(w.begin + kan * w.stap));
   }
 
   function teken() {
@@ -484,12 +568,12 @@ async function toonVenster() {
     if (doc.alleenLezen) fout = 'Dit document is alleen-lezen; je kunt hier niet nummeren.';
     if (!fout) {
       const laatste = w.begin + (lay.totaal - 1) * w.stap;
-      let tekst = `${getalTekst(lay.totaal)} nummers: ${nummerTekst(w, w.begin)} tot en met ${nummerTekst(w, laatste)} · `
-        + `${lay.perVel} per vel (${lay.kol} × ${lay.rij}) · ${lay.vellen} ${lay.vellen === 1 ? 'vel' : 'vellen'}.`;
-      if (w.volgorde === 'stapel' && lay.totaal !== w.aantal) tekst += ` Afgerond op hele vellen (${getalTekst(w.aantal)} gevraagd).`;
-      if (w.volgorde === 'stapel' && lay.vellen > 1) tekst += ' Na het snijden ligt elke stapel op volgorde.';
-      if (lay.vellen > 1) tekst += ' De andere vellen komen naast het tekengebied.';
-      if (String(laatste).length > w.cijfers && !w.sjabloon) tekst += ` Let op: ${getalTekst(laatste)} heeft meer dan ${w.cijfers} cijfers.`;
+      let tekst = vexel.t('{0} nummers: {1} tot en met {2} · {3} per vel ({4} × {5}) · {6}.', getalTekst(lay.totaal),
+        nummerTekst(w, w.begin), nummerTekst(w, laatste), lay.perVel, lay.kol, lay.rij, vellenTekst(lay.vellen));
+      if (w.volgorde === 'stapel' && lay.totaal !== w.aantal) tekst += ` ${vexel.t('Afgerond op hele vellen ({0} gevraagd).', getalTekst(w.aantal))}`;
+      if (w.volgorde === 'stapel' && lay.vellen > 1) tekst += ` ${vexel.t('Na het snijden ligt elke stapel op volgorde.')}`;
+      if (lay.vellen > 1) tekst += ` ${vexel.t('De andere vellen komen naast het tekengebied.')}`;
+      if (String(laatste).length > w.cijfers && !w.sjabloon) tekst += ` ${vexel.t('Let op: {0} heeft meer dan {1} cijfers.', getalTekst(laatste), w.cijfers)}`;
       samenvatting.textContent = tekst;
     } else samenvatting.textContent = fout;
     samenvatting.classList.toggle('fout', Boolean(fout));
@@ -564,8 +648,8 @@ async function toonVenster() {
       const { sjabloon, ...bewaar } = w;
       await vexel.bewaar('instellingen', bewaar);
       const laatste = nummerTekst(w, w.begin + (lay.totaal - 1) * w.stap);
-      let melding = `${getalTekst(lay.totaal)} nummers gemaakt (${nummerTekst(w, w.begin)} – ${laatste}) op ${lay.vellen} ${lay.vellen === 1 ? 'vel' : 'vellen'}.`;
-      if (lay.vellen > 1) melding += ' De andere vellen staan naast het tekengebied.';
+      let melding = vexel.t('{0} nummers gemaakt ({1} – {2}) op {3}.', getalTekst(lay.totaal), nummerTekst(w, w.begin), laatste, vellenTekst(lay.vellen));
+      if (lay.vellen > 1) melding += ` ${vexel.t('De andere vellen staan naast het tekengebied.')}`;
       vexel.melding(melding, 'ok');
       vexel.sluit();
     } catch (fout) {

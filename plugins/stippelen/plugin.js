@@ -2,6 +2,81 @@
 // Eigen werk van GuusLab, MIT-licentie.
 'use strict';
 
+// Engels (API 1.3): de Nederlandse tekst in de code is de sleutel. Vexel vertaalt daarmee het venster en
+// de meldingen. Wat niet in het venster komt (namen en tekst in het document, canvas) gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    Zwart: 'Black',
+    'Diepzwart (40 30 30 100)': 'Rich black (40 30 30 100)',
+    Cyaan: 'Cyan',
+    Geel: 'Yellow',
+    Rood: 'Red',
+    Donkerblauw: 'Dark blue',
+    Wit: 'White',
+    '{0} (deel {1})': '{0} (part {1})',
+    Voorvertoning: 'Preview',
+    'Ingedrukt houden (of de toets O) om de foto te zien': 'Hold (or hold the O key) to see the photo',
+    'Voor/na': 'Before/After',
+    'Vergroot het stuk onder de muis (toets L)': 'Magnify the area under the pointer (L key)',
+    Loep: 'Loupe',
+    Standaard: 'Reset',
+    'Alle instellingen terugzetten': 'Reset all settings',
+    Annuleren: 'Cancel',
+    'Dit is geen foto.': 'This is not a photo.',
+    'Selecteer eerst een foto (Bestand › Plaatsen).': 'Select a photo first (File › Place).',
+    'Sluit dit venster, klik de foto aan en kies de plugin opnieuw.': 'Close this window, click the photo and choose the plugin again.',
+    'Geen foto geselecteerd.': 'No photo selected.',
+    'Foto lezen…': 'Reading photo…',
+    'De foto kon niet worden gelezen: {0}': 'The photo could not be read: {0}',
+    Origineel: 'Original',
+    'Dit document is alleen-lezen: je kunt hier niets aan toevoegen.': 'This document is read-only: you cannot add anything to it.',
+    '{0} vormen': '{0} shapes',
+    '{0} ankerpunten': '{0} anchor points',
+    'Te fijn: {0} ankerpunten in {1} vormen.': 'Too fine: {0} anchor points in {1} shapes.',
+    'Kies een grovere instelling.': 'Choose a coarser setting.',
+    'Te groot voor één keer: komt in {0} groepen ({0}× ongedaan maken).': 'Too large for one go: it comes in {0} groups (undo {0} times).',
+    "Voorvertoning van de eerste van {0} foto's; Maken doet ze allemaal.": 'Preview of the first of {0} photos; Stipple does them all.',
+    'Rekenen…': 'Calculating…',
+    'Dat lukte niet: {0}': 'That did not work: {0}',
+    'Bezig…': 'Working…',
+    'Foto {0} van {1}…': 'Photo {0} of {1}…',
+    'Maken…': 'Making…',
+    'Dat zijn te veel vormen in één keer. Kies een grovere instelling.': 'That is too many shapes at once. Choose a coarser setting.',
+    '({0} groepen)': '({0} groups)',
+    'Dat lukte niet.': 'That did not work.',
+    Achtergrond: 'Background',
+    Kader: 'Frame',
+    Stippen: 'Dots',
+    Stipgrootte: 'Dot size',
+    Variatie: 'Variation',
+    Gelijkmatig: 'Evenness',
+    uit: 'off',
+    Helderheid: 'Brightness',
+    'Lichte tonen': 'Light tones',
+    Kleur: 'Colour',
+    'Witte stippen op een vlak in de kleur': 'White dots on a coloured background',
+    'Andere variant': 'New Variation',
+    'Dezelfde instellingen, andere verdeling van de stippen': 'Same settings, different spread of dots',
+    'variant {0}': 'variation {0}',
+    'Meer stippen waar de foto donker is. "Gelijkmatig" schuift ze tot ze netjes verdeeld liggen; 0 is puur toeval.':
+      'More dots where the photo is dark. "Evenness" moves them until they are neatly spread; 0 is pure chance.',
+    'Kleur en toon': 'Colour and tone',
+    'De foto is te donker voor witte stippen: maak hem lichter.': 'The photo is too dark for white dots: make it lighter.',
+    'Er is niets donkers om te stippelen: maak de foto donkerder of het contrast hoger.':
+      'There is nothing dark to stipple: make the photo darker or raise the contrast.',
+    'Er is niets donkers om te stippelen.': 'There is nothing dark to stipple.',
+    'Verdelen… {0} van {1}': 'Spreading… {0} of {1}',
+    'De stippen zijn te klein om te drukken: maak de stipgrootte groter.': 'The dots are too small to print: increase the dot size.',
+    'Stippen {0}': 'Dots {0}',
+    'Stippeltekening, {0} stippen': 'Stipple drawing, {0} dots',
+    Stippelen: 'Stipple',
+    '{0} stippen, {1}': '{0} dots, {1}',
+    'Kies minder stippen.': 'Choose fewer dots.',
+    'Stippeltekening gemaakt: {0} stippen.': 'Stipple drawing made: {0} dots.',
+    "Stippeltekening gemaakt: {0} stippen (eerste van {1} foto's).": 'Stipple drawing made: {0} dots (first of {1} photos).',
+  },
+});
+
 // ---- algemene hulpjes -----------------------------------------------------
 
 function el(tag, opties = {}, ...kinderen) {
@@ -19,7 +94,7 @@ function el(tag, opties = {}, ...kinderen) {
 }
 
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
-const getal = (n, cijfers = 1) => Number(n).toLocaleString('nl-NL', { maximumFractionDigits: cijfers });
+const getal = (n, cijfers = 1) => Number(n).toLocaleString(vexel.locale, { maximumFractionDigits: cijfers });
 const rond = (n, d = 2) => Math.round(n * 10 ** d) / 10 ** d;
 const rust = () => new Promise((klaar) => requestAnimationFrame(() => klaar()));
 
@@ -423,7 +498,7 @@ function verdeel(vormen) {
       tt = { vormen: tt.vormen + ts.vormen, punten: tt.punten + ts.punten };
     }
     if (huidig.length) delen.push(huidig);
-    return delen.map((k, i) => ({ ...v, naam: delen.length > 1 ? `${v.naam} (deel ${i + 1})` : v.naam, kinderen: k }));
+    return delen.map((k, i) => ({ ...v, naam: delen.length > 1 ? vexel.t('{0} (deel {1})', v.naam, i + 1) : v.naam, kinderen: k }));
   };
   const stukken = vormen.flatMap(knip);
   const aanroepen = [];
@@ -624,9 +699,9 @@ async function fotoVenster(cfg) {
   ui.zet(w0);
 
   if (!fotos.length) {
-    const wat = selectie.length ? 'Dit is geen foto. ' : '';
+    const wat = selectie.length ? `${vexel.t('Dit is geen foto.')} ` : '';
     beeldVak.append(el('div', { klasse: 'fv-leeg' }, el('div', {},
-      el('p', { tekst: wat + 'Selecteer eerst een foto (Bestand › Plaatsen).', stijl: { color: 'var(--tekst)', fontWeight: '600' } }),
+      el('p', { tekst: wat + vexel.t('Selecteer eerst een foto (Bestand › Plaatsen).'), stijl: { color: 'var(--tekst)', fontWeight: '600' } }),
       el('p', { klasse: 'uitleg', tekst: 'Sluit dit venster, klik de foto aan en kies de plugin opnieuw.' }))));
     balk.style.display = 'none';
     maakKnop.disabled = true;
@@ -640,7 +715,7 @@ async function fotoVenster(cfg) {
   try {
     bron = await laadFoto(fotos[0], cfg.maxZijde || 1200);
   } catch (fout) {
-    samen.textContent = 'De foto kon niet worden gelezen: ' + ((fout && fout.message) || fout);
+    samen.textContent = vexel.t('De foto kon niet worden gelezen: {0}', (fout && fout.message) || fout);
     samen.classList.add('fout');
     maakKnop.disabled = true;
     bezig.style.display = 'none';
@@ -753,19 +828,20 @@ async function fotoVenster(cfg) {
     const aanroepen = verdeel(r.vormen);
     r.aanroepen = aanroepen.length;
     const t = tel(r.vormen);
-    let tekst = cfg.samenvatting(r, w, ctx) + ` · ${getal(t.vormen, 0)} vormen` + (t.punten ? `, ${getal(t.punten, 0)} ankerpunten` : '');
+    let tekst = `${cfg.samenvatting(r, w, ctx)} · ${vexel.t('{0} vormen', getal(t.vormen, 0))}` + (t.punten ? `, ${vexel.t('{0} ankerpunten', getal(t.punten, 0))}` : '');
     if (aanroepen.length > MAX_AANROEPEN) {
       samen.classList.add('fout');
-      samen.textContent = `Te fijn: ${getal(t.punten, 0)} ankerpunten in ${getal(t.vormen, 0)} vormen. ` + (cfg.teFijn ? cfg.teFijn(r, w, ctx) : 'Kies een grovere instelling.');
+      samen.textContent = `${vexel.t('Te fijn: {0} ankerpunten in {1} vormen.', getal(t.punten, 0), getal(t.vormen, 0))} `
+        + (cfg.teFijn ? cfg.teFijn(r, w, ctx) : vexel.t('Kies een grovere instelling.'));
       maakKnop.disabled = true;
       return;
     }
     if (aanroepen.length > 1) {
-      tekst += `. Te groot voor één keer: komt in ${aanroepen.length} groepen (${aanroepen.length}× ongedaan maken).`;
+      tekst += `. ${vexel.t('Te groot voor één keer: komt in {0} groepen ({0}× ongedaan maken).', aanroepen.length)}`;
       if (cfg.teFijn && fotos.length === 1) tekst += ' ' + cfg.teFijn(r, w, ctx);
     }
     else tekst += '.';
-    if (fotos.length > 1) tekst += ` Voorvertoning van de eerste van ${fotos.length} foto's; Maken doet ze allemaal.`;
+    if (fotos.length > 1) tekst += ` ${vexel.t("Voorvertoning van de eerste van {0} foto's; Maken doet ze allemaal.", fotos.length)}`;
     samen.textContent = tekst;
     maakKnop.disabled = false;
   }
@@ -793,7 +869,7 @@ async function fotoVenster(cfg) {
     try {
       r = await cfg.bereken(bron, w, rctx);
     } catch (fout) {
-      r = { fout: 'Dat lukte niet: ' + ((fout && fout.message) || fout) };
+      r = { fout: vexel.t('Dat lukte niet: {0}', (fout && fout.message) || fout) };
     }
     clearTimeout(timer);
     if (mijn !== ronde || !r) return;
@@ -861,10 +937,10 @@ async function fotoVenster(cfg) {
       }
       const vormen = lijst.flatMap((r) => r.vormen);
       const aanroepen = verdeel(vormen);
-      if (aanroepen.length > MAX_AANROEPEN) throw new Error('Dat zijn te veel vormen in één keer. Kies een grovere instelling.');
+      if (aanroepen.length > MAX_AANROEPEN) throw new Error(vexel.t('Dat zijn te veel vormen in één keer. Kies een grovere instelling.'));
       for (const a of aanroepen) await vexel.maak(a);
       await vexel.bewaar('instellingen', w);
-      vexel.melding(cfg.melding(lijst[0], w, fotos.length) + (aanroepen.length > 1 ? ` (${aanroepen.length} groepen)` : ''), 'ok');
+      vexel.melding(cfg.melding(lijst[0], w, fotos.length) + (aanroepen.length > 1 ? ` ${vexel.t('({0} groepen)', aanroepen.length)}` : ''), 'ok');
       vexel.sluit();
     } catch (fout) {
       bezig.style.display = 'none';
@@ -884,8 +960,8 @@ async function fotoVenster(cfg) {
 function fotoGroep(naam, bron, kinderen, achtergrond) {
   const k = bron.kader;
   const vlak = achtergrond
-    ? { soort: 'rechthoek', naam: 'Achtergrond', x: k.x, y: k.y, b: k.b, h: k.h, vulling: achtergrond, lijn: null }
-    : { soort: 'rechthoek', naam: 'Kader', x: k.x, y: k.y, b: k.b, h: k.h, vulling: null, lijn: null };
+    ? { soort: 'rechthoek', naam: vexel.t('Achtergrond'), x: k.x, y: k.y, b: k.b, h: k.h, vulling: achtergrond, lijn: null }
+    : { soort: 'rechthoek', naam: vexel.t('Kader'), x: k.x, y: k.y, b: k.b, h: k.h, vulling: null, lijn: null };
   return { soort: 'groep', naam, kinderen: [vlak, ...kinderen] };
 }
 
@@ -1122,7 +1198,8 @@ function stippenVormen(bron, D, P, w, ctx, kans) {
 async function bereken(bron, w, ctx) {
   const D = dichtheid(bron, w, w.aantal);
   if (D.max <= 0.001) {
-    return { fout: w.opVlak ? 'De foto is te donker voor witte stippen: maak hem lichter.' : 'Er is niets donkers om te stippelen: maak de foto donkerder of het contrast hoger.' };
+    return { fout: vexel.t(w.opVlak ? 'De foto is te donker voor witte stippen: maak hem lichter.'
+      : 'Er is niets donkers om te stippelen: maak de foto donkerder of het contrast hoger.') };
   }
   // Hergebruik de verdeling als alleen grootte, variatie of kleur verandert.
   const sleutel = [D.sleutel, w.aantal, w.zaad, w.rondes].join('|');
@@ -1131,7 +1208,7 @@ async function bereken(bron, w, ctx) {
   else {
     const kans = willekeur(w.zaad);
     P = zaaien(D, w.aantal, kans);
-    if (!P.n) return { fout: 'Er is niets donkers om te stippelen.' };
+    if (!P.n) return { fout: vexel.t('Er is niets donkers om te stippelen.') };
     const kleur0 = w.opVlak ? drukKleur('wit', ctx.cmyk) : drukKleur(w.kleur, ctx.cmyk);
     let laatst = performance.now();
     for (let ronde = 0; ronde < w.rondes; ronde++) {
@@ -1149,15 +1226,15 @@ async function bereken(bron, w, ctx) {
   }
   const kleur = w.opVlak ? drukKleur('wit', ctx.cmyk) : drukKleur(w.kleur, ctx.cmyk);
   const subpaden = stippenVormen(bron, D, P, w, ctx, willekeur(w.zaad + 7));
-  if (!subpaden.length) return { fout: 'De stippen zijn te klein om te drukken: maak de stipgrootte groter.' };
+  if (!subpaden.length) return { fout: vexel.t('De stippen zijn te klein om te drukken: maak de stipgrootte groter.') };
   return { vormen: [maakGroep(bron, w, ctx, subpaden, kleur)], aantal: subpaden.length };
 }
 
 function maakGroep(bron, w, ctx, subpaden, kleur) {
-  const paden = splitsSubpaden({ soort: 'pad', naam: 'Stippen', subpaden, vulling: kleur, lijn: null });
-  paden.forEach((p, i) => { p.naam = paden.length > 1 ? `Stippen ${i + 1}` : 'Stippen'; });
+  const paden = splitsSubpaden({ soort: 'pad', naam: vexel.t('Stippen'), subpaden, vulling: kleur, lijn: null });
+  paden.forEach((p, i) => { p.naam = paden.length > 1 ? vexel.t('Stippen {0}', i + 1) : vexel.t('Stippen'); });
   const achter = w.opVlak ? drukKleur(w.kleur, ctx.cmyk) : null;
-  return fotoGroep(`Stippeltekening, ${getal(subpaden.length, 0)} stippen`, bron, paden, achter);
+  return fotoGroep(vexel.t('Stippeltekening, {0} stippen', getal(subpaden.length, 0)), bron, paden, achter);
 }
 
 vexel.opCommando('maken', () => fotoVenster({
@@ -1180,8 +1257,8 @@ vexel.opCommando('maken', () => fotoVenster({
     const r0 = w.grootte;
     const klein = r0 * (1 - w.variatie / 100);
     const maat = w.variatie ? `⌀ ${getal(klein, 2)}–${getal(r0, 2)} mm` : `⌀ ${getal(r0, 2)} mm`;
-    return `${getal(r.aantal, 0)} stippen, ${maat}`;
+    return vexel.t('{0} stippen, {1}', getal(r.aantal, 0), maat);
   },
-  teFijn: () => 'Kies minder stippen.',
-  melding: (r, w, n) => `Stippeltekening gemaakt: ${getal(r.aantal, 0)} stippen` + (n > 1 ? ` (eerste van ${n} foto's).` : '.'),
+  teFijn: () => vexel.t('Kies minder stippen.'),
+  melding: (r, w, n) => vexel.t(n > 1 ? "Stippeltekening gemaakt: {0} stippen (eerste van {1} foto's)." : 'Stippeltekening gemaakt: {0} stippen.', getal(r.aantal, 0), n),
 }));

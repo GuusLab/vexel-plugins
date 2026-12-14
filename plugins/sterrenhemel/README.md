@@ -65,3 +65,18 @@ Sterrenhemel bewaart alleen zijn eigen instellingen.
 
 MIT, eigen werk van GuusLab. De vormen van de sterrenbeelden zijn zelf
 uitgezet; er is geen sterrencatalogus overgenomen.
+
+## In English
+
+**Starry Sky** draws a night sky with stars, twinkles, a Milky Way, well-known
+constellations and the moon.
+
+Choose **Plugins › Starry Sky…** and pick the area under **Fill** and a **Sky**.
+Set the number of **Stars** per dm², the **Milky Way**, **Twinkles** and
+constellations (**Figures**, with **Names** if you like), and choose the phase of
+the **Moon**. **Shuffle** gives another sky; the same **Seed** always gives the
+same one. Click **Make Starry Sky**.
+
+Permissions: *read the selection* (`selectie.lezen`), only for the position and
+size of the area to fill, and *edit the document* (`document.schrijven`), to draw
+the sky.

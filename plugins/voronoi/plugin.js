@@ -2,6 +2,75 @@
 // Eigen werk van GuusLab, MIT-licentie.
 'use strict';
 
+// De Nederlandse tekst in de code is de sleutel; Vexel vertaalt het venster en
+// de meldingen. Wat daarbuiten komt (namen en teksten in het document) gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    Annuleren: 'Cancel',
+    Kiezels: 'Pebbles',
+    Lagune: 'Lagoon',
+    Zonsondergang: 'Sunset',
+    Giraffe: 'Giraffe',
+    Weefsel: 'Tissue',
+    Mos: 'Moss',
+    Pastel: 'Pastel',
+    Inkt: 'Ink',
+    'Cellen met voeg': 'Cells with a gap',
+    'Alleen de randen': 'Edges only',
+    'Verloop over het vlak': 'Gradient across the area',
+    'Willekeurig uit het palet': 'Random from the palette',
+    'Overal even groot': 'All the same',
+    'Naar onderen': 'Downwards',
+    'Naar boven': 'Upwards',
+    'Naar links': 'To the left',
+    'Naar rechts': 'To the right',
+    'Naar het midden': 'To the centre',
+    'Naar de rand': 'To the edge',
+    'Tekengebied met afloop': 'Artboard with bleed',
+    Tekengebied: 'Artboard',
+    'Selectie (het kader)': 'Selection (the frame)',
+    'Selectie (binnen de vorm)': 'Selection (inside the shape)',
+    Anders: 'Shuffle',
+    'Een ander zaadje: dezelfde instellingen, andere cellen': 'A different seed: same settings, different cells',
+    'Cellen maken': 'Make Cells',
+    'Achteraan in de laag': 'At the back of the layer',
+    Voeg: 'Gap',
+    Lijndikte: 'Weight',
+    Hoek: 'Angle',
+    Variatie: 'Variation',
+    Verschil: 'Difference',
+    Vullen: 'Fill',
+    Weergave: 'Style',
+    Celmaat: 'Cell size',
+    Regelmaat: 'Regularity',
+    stap: 'steps',
+    Kleiner: 'Smaller',
+    Afronding: 'Rounding',
+    Palet: 'Palette',
+    Kleuren: 'Colours',
+    Zaadje: 'Seed',
+    'Achtergrond (voegkleur)': 'Background (gap colour)',
+    'Er is niets geselecteerd. Selecteer een vorm, of kies "Tekengebied" bij Vullen.':
+      'Nothing is selected. Select a shape, or choose "Artboard" under Fill.',
+    'De selectie heeft geen vorm om in te vullen (alleen paden). Kies "Selectie (het kader)".':
+      'The selection has no shape to fill (paths only). Choose "Selection (the frame)".',
+    'De selectie is te klein om te vullen.': 'The selection is too small to fill.',
+    "Dat worden zo'n {0} cellen (hooguit 6.000). Kies een grotere celmaat of minder verschil.":
+      'That would be about {0} cells (at most 6,000). Choose a larger cell size or less difference.',
+    'Er past geen enkele cel. Kies een kleinere celmaat of een smallere voeg.':
+      'Not a single cell fits. Choose a smaller cell size or a narrower gap.',
+    'Te veel punten ({0}, hooguit 50.000). Kies een grotere celmaat.': 'Too many points ({0}, at most 50,000). Choose a larger cell size.',
+    'Dit document is alleen-lezen: je kunt hier niets aan toevoegen.': 'This document is read-only: you cannot add anything here.',
+    '{0} cellen in {1} kleur ({2} punten, {3} × {4} mm).': '{0} cells in {1} colour ({2} points, {3} × {4} mm).',
+    '{0} cellen in {1} kleuren ({2} punten, {3} × {4} mm).': '{0} cells in {1} colours ({2} points, {3} × {4} mm).',
+    'Voronoi-cellen gemaakt: {0} cellen.': 'Voronoi cells made: {0} cells.',
+    'De cellen konden niet worden gemaakt.': 'The cells could not be made.',
+    'Kleur {0}': 'Colour {0}',
+    Cellen: 'Cells',
+    'Voronoi-cellen': 'Voronoi cells',
+  },
+});
+
 // ---- venster-hulpjes -------------------------------------------------------
 
 function maak(tag, opties = {}, ...kinderen) {
@@ -22,7 +91,7 @@ const leesGetal = (veld, terugval) => {
   return Number.isFinite(n) && String(veld.value).trim() !== '' ? n : terugval;
 };
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
-const getal = (n, cijfers = 1) => n.toLocaleString('nl-NL', { maximumFractionDigits: cijfers });
+const getal = (n, cijfers = 1) => n.toLocaleString(vexel.locale, { maximumFractionDigits: cijfers });
 
 function getalVeld(waarde, min, max, stap, naam) {
   const veld = maak('input', { klasse: 'veld', type: 'number', value: waarde, min, max, step: stap, inputmode: 'decimal' });
@@ -591,8 +660,8 @@ function maakCellen(w, vak, vorm, cmyk) {
   const kinderen = [];
   if (w.achtergrond) {
     const bg = vorm
-      ? { soort: 'pad', naam: 'Voeg', subpaden: vorm.map((v) => ({ gesloten: true, punten: v.map((p) => ({ x: rond(p.x), y: rond(p.y) })) })), vulregel: 'evenodd' }
-      : { soort: 'rechthoek', naam: 'Voeg', x: rond(vak.x), y: rond(vak.y), b: rond(vak.b), h: rond(vak.h) };
+      ? { soort: 'pad', naam: vexel.t('Voeg'), subpaden: vorm.map((v) => ({ gesloten: true, punten: v.map((p) => ({ x: rond(p.x), y: rond(p.y) })) })), vulregel: 'evenodd' }
+      : { soort: 'rechthoek', naam: vexel.t('Voeg'), x: rond(vak.x), y: rond(vak.y), b: rond(vak.b), h: rond(vak.h) };
     kinderen.push({ ...bg, vulling: alsKleur(palet.achtergrond, cmyk), lijn: null, lijndikte: 0 });
   }
   const celVormen = [];
@@ -601,15 +670,15 @@ function maakCellen(w, vak, vorm, cmyk) {
     const kleur = alsKleur(g.waarden, cmyk);
     for (let i = 0; i < g.subpaden.length; i += GRENS.subpaden) {
       const deel = g.subpaden.slice(i, i + GRENS.subpaden);
-      const naam = `Kleur ${nr + 1}` + (g.subpaden.length > GRENS.subpaden ? ` (${i / GRENS.subpaden + 1})` : '');
+      const naam = vexel.t('Kleur {0}', nr + 1) + (g.subpaden.length > GRENS.subpaden ? ` (${i / GRENS.subpaden + 1})` : '');
       if (randen) {
         celVormen.push({ soort: 'pad', naam, subpaden: deel, vulling: null, lijn: kleur, lijndikte: rond(Math.max(0.1, voeg)),
           lijnhoek: 'round', lijneinde: 'round' });
       } else celVormen.push({ soort: 'pad', naam, subpaden: deel, vulregel: 'evenodd', vulling: kleur, lijn: null, lijndikte: 0 });
     }
   });
-  kinderen.push({ soort: 'groep', naam: 'Cellen', kinderen: celVormen });
-  return { vormen: [{ soort: 'groep', naam: 'Voronoi-cellen', kinderen }], cellen: aantal, kleuren: groepen.size };
+  kinderen.push({ soort: 'groep', naam: vexel.t('Cellen'), kinderen: celVormen });
+  return { vormen: [{ soort: 'groep', naam: vexel.t('Voronoi-cellen'), kinderen }], cellen: aantal, kleuren: groepen.size };
 }
 
 // ---- het venster ----------------------------------------------------------

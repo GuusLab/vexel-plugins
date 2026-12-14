@@ -49,3 +49,16 @@ Zonnestralen bewaart alleen zijn eigen instellingen.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Fill the artboard up to the bleed, or your selection, with rays in two colours from a
+centre point.
+
+Choose **Sunburst…**, pick what to **Fill** and set the number of **Rays** and their
+**width**. Choose the **Centre point** (or **Custom position…**), the **Rotation**, the **Ray
+colour** and the **Gap colour**, and a sharp or soft **Core** if you like. Then click
+**Make Sunburst**.
+
+Permissions: **read selection** (`selectie.lezen`) to fill its bounds, and **edit
+document** (`document.schrijven`) to draw the rays.

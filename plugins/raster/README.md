@@ -28,3 +28,15 @@ Raster leest je selectie niet en bewaart alleen zijn eigen instellingen.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Divides the artboard into columns and rows with equal gutters.
+
+Choose **Make Grid…**, fill in **Columns**, **Rows**, **Gutter** and **Margin** (in
+mm) and choose stroke only or light filled cells under **Appearance**. Click
+**Make Grid**; the cells come as one group, numbered from left to right and top
+to bottom.
+
+Permission: changing the document (to draw the cells). The plugin does not read
+your selection.

@@ -67,3 +67,17 @@ instellingen.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Turns a photo into a grid of letters or characters, as real text that stays
+editable.
+
+Select a photo, choose **Plugins › Text Art…**, and pick **Characters**: a set
+**By density**, or **Repeated text** with your own words. Set the number of
+**Columns** and choose **Make as**: **Separate letters** (size, weight and colour
+can follow the photo) or **Compact** (one text object per line, one colour). Hold
+**Before/After** to see the photo, then click **Make Text Art**.
+
+Permissions: read the selection (to find the photo), read photos (for brightness
+and colours) and change the document (to place the letters).

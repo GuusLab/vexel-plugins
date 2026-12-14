@@ -45,3 +45,18 @@ Tabel leest je selectie niet en bewaart alleen zijn eigen instellingen.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Make a polished table from pasted text, with a header row, zebra stripes,
+borders and right-aligned numbers.
+
+1. Choose **Plugins › Make Table…** and paste your **Data**: one row per line,
+   cells separated by a tab, semicolon or comma (detected automatically).
+2. Set **First row is header**, **Zebra stripes**, **Borders**, **Total width**,
+   **Text size** and **Cell padding**.
+3. Choose the alignment per column; **Auto** puts numbers on the right.
+4. Click **Make Table**. The table appears at the top of the artboard as one
+   group, with a group for each row.
+
+Permission: edit the document (`document.schrijven`), to draw the table.

@@ -51,3 +51,17 @@ Halftoon bewaart alleen zijn eigen instellingen.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Fills the artboard or a shape with a halftone of dots, squares, diamonds or lines
+that vary in size, as real vectors.
+
+Select a shape if you want to fill one, choose **Plugins › Halftone…** and pick
+the artboard or the selection under **Fill**. Choose the **Shape**, the
+**Screen** size in millimetres with its angle, the **Gradient** and the smallest
+and largest **Size** (at 100% the shapes touch). **Reverse** swaps small and
+large. Click **Make Halftone**; the window says so if the screen is too fine.
+
+Permissions: read the selection (to know which shape to fill) and change the
+document (to draw the halftone).

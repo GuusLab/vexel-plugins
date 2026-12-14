@@ -45,3 +45,14 @@ anders.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Colour Blindness shows the selected shapes the way people with protanopia,
+deuteranopia, tritanopia and achromatopsia see them, and warns about colours
+that look alike to them. Select the shapes (not groups), open the plugin and
+choose the **Strength**: full or partial. With **Make Simulated Copy** you place
+the version chosen under **Copy alongside** to the right of your selection.
+
+Permissions: *read the selection* (`selectie.lezen`) to read shapes and colours,
+and *change the document* (`document.schrijven`) only for the simulated copy.

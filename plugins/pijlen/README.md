@@ -48,3 +48,14 @@ instellingen.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Arrows draws well-made arrows as filled shapes. Choose **Plugins › Make Arrow…**, pick
+one of the eight kinds under the preview and set **Length**, **Direction**,
+**Thickness**, **Head width** and **Head length**, plus the **Fill · stroke** colours.
+Select exactly two objects first to connect them: **Where** is then set to **Between
+the two selected objects**, with a **Gap** on both sides. Click **Make Arrow**.
+
+Permissions: reading the selection (`selectie.lezen`), to find the two objects to
+connect, and changing the document (`document.schrijven`), to draw the arrow.

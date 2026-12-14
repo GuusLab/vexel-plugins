@@ -121,3 +121,16 @@ Boekomslag leest je selectie niet en bewaart alleen zijn eigen instellingen.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Book Cover draws the complete layout of a cover: back, spine and front, with
+flaps, or the case wrap of a hardcover. Choose **Plugins › Book Cover…**, fill in
+**Size**, **Pages**, **Binding** and the **Inside paper**, and the spine width is
+calculated for you. **Set spine width by hand** uses your printer's figure instead.
+**Dimensions and calculation** adds measurements and the sum next to the cover.
+Click **Make Cover**: cut line, crease lines and guides are drawn in their own spot
+colours that overprint.
+
+Permission: changing the document (`document.schrijven`), to draw the layout. The
+plugin does not read your selection and stores only its own settings.

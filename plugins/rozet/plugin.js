@@ -2,6 +2,34 @@
 // Eigen werk, MIT-licentie (zie de README van deze repo).
 'use strict';
 
+// De Nederlandse tekst in de code is de sleutel; Vexel vertaalt het venster en
+// de meldingen. Wat niet in het venster komt (een naam van een vorm) gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    Zwart: 'Black',
+    Diepblauw: 'Deep blue',
+    'Warm rood': 'Warm red',
+    Groen: 'Green',
+    Oker: 'Ochre',
+    Lussen: 'Loops',
+    Windingen: 'Turns',
+    'Verhouding pen / wiel': 'Pen / wheel ratio',
+    'Straal (mm)': 'Radius (mm)',
+    'Lijn (pt)': 'Stroke (pt)',
+    Kleur: 'Colour',
+    Annuleren: 'Cancel',
+    'Rozet maken': 'Make Rosette',
+    'Dit document is alleen-lezen.': 'This document is read-only.',
+    'Tip: met minder windingen dan lussen wordt het patroon rijker.': 'Tip: fewer turns than loops gives a richer pattern.',
+    'Lussen en windingen hebben een gemeenschappelijke deler, dus het patroon is eenvoudiger.':
+      'Loops and turns share a common divisor, so the pattern is simpler.',
+    'Eén pad van {0} punten, {1} mm breed, midden op het tekengebied.': 'One path with {0} points, {1} mm wide, centred on the artboard.',
+    'Rozet {0}/{1}': 'Rosette {0}/{1}',
+    'Rozet gemaakt.': 'Rosette made.',
+    'De rozet kon niet worden gemaakt.': 'The rosette could not be made.',
+  },
+});
+
 const STANDAARD = { lussen: 12, windingen: 5, verhouding: 0.8, straal: 40, lijndikte: 0.5, kleur: 'zwart' };
 
 const KLEUREN = {
@@ -65,7 +93,7 @@ const leesGetal = (veld, terugval) => {
 };
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
 const css = (naam, terugval) => getComputedStyle(document.documentElement).getPropertyValue(naam).trim() || terugval;
-const getal = (n, cijfers = 2) => n.toLocaleString('nl-NL', { maximumFractionDigits: cijfers });
+const getal = (n, cijfers = 2) => n.toLocaleString(vexel.locale, { maximumFractionDigits: cijfers });
 
 /** Een schuif met de waarde ernaast. */
 function schuif(label, waarde, min, max, stap) {
@@ -171,7 +199,7 @@ async function toonVenster() {
     const k = KLEUREN[w.kleur];
     const vorm = {
       soort: 'pad',
-      naam: `Rozet ${w.lussen}/${w.windingen}`,
+      naam: vexel.t('Rozet {0}/{1}', w.lussen, w.windingen),
       subpaden: [{ gesloten: true, punten }],
       vulling: null,
       lijn: doc.kleurruimte === 'cmyk' ? { cmyk: k.cmyk } : { hex: k.hex },

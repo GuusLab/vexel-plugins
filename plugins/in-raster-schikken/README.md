@@ -51,3 +51,15 @@ onthouden.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Arrange in Grid puts the selected objects in neat columns and rows. Select at least
+two objects and choose **Plugins › Arrange in Grid…**. Set **Columns** (0 is
+automatic), the **Column gap** and **Row gap**, how objects **Align in cell** and the
+**Order** (as placed, by selection, size or colour). **Cell size** follows the
+largest object or a fixed size; **Same size** scales each object to fit its cell.
+Click **Arrange**.
+
+Permissions: reading the selection (`selectie.lezen`), to know the objects and their
+sizes, and changing the document (`document.schrijven`), to move and scale them.

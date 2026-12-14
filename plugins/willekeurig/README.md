@@ -58,3 +58,17 @@ het dan staat.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+**Randomise** gives each selected object its own small variation in position,
+rotation, size, opacity or colour.
+
+Select the objects and choose **Plugins › Randomise…**. Turn on the properties you
+want to vary and set how far they may go. **Try Another** applies the next variant
+straight away, one undo step each time; **Apply** applies the variant and closes
+the window. The same **Seed** gives the same variation again, as long as the
+objects are the same.
+
+Permissions: *read the selection* (`selectie.lezen`), for the position, size and
+fill of the objects, and *edit the document* (`document.schrijven`), to change them.

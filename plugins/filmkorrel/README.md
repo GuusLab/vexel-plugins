@@ -44,3 +44,16 @@ kleurprofiel van je document.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Gives photos soft, clumpy film grain that scales with the photo.
+
+Select one or more photos and choose **Film Grain…**. Set **Strength**, **Grain
+size**, **Roughness**, **Colour in the grain** and **Distribution**. Hold
+**Before/After** (or the V key) to see the original and choose **100%** to judge
+the grain at actual size. **New Variant** gives a different pattern. Click
+**Apply**. A CMYK photo becomes RGB.
+
+Permissions: reading the selection (to find the photos), reading pixels (to
+process them) and replacing pixels (to put the result back).

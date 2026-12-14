@@ -2,6 +2,72 @@
 // Eigen werk, MIT-licentie (zie de README van deze repo).
 'use strict';
 
+// De Nederlandse tekst in de code is de sleutel; Vexel vertaalt het venster en de meldingen.
+// Wat daarbuiten valt (namen van vormen, teksten met iets van de gebruiker erin) gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    'Annuleren': 'Cancel',
+    'Fris': 'Fresh',
+    'Zakelijk': 'Business',
+    'Aarde': 'Earth',
+    'Pastel': 'Pastel',
+    'Eén kleur': 'Single colour',
+    'Grijs': 'Grey',
+    'Dit lukte niet: {0}. Probeer andere invoer.': 'That did not work: {0}. Try different input.',
+    'Dit worden te veel vormen ({0}) of punten ({1}); maak het kleiner.':
+      'That makes too many shapes ({0}) or points ({1}); make it smaller.',
+    'Dit document is alleen-lezen: je kunt hier niets toevoegen.': 'This document is read-only: you cannot add anything here.',
+    'Verkleind tot {0}% om op het tekengebied te passen.': 'Scaled down to {0}% to fit on the artboard.',
+    'De tekst wordt dan erg klein.': 'The text becomes very small.',
+    'Er is nog niets om te maken.': 'There is nothing to make yet.',
+    'Het kon niet worden gemaakt.': 'It could not be made.',
+    "Start -> Bestelling ontvangen -> Op voorraad? -> ja: Inpakken; nee: Bijbestellen\nBijbestellen -> Inpakken\nInpakken -> Verzenden -> Einde":
+      "Start -> Order received -> In stock? -> yes: Pack; no: Reorder\nReorder -> Pack\nPack -> Ship -> End",
+    'Typ een keten, bijvoorbeeld "Start -> Bestelling ontvangen -> Einde".': 'Type a chain, for example "Start -> Order received -> End".',
+    'Dat zijn {0} stappen; hooguit 150 in één stroomdiagram.': 'That is {0} steps; a flowchart can have at most 150.',
+    'Stap': 'Step',
+    'Einde': 'End',
+    'Begin': 'Start',
+    'Keuze': 'Decision',
+    'Invoer': 'Input',
+    'Vorm': 'Shape',
+    'Tekst': 'Text',
+    'Lijn': 'Line',
+    'Pijlpunt': 'Arrowhead',
+    'Label': 'Label',
+    'Pijl': 'Arrow',
+    'Pijlen': 'Arrows',
+    'Vormen': 'Shapes',
+    'Stroomdiagram': 'Flowchart',
+    'Regel {0} heeft een lege stap (twee pijlen achter elkaar?).': 'Line {0} has an empty step (two arrows in a row?).',
+    '{0} {1} en {2} {3}.': '{0} {1} and {2} {3}.',
+    '{0} {1} en {2} {3}, waarvan {4} terug.': '{0} {1} and {2} {3}, {4} of them going back.',
+    'vorm': 'shape',
+    'vormen': 'shapes',
+    'pijl': 'arrow',
+    'pijlen': 'arrows',
+    'Stroomdiagram maken': 'Make Flowchart',
+    'Stroomdiagram gemaakt met {0} {1}.': 'Flowchart made with {0} {1}.',
+    'Stappen': 'Steps',
+    'Elke regel een keten met ->. Een naam met ? is een keuze; takken: ja: X; nee: Y. Dezelfde naam is dezelfde stap.':
+      'Each line is a chain with ->. A name with ? is a decision; branches: yes: X; no: Y. The same name is the same step.',
+    'Start -> Stap -> Vraag? -> ja: X; nee: Y': 'Start -> Step -> Question? -> yes: X; no: Y',
+    'Lichte tint': 'Light tint',
+    'Gevuld': 'Filled',
+    'Omlijnd': 'Outlined',
+    'Rond': 'Round',
+    'Recht': 'Square',
+    'Stijl': 'Style',
+    'Kleuren': 'Colours',
+    'Hoeken': 'Corners',
+    'Letter': 'Font size',
+    'Max. vakbreedte': 'Max. box width',
+    'Lijndikte': 'Stroke weight',
+    'Vormen: (rond) begin of einde, [stap], <keuze>, /invoer/. Start en Einde worden vanzelf rond.':
+      'Shapes: (round) start or end, [step], <decision>, /input/. Start and End become round automatically.',
+  },
+});
+
 // ---- hulpjes voor het venster ----------------------------------------------
 
 function maak(tag, opties = {}, ...kinderen) {
@@ -78,7 +144,7 @@ const leesGetal = (veld, terugval) => {
 };
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
 const css = (naam, terugval) => getComputedStyle(document.documentElement).getPropertyValue(naam).trim() || terugval;
-const nl = (n, cijfers = 1) => n.toLocaleString('nl-NL', { maximumFractionDigits: cijfers });
+const nl = (n, cijfers = 1) => n.toLocaleString(vexel.locale, { maximumFractionDigits: cijfers });
 const naarMm = (pt) => pt / vexel.mm(1);
 
 /** Canvas op de juiste pixeldichtheid; geeft { g, b, h } terug. */
@@ -576,7 +642,9 @@ async function startVenster(opzet) {
 
 // ---- invoer lezen ----------------------------------------------------------------------
 
-const BEGIN_EIND = new Set(['start', 'begin', 'einde', 'eind', 'klaar', 'stop', 'gereed', 'afgerond', 'einde proces']);
+// in beide talen, wat de taal van Vexel ook is: een bewaard diagram blijft dan hetzelfde
+const BEGIN_EIND = new Set(['start', 'begin', 'einde', 'eind', 'klaar', 'stop', 'gereed', 'afgerond', 'einde proces',
+  'end', 'finish', 'finished', 'done', 'complete', 'completed', 'end process']);
 
 /** Een naam met eventueel haakjes: (rond), [stap], <keuze>, /invoer/. */
 function leesKnoopTekst(ruw) {
@@ -646,7 +714,7 @@ const VOORBEELD = [
 ].join('\n');
 
 const STANDAARD = {
-  tekst: VOORBEELD, stijl: 'tint', palet: 'fris', grootte: 9, maxBreedte: 38, lijndikte: 1, hoeken: 'rond',
+  tekst: vexel.t(VOORBEELD), stijl: 'tint', palet: 'fris', grootte: 9, maxBreedte: 38, lijndikte: 1, hoeken: 'rond',
 };
 
 // ---- vormen -------------------------------------------------------------------------------------
@@ -862,10 +930,10 @@ function bouw(w, doc, cmyk) {
     if (w.stijl === 'omlijnd') { vul = wit; rand = accent; tekst = zwart; }
     const naam = { stap: 'Stap', rond: k.in.length ? 'Einde' : 'Begin', keuze: 'Keuze', invoer: 'Invoer' }[k.soort];
     return {
-      soort: 'groep', naam: `${naam} · ${k.naam}`.slice(0, 100), kinderen: [
-        { soort: 'pad', naam: 'Vorm', subpaden: [vormVan(k, k.x, k.y, k.b, k.h, r)], vulling: vul, lijn: rand, lijndikte: rand ? Math.max(0.6, s * 0.1) : 0, lijnhoek: 'round' },
+      soort: 'groep', naam: `${vexel.t(naam)} · ${k.naam}`.slice(0, 100), kinderen: [
+        { soort: 'pad', naam: vexel.t('Vorm'), subpaden: [vormVan(k, k.x, k.y, k.b, k.h, r)], vulling: vul, lijn: rand, lijndikte: rand ? Math.max(0.6, s * 0.1) : 0, lijnhoek: 'round' },
         {
-          soort: 'tekst', naam: 'Tekst', x: k.cx, y: k.cy - k.th / 2 + s * 0.74, inhoud: k.regels.join('\n'), grootte: s, gewicht: gew,
+          soort: 'tekst', naam: vexel.t('Tekst'), x: k.cx, y: k.cy - k.th / 2 + s * 0.74, inhoud: k.regels.join('\n'), grootte: s, gewicht: gew,
           regelafstand: s * 1.2, uitlijning: 'midden', vulling: tekst, lijn: null,
         },
       ],
@@ -873,25 +941,25 @@ function bouw(w, doc, cmyk) {
   });
   const pijlVormen = lijnen.map(({ p, lijnPunten, punt, labelPlek }) => {
     const kinderen = [
-      { soort: 'pad', naam: 'Lijn', subpaden: [{ gesloten: false, punten: lijnPunten }], vulling: null, lijn: lijnKleur, lijndikte: w.lijndikte, lijnhoek: 'round' },
-      { soort: 'pad', naam: 'Pijlpunt', subpaden: [punt], vulling: lijnKleur, lijn: null },
+      { soort: 'pad', naam: vexel.t('Lijn'), subpaden: [{ gesloten: false, punten: lijnPunten }], vulling: null, lijn: lijnKleur, lijndikte: w.lijndikte, lijnhoek: 'round' },
+      { soort: 'pad', naam: vexel.t('Pijlpunt'), subpaden: [punt], vulling: lijnKleur, lijn: null },
     ];
     if (p.label) {
       kinderen.push({
-        soort: 'tekst', naam: 'Label', x: labelPlek.x, y: labelPlek.y, inhoud: p.label, grootte: s * 0.88, gewicht: 600,
+        soort: 'tekst', naam: vexel.t('Label'), x: labelPlek.x, y: labelPlek.y, inhoud: p.label, grootte: s * 0.88, gewicht: 600,
         uitlijning: labelPlek.uitlijning || 'links', vulling: lijnKleur, lijn: null,
       });
     }
-    return { soort: 'groep', naam: `Pijl · ${p.van.naam} → ${p.naar.naam}`.slice(0, 100), kinderen };
+    return { soort: 'groep', naam: `${vexel.t('Pijl')} · ${p.van.naam} → ${p.naar.naam}`.slice(0, 100), kinderen };
   });
   const groep = [];
-  if (pijlVormen.length) groep.push({ soort: 'groep', naam: 'Pijlen', kinderen: pijlVormen });
-  groep.push({ soort: 'groep', naam: 'Vormen', kinderen: vormen });
+  if (pijlVormen.length) groep.push({ soort: 'groep', naam: vexel.t('Pijlen'), kinderen: pijlVormen });
+  groep.push({ soort: 'groep', naam: vexel.t('Vormen'), kinderen: vormen });
   const waarschuwingen = [];
   if (fouten.length) waarschuwingen.push(`Regel ${fouten.slice(0, 3).join(', ')} heeft een lege stap (twee pijlen achter elkaar?).`);
   const lussen = pijlen.filter((p) => p.terug).length;
   return {
-    vormen: [{ soort: 'groep', naam: 'Stroomdiagram', kinderen: groep }],
+    vormen: [{ soort: 'groep', naam: vexel.t('Stroomdiagram'), kinderen: groep }],
     samenvatting: `${knopen.length} ${knopen.length === 1 ? 'vorm' : 'vormen'} en ${pijlen.length} ${pijlen.length === 1 ? 'pijl' : 'pijlen'}`
       + `${lussen ? `, waarvan ${lussen} terug` : ''}.`,
     waarschuwingen, kleinsteLetter: s * 0.88, aantal: knopen.length,

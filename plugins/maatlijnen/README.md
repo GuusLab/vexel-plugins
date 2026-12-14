@@ -57,3 +57,17 @@ Maatlijnen verandert je objecten niet en bewaart alleen zijn eigen instellingen.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Add dimension lines for the width and height of the selected objects, with
+extension lines and a label in millimetres, centimetres or inches.
+
+1. Select one or more objects and choose **Plugins › Dimension Lines…**. If you
+   change the selection later, click **Read Again**.
+2. Choose what to **Measure**, **For** each object or the whole selection, the
+   positions, **Unit**, **Decimals**, **Offset**, **Colour** and **Ends**.
+3. Click **Make Dimension Lines**. Everything goes into one group.
+
+Permissions: read the selection (`selectie.lezen`), to know the position and
+size of your objects; edit the document (`document.schrijven`), to draw the lines.

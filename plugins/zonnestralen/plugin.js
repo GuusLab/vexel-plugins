@@ -2,6 +2,79 @@
 // Eigen werk van GuusLab, MIT-licentie.
 'use strict';
 
+// De Nederlandse tekst in de code is de sleutel; Vexel vertaalt het venster en
+// de meldingen. Wat niet in het venster komt (namen van vormen) gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    Vullen: 'Fill',
+    Tekengebied: 'Artboard',
+    Selectie: 'Selection',
+    Afloop: 'Bleed',
+    Stralen: 'Rays',
+    breedte: 'width',
+    'Breedte van de stralen in procent': 'Ray width in per cent',
+    Middelpunt: 'Centre point',
+    Midden: 'Centre',
+    'Midden onder': 'Bottom centre',
+    'Midden boven': 'Top centre',
+    'Links midden': 'Centre left',
+    'Rechts midden': 'Centre right',
+    Linksboven: 'Top left',
+    Rechtsboven: 'Top right',
+    Linksonder: 'Bottom left',
+    Rechtsonder: 'Bottom right',
+    'Eigen plek…': 'Custom position…',
+    'Plek (x, y)': 'Position (x, y)',
+    'Plek y in procent': 'Position y in per cent',
+    Draaiing: 'Rotation',
+    'Kleur stralen': 'Ray colour',
+    'Kleur tussen': 'Gap colour',
+    Kern: 'Core',
+    'Kleur kern': 'Core colour',
+    Geen: 'None',
+    Scherp: 'Sharp',
+    Zacht: 'Soft',
+    'Doorsnede van de kern in procent': 'Core diameter in per cent',
+    Geel: 'Yellow',
+    Oker: 'Ochre',
+    Oranje: 'Orange',
+    Rood: 'Red',
+    Roze: 'Pink',
+    Lila: 'Lilac',
+    Hemelsblauw: 'Sky blue',
+    Diepblauw: 'Deep blue',
+    Mint: 'Mint',
+    Groen: 'Green',
+    'Crème': 'Cream',
+    Wit: 'White',
+    Lichtgrijs: 'Light grey',
+    Donkergrijs: 'Dark grey',
+    Zwart: 'Black',
+    'Eigen kleur…': 'Custom colour…',
+    'Eigen kleur': 'Custom colour',
+    'CMYK, vier getallen': 'CMYK, four numbers',
+    'Stralen maken': 'Make Sunburst',
+    Annuleren: 'Cancel',
+    'Er is niets geselecteerd. Selecteer een vorm, of kies "Tekengebied" bij Vullen.':
+      'Nothing is selected. Select a shape, or choose "Artboard" under Fill.',
+    'De selectie is te klein om te vullen.': 'The selection is too small to fill.',
+    'Een eigen kleur is niet goed: typ vier getallen van 0 tot 100, zoals 0 40 100 0.':
+      'A custom colour is not valid: type four numbers from 0 to 100, such as 0 40 100 0.',
+    'Dit document is alleen-lezen: je kunt hier niets aan toevoegen.':
+      "This document is read-only: you can't add anything to it.",
+    'over de selectie': 'across the selection',
+    'tot in de afloop van {0} mm': 'into the {0} mm bleed',
+    'op het tekengebied': 'on the artboard',
+    '{0} gekleurde stralen en {1} tussenruimtes, {2} ({3}).': '{0} coloured rays and {1} gaps, {2} ({3}).',
+    'Zonnestralen gemaakt: {0} stralen.': 'Sunburst made: {0} rays.',
+    'De zonnestralen konden niet worden gemaakt.': 'The sunburst could not be made.',
+    Achtergrond: 'Background',
+    'Stralen ({0})': 'Rays ({0})',
+    'Gloed {0}': 'Glow {0}',
+    'Zonnestralen {0}': 'Sunburst {0}',
+  },
+});
+
 // ---- venster-hulpjes -------------------------------------------------------
 
 function maak(tag, opties = {}, ...kinderen) {
@@ -22,7 +95,7 @@ const leesGetal = (veld, terugval) => {
   return Number.isFinite(n) && String(veld.value).trim() !== '' ? n : terugval;
 };
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
-const getal = (n, cijfers = 1) => n.toLocaleString('nl-NL', { maximumFractionDigits: cijfers });
+const getal = (n, cijfers = 1) => n.toLocaleString(vexel.locale, { maximumFractionDigits: cijfers });
 
 function getalVeld(waarde, min, max, stap, naam) {
   const veld = maak('input', { klasse: 'veld', type: 'number', value: waarde, min, max, step: stap, inputmode: 'decimal' });
@@ -319,8 +392,8 @@ function maakStralen(w, basis, knip, kleuren) {
   }
 
   const vlak = (kleur) => ({ vulling: kleur, lijn: null, lijndikte: 0 });
-  const kinderen = [{ soort: 'rechthoek', naam: 'Achtergrond', x: knip.x, y: knip.y, b: knip.b, h: knip.h, ...vlak(kleuren.tussen) }];
-  if (subpaden.length) kinderen.push({ soort: 'pad', naam: `Stralen (${w.stralen / 2})`, subpaden, ...vlak(kleuren.stralen) });
+  const kinderen = [{ soort: 'rechthoek', naam: vexel.t('Achtergrond'), x: knip.x, y: knip.y, b: knip.b, h: knip.h, ...vlak(kleuren.tussen) }];
+  if (subpaden.length) kinderen.push({ soort: 'pad', naam: vexel.t('Stralen ({0})', w.stralen / 2), subpaden, ...vlak(kleuren.stralen) });
 
   if (w.kern !== 'geen' && w.kernMaat > 0) {
     const r = (Math.min(basis.b, basis.h) * w.kernMaat) / 200;
@@ -331,16 +404,16 @@ function maakStralen(w, basis, knip, kleuren) {
       for (let i = 0; i < lagen; i++) {
         const t = i / lagen;
         const ri = r * (1 + 1.5 * (1 - t) * (1 - t));
-        const v = cirkel(cx, cy, ri, knip, { ...vlak(kleuren.kern), dekking: 0.07 }, `Gloed ${i + 1}`);
+        const v = cirkel(cx, cy, ri, knip, { ...vlak(kleuren.kern), dekking: 0.07 }, vexel.t('Gloed {0}', i + 1));
         if (v) kern.push(v);
       }
     }
-    const hart = cirkel(cx, cy, r, knip, vlak(kleuren.kern), 'Kern');
+    const hart = cirkel(cx, cy, r, knip, vlak(kleuren.kern), vexel.t('Kern'));
     if (hart) kern.push(hart);
     if (kern.length === 1) kinderen.push(kern[0]);
-    else if (kern.length) kinderen.push({ soort: 'groep', naam: 'Kern', kinderen: kern });
+    else if (kern.length) kinderen.push({ soort: 'groep', naam: vexel.t('Kern'), kinderen: kern });
   }
-  return [{ soort: 'groep', naam: `Zonnestralen ${w.stralen}`, kinderen }];
+  return [{ soort: 'groep', naam: vexel.t('Zonnestralen {0}', w.stralen), kinderen }];
 }
 
 // ---- het venster ----------------------------------------------------------

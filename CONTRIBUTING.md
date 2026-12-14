@@ -6,7 +6,9 @@ hebt alleen Node.js 20 of nieuwer nodig: geen build, geen afhankelijkheden,
 geen sleutel.
 
 *English is fine too: write your plugin, README and pull request in English if
-that is easier for you. Names and messages shown inside Vexel should be Dutch.*
+that is easier for you. Vexel itself is English or Dutch: the texts in the code are
+Dutch, with an English translation in `vexel.vertaling()` (see docs/api.md). Stuck
+on the Dutch? Say so in the pull request and we will help.*
 
 ## Wat we aannemen
 
@@ -90,8 +92,9 @@ beheerder:
 - **Het venster.** Gebruikt het de basisstijl (`.knop`, `.veld`, `.rij`,
   `.label`, `.uitleg` en de CSS-variabelen), is het met het toetsenbord te
   bedienen, en past het in de opgegeven maat?
-- **Teksten.** Nederlandse, duidelijke teksten in het venster en in de
-  meldingen.
+- **Teksten.** Duidelijke teksten in het venster en in de meldingen, in het
+  Nederlands en in het Engels (`vexel.vertaling()`; `node tools/taal.mjs
+  plugins/<id>` laat zien wat ontbreekt).
 
 ## Na de merge
 

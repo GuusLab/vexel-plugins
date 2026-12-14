@@ -45,3 +45,14 @@ Typeschaal leest je selectie niet en bewaart alleen zijn eigen instellingen.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Type Scale makes a specimen sheet with a modular type scale from H1 to Small.
+Set the **Base size (Body)** and the **Ratio** between the steps, choose the
+**Rounding** and the **Margin**, and type your own sample text for headings and
+body text. **Suggested leading** adds a line spacing for every size. Click
+**Make Specimen** to place the sheet on the artboard, one group per step.
+
+Permission: *change the document* (`document.schrijven`), to draw the sheet.
+The plugin does not read your selection and stores only its own settings.

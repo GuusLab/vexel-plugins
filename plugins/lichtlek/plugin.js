@@ -3,6 +3,76 @@
 // Eigen werk van GuusLab, MIT-licentie.
 'use strict';
 
+// De Nederlandse tekst in de code is de sleutel; Vexel vertaalt het venster en
+// de meldingen. Wat niet in het venster komt (namen van vormen) gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    Licht: 'Light',
+    Kleur: 'Colour',
+    'Eigen kleur': 'Custom colour',
+    Plek: 'Position',
+    Sterkte: 'Strength',
+    Grootte: 'Size',
+    Gloed: 'Glow',
+    Film: 'Film',
+    'Stofjes en krasjes': 'Dust and scratches',
+    Stofjes: 'Dust',
+    Krasjes: 'Scratches',
+    'Warm oranje': 'Warm orange',
+    Rood: 'Red',
+    Roze: 'Pink',
+    Goud: 'Gold',
+    'Paars en blauw': 'Purple and blue',
+    Links: 'Left',
+    Rechts: 'Right',
+    Boven: 'Top',
+    Onder: 'Bottom',
+    Linksboven: 'Top left',
+    Rechtsboven: 'Top right',
+    Linksonder: 'Bottom left',
+    Rechtsonder: 'Bottom right',
+    'Links en rechts': 'Left and right',
+    'Ingedrukt houden: origineel': 'Press and hold: original',
+    Origineel: 'Original',
+    'Dubbelklik om terug te zetten': 'Double-click to reset',
+    'Voor/na': 'Before/After',
+    'Ingedrukt houden om het origineel te zien (of houd de toets V ingedrukt)':
+      'Press and hold to see the original (or hold down the V key)',
+    Standaard: 'Reset',
+    'Terug naar de standaardinstellingen': 'Back to the default settings',
+    'Andere variant': 'New Variation',
+    'Zelfde instellingen, ander toeval': 'Same settings, different randomness',
+    Annuleren: 'Cancel',
+    Toepassen: 'Apply',
+    Sluiten: 'Close',
+    Lichtlek: 'Light Leak',
+    'Dit is geen foto': 'This is not a photo',
+    'Je selectie bevat geen foto. Selecteer een foto (Bestand › Plaatsen) en open {0} opnieuw.':
+      'Your selection has no photo. Select a photo (File › Place) and open {0} again.',
+    'Selecteer eerst een foto': 'Select a photo first',
+    'Selecteer eerst een foto (Bestand › Plaatsen) en open {0} opnieuw.':
+      'Select a photo first (File › Place) and open {0} again.',
+    'Deze foto kan ik niet lezen': "This photo can't be read",
+    'Foto laden…': 'Loading photo…',
+    Foto: 'Photo',
+    "{0} foto's geselecteerd; je ziet de eerste, Toepassen bewerkt ze allemaal":
+      '{0} photos selected; preview shows the first, Apply edits them all',
+    'variant {0}': 'variation {0}',
+    'CMYK-foto wordt RGB': 'CMYK photo becomes RGB',
+    'dit document is alleen-lezen': 'this document is read-only',
+    'Dit document is alleen-lezen.': 'This document is read-only.',
+    'Dit document is alleen-lezen; de foto kan niet worden aangepast.': "This document is read-only; the photo can't be changed.",
+    'Bezig…': 'Working…',
+    'Bezig met foto {0} van {1}…': 'Working on photo {0} of {1}…',
+    'Bezig met de volle foto…': 'Working on the full photo…',
+    foto: 'photo',
+    "foto's": 'photos',
+    '{0} {1} bewerkt, daarna ging het mis: {2}': '{0} {1} edited, then something went wrong: {2}',
+    'Lichtlek op de foto gezet.': 'Light leak added to the photo.',
+    "Lichtlek op {0} foto's gezet.": 'Light leak added to {0} photos.',
+  },
+});
+
 // ---- algemene hulpjes -------------------------------------------------------
 
 function maak(tag, opties = {}, ...kinderen) {
@@ -19,7 +89,7 @@ function maak(tag, opties = {}, ...kinderen) {
 }
 
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
-const getal = (n, cijfers = 0) => n.toLocaleString('nl-NL', { minimumFractionDigits: cijfers, maximumFractionDigits: cijfers });
+const getal = (n, cijfers = 0) => n.toLocaleString(vexel.locale, { minimumFractionDigits: cijfers, maximumFractionDigits: cijfers });
 const metTeken = (n, cijfers = 0) => {
   if (Math.abs(n) < Math.pow(10, -cijfers) / 2) return getal(0, cijfers);
   return (n > 0 ? '+' : '−') + getal(Math.abs(n), cijfers);
@@ -113,6 +183,7 @@ async function fotoVenster(cfg) {
   const rechts = maak('div', { klasse: 'fv-rechts' });
 
   // de instellingen
+  let geladen = false; // pas als de foto er is valt er iets bij te werken
   const velden = [];
   for (const v of cfg.velden) {
     if (v.kop) {
@@ -179,7 +250,8 @@ async function fotoVenster(cfg) {
     rechts.append(rij);
   }
 
-  const samenvatting = maak('div', { klasse: 'uitleg' });
+  // hier staat de laagnaam van de foto in: die blijft zoals hij is, de rest gaat door vexel.t()
+  const samenvatting = maak('div', { klasse: 'uitleg', 'data-niet-vertalen': '' });
   const voorNa = maak('button', { type: 'button', klasse: 'knop', tekst: 'Voor/na', title: 'Ingedrukt houden om het origineel te zien (of houd de toets V ingedrukt)' });
   const standaard = maak('button', { type: 'button', klasse: 'knop', tekst: 'Standaard', title: 'Terug naar de standaardinstellingen' });
   const variant = cfg.zaad ? maak('button', { type: 'button', klasse: 'knop', tekst: 'Andere variant', title: 'Zelfde instellingen, ander toeval' }) : null;
@@ -207,7 +279,7 @@ async function fotoVenster(cfg) {
     return;
   }
 
-  samenvatting.textContent = 'Foto laden…';
+  samenvatting.textContent = vexel.t('Foto laden…');
   let klein;
   try {
     klein = await vexel.beeld(fotos[0].id, { maxZijde: 900 });
@@ -248,17 +320,19 @@ async function fotoVenster(cfg) {
 
   const samen = () => {
     const delen = [];
-    if (fotos.length > 1) delen.push(`${fotos.length} foto's geselecteerd; je ziet de eerste, Toepassen bewerkt ze allemaal`);
-    else delen.push(`${fotos[0].naam || 'Foto'} · ${getal(klein.origineel[0])} × ${getal(klein.origineel[1])} px`);
-    if (cfg.zaad) delen.push('variant ' + w.zaad);
-    if (fotos.some((f) => f.beeld && f.beeld.cmyk)) delen.push('CMYK-foto wordt RGB');
-    if (doc.alleenLezen) delen.push('dit document is alleen-lezen');
+    if (fotos.length > 1) delen.push(vexel.t("{0} foto's geselecteerd; je ziet de eerste, Toepassen bewerkt ze allemaal", fotos.length));
+    else delen.push(`${fotos[0].naam || vexel.t('Foto')} · ${getal(klein.origineel[0])} × ${getal(klein.origineel[1])} px`);
+    if (cfg.zaad) delen.push(vexel.t('variant {0}', w.zaad));
+    if (fotos.some((f) => f.beeld && f.beeld.cmyk)) delen.push(vexel.t('CMYK-foto wordt RGB'));
+    if (doc.alleenLezen) delen.push(vexel.t('dit document is alleen-lezen'));
     samenvatting.textContent = delen.join(' · ');
     samenvatting.title = samenvatting.textContent;
   };
 
   let bewaarKlok = 0;
+  geladen = true;
   function gewijzigd() {
+    if (!geladen) return;
     for (const { v, rij, zet } of velden) {
       if (zet) zet();
       if (cfg.zichtbaar) rij.hidden = !cfg.zichtbaar(w, v.sleutel || v.kop);
@@ -317,7 +391,7 @@ async function fotoVenster(cfg) {
     let klaar = 0;
     try {
       for (const foto of fotos) {
-        samenvatting.textContent = fotos.length > 1 ? `Bezig met foto ${klaar + 1} van ${fotos.length}…` : 'Bezig met de volle foto…';
+        samenvatting.textContent = fotos.length > 1 ? vexel.t('Bezig met foto {0} van {1}…', klaar + 1, fotos.length) : vexel.t('Bezig met de volle foto…');
         await verf();
         const groot = await vexel.beeld(foto.id);
         const doel = new Uint8ClampedArray(groot.pixels.length);
@@ -328,7 +402,7 @@ async function fotoVenster(cfg) {
       vexel.melding(cfg.klaarTekst(klaar), 'ok');
       vexel.sluit();
     } catch (fout) {
-      vexel.melding((klaar ? `${klaar} ${meervoud(klaar, 'foto', "foto's")} bewerkt, daarna ging het mis: ` : '') + fout.message, 'fout');
+      vexel.melding(klaar ? vexel.t('{0} {1} bewerkt, daarna ging het mis: {2}', klaar, vexel.t(meervoud(klaar, 'foto', "foto's")), fout.message) : fout.message, 'fout');
       for (const el of formulier.querySelectorAll('input, select, button')) el.disabled = false;
       toepassen.textContent = 'Toepassen';
       gewijzigd();

@@ -61,3 +61,17 @@ instellingen.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Draws a perspective grid with 1, 2 or 3 vanishing points, and places flat paths on
+a plane in that perspective.
+
+**Perspective Grid…**: choose the **Type**, set the **Horizon** and the vanishing
+points in millimetres (outside the artboard is fine) and click **Make Grid**. The
+grid goes to the back, in one group. **Plane in Perspective…**: select flat paths,
+choose a wall, floor or ceiling under **On**, set the **Depth** and click **Put in
+Perspective**. The original is kept. Convert text to paths first.
+
+Permissions: read the selection (the paths to place on the plane) and change the
+document (to draw the grid and the new paths).

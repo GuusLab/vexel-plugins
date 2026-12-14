@@ -61,3 +61,17 @@ instellingen.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Make a Venn diagram with two to four sets. Every overlap is a real separate
+shape with a blended colour, and each area can hold text.
+
+1. Choose **Plugins › Make Venn Diagram…** and type the **Sets**, one per line.
+2. Under **Text in the areas**, write one line per area, such as `1+2: Passion`.
+   Use numbers or set names with `+`, `&` or `and`; `all` (or `centre`) is the
+   area where everything overlaps. The Dutch words work too.
+3. Choose the **Colours**, **Display**, **Diameter**, **Overlap**, **Outlines**
+   and where the **Names** go, then click **Make Venn Diagram**.
+
+Permission: edit the document (`document.schrijven`), to draw the diagram.

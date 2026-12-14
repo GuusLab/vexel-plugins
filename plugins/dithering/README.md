@@ -45,3 +45,14 @@ toepassen RGB.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Dithering turns a photo into 1-bit or a small palette. Select a photo, choose a
+**Method** (error diffusion or an ordered pattern), a **Palette** (B&W, grey or
+two colours of your own) and the **Pixel size**, adjust **Brightness** and
+**Contrast**, and click **Apply**. Hold **Before/After** (or V) to see the
+original, and choose **100%** to check the pattern at actual size.
+
+Permissions: *read the selection* (`selectie.lezen`) to find the photo, *read
+images* (`beeld.lezen`) and *change images* (`beeld.schrijven`) to process it.

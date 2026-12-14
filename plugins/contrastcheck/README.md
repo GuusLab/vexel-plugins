@@ -61,3 +61,16 @@ blijft het venster open met een nieuw voorstel.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Checks whether text is readable against its background by the WCAG formula and
+suggests the closest lighter or darker colour that passes.
+
+Select two objects, the text and the background below it, and choose **Check
+Contrast…**. You see the ratio and a pass or fail for each level. Set your
+**Target**, choose under **Adjust** which of the two may change, pick a
+suggestion and click **Apply**. **Swap** exchanges foreground and background.
+
+Permissions: reading the selection (colours, opacity and font size) and
+changing the document (only to apply a colour when you click **Apply**).

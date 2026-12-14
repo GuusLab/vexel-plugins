@@ -3,6 +3,61 @@
 // Eigen werk, MIT-licentie (zie de README van deze repo).
 'use strict';
 
+// De Nederlandse tekst is de sleutel; Vexel vertaalt het venster en de meldingen.
+// Wat in het document of op het canvas komt, gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    'Lange gangen': 'Long corridors',
+    'Veel zijpaden': 'Many side paths',
+    Evenwichtig: 'Balanced',
+    Zwart: 'Black',
+    Donkerblauw: 'Dark blue',
+    Donkergroen: 'Dark green',
+    Paars: 'Purple',
+    Vorm: 'Shape',
+    Rechthoekig: 'Rectangular',
+    Rond: 'Round',
+    'Soort gangen': 'Corridor style',
+    Kolommen: 'Columns',
+    Rijen: 'Rows',
+    Ringen: 'Rings',
+    Celmaat: 'Cell size',
+    Wanddikte: 'Wall thickness',
+    Kleur: 'Colour',
+    Variant: 'Variant',
+    'Ingang en uitgang': 'Entrance and exit',
+    'Linksboven → rechtsonder': 'Top left → bottom right',
+    'Midden boven → onder': 'Top centre → bottom',
+    'Links → rechts': 'Left → right',
+    Oplossing: 'Solution',
+    Geen: 'None',
+    'Aparte groep erop': 'Separate group on top',
+    'Los exemplaar ernaast': 'Copy alongside',
+    'Stip als doel in het midden': 'Dot as goal in the centre',
+    'Ander doolhof': 'New Variant',
+    'Doolhof maken': 'Make Maze',
+    Annuleren: 'Cancel',
+    '{0} × {1} cellen, {2} × {3} mm, wanden in {4} paden; de oplossing gaat door {5} cellen.':
+      '{0} × {1} cells, {2} × {3} mm, walls in {4} paths; the solution runs through {5} cells.',
+    '{0} ringen, {1} cellen, {2} × {3} mm, wanden in {4} paden; de oplossing gaat door {5} cellen.':
+      '{0} rings, {1} cells, {2} × {3} mm, walls in {4} paths; the solution runs through {5} cells.',
+    'Let op: groter dan het tekengebied.': 'Note: larger than the artboard.',
+    'Dit document is alleen-lezen; je kunt hier niets aan toevoegen.': 'This document is read-only; you cannot add anything to it.',
+    'Dit doolhof is te groot om in één keer te maken. Kies minder cellen.': 'This maze is too large to make at once. Choose fewer cells.',
+    Wanden: 'Walls',
+    Route: 'Route',
+    Doel: 'Goal',
+    'Doolhof {0} × {1}': 'Maze {0} × {1}',
+    'Rond doolhof, {0} ringen': 'Round maze, {0} rings',
+    '{0}, oplossing': '{0}, solution',
+    '{0} gemaakt.': '{0} made.',
+    'De oplossing staat verborgen in de groep Oplossing; zet hem aan in het lagenpaneel.':
+      'The solution is hidden in the Solution group; turn it on in the Layers panel.',
+    'De oplossing staat rechts naast het tekengebied.': 'The solution is to the right of the artboard.',
+    'Het doolhof kon niet worden gemaakt.': 'The maze could not be made.',
+  },
+});
+
 const STANDAARD = {
   vorm: 'recht', algoritme: 'gangen', kolommen: 20, rijen: 20, ringen: 10, celmaat: 8,
   wand: 1.5, kleur: 'zwart', openingen: 'hoeken', oplossing: 'groep', doel: true, zaad: 1,
@@ -534,7 +589,7 @@ const leesGetal = (veld, terugval) => {
   return Number.isFinite(n) ? n : terugval;
 };
 const css = (naam, terugval) => getComputedStyle(document.documentElement).getPropertyValue(naam).trim() || terugval;
-const getal = (n, cijfers = 1) => n.toLocaleString('nl-NL', { maximumFractionDigits: cijfers });
+const getal = (n, cijfers = 1) => n.toLocaleString(vexel.locale, { maximumFractionDigits: cijfers });
 
 const getalVeld = (waarde, min, max, stap) =>
   maak('input', { klasse: 'veld', type: 'number', min, max, step: stap, value: waarde, stijl: { width: '100%' } });
@@ -727,19 +782,22 @@ async function toonVenster() {
       vulling: null, lijn: oplosKleur, lijndikte: r3(vexel.mm(w.celmaat) * 0.22),
       lijneinde: 'round', lijnhoek: 'round',
     };
-    const naam = recht ? `Doolhof ${w.kolommen} × ${w.rijen}` : `Rond doolhof, ${w.ringen} ringen`;
+    const naam = recht ? vexel.t('Doolhof {0} × {1}', w.kolommen, w.rijen) : vexel.t('Rond doolhof, {0} ringen', w.ringen);
     const exemplaar = (x, y, metOplossing) => {
-      const kinderen = [inPaden(verschuif(d.subpaden, x, y), wandStijl, 'Wanden')];
+      const kinderen = [inPaden(verschuif(d.subpaden, x, y), wandStijl, vexel.t('Wanden'))];
       if (d.doel) {
-        kinderen.push({ soort: 'ellips', naam: 'Doel', cx: r3(x), cy: r3(y), rx: r3(d.doel.r), ry: r3(d.doel.r), vulling: wandKleur, lijn: null });
+        kinderen.push({ soort: 'ellips', naam: vexel.t('Doel'), cx: r3(x), cy: r3(y), rx: r3(d.doel.r), ry: r3(d.doel.r), vulling: wandKleur, lijn: null });
       }
       // als groep op het doolhof: verborgen, aan te zetten in het lagenpaneel (voor het antwoordblad)
-      if (metOplossing) kinderen.push({ soort: 'groep', naam: 'Oplossing', zichtbaar: w.oplossing !== 'groep', kinderen: [inPaden(verschuif(d.oplossing, x, y), oplosStijl, 'Route')] });
+      if (metOplossing) {
+        const route = inPaden(verschuif(d.oplossing, x, y), oplosStijl, vexel.t('Route'));
+        kinderen.push({ soort: 'groep', naam: vexel.t('Oplossing'), zichtbaar: w.oplossing !== 'groep', kinderen: [route] });
+      }
       return kinderen;
     };
     const vormen = [{ soort: 'groep', naam, kinderen: exemplaar(dx, dy, w.oplossing === 'groep') }];
     if (w.oplossing === 'ernaast') {
-      vormen.push({ soort: 'groep', naam: `${naam}, oplossing`, kinderen: exemplaar(dx + tg.b + vexel.mm(20), dy, true) });
+      vormen.push({ soort: 'groep', naam: vexel.t('{0}, oplossing', naam), kinderen: exemplaar(dx + tg.b + vexel.mm(20), dy, true) });
     }
 
     maakKnop.disabled = true;

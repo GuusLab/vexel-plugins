@@ -2,6 +2,71 @@
 // Eigen werk van GuusLab, MIT-licentie.
 'use strict';
 
+// De Nederlandse tekst in de code is de sleutel; Vexel vertaalt het venster en de
+// meldingen. Wat in het document of op een canvas komt, gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    Zonsondergang: 'Sunset',
+    Oceaan: 'Ocean',
+    Pauw: 'Peacock',
+    Regenboog: 'Rainbow',
+    'Goud en brons': 'Gold and bronze',
+    Inkt: 'Ink',
+    'Roze en mint': 'Pink and mint',
+    Bloem: 'Flower',
+    Kant: 'Lace',
+    Wervel: 'Swirl',
+    Kompasroos: 'Compass rose',
+    Schelp: 'Shell',
+    'Fijn weefsel': 'Fine weave',
+    'Eigen instelling': 'Custom',
+    'Wiel binnen de ring': 'Wheel inside the ring',
+    'Wiel buiten de ring': 'Wheel outside the ring',
+    Lijnen: 'Lines',
+    'Doorzichtige vlakken': 'Transparent fills',
+    'Vlakken met lijn': 'Fills with stroke',
+    'Laag {0}': 'Layer {0}',
+    'Rolcirkels ({0}-voudig)': 'Rolling circles ({0}-fold)',
+    'Midden op het tekengebied': 'Centred on the artboard',
+    'In de selectie': 'Inside the selection',
+    'Rolcirkels maken': 'Make Figure',
+    Annuleren: 'Cancel',
+    Diameter: 'Diameter',
+    Dekking: 'Opacity',
+    Lijndikte: 'Stroke width',
+    Voorinstelling: 'Preset',
+    Soort: 'Type',
+    Ring: 'Ring',
+    Wiel: 'Wheel',
+    tanden: 'teeth',
+    Pen: 'Pen',
+    Plaats: 'Position',
+    Lagen: 'Layers',
+    'Draai/laag': 'Turn/layer',
+    'Pen/laag': 'Pen/layer',
+    'Krimp/laag': 'Shrink/layer',
+    Weergave: 'Style',
+    Palet: 'Palette',
+    'Er is niets geselecteerd. Selecteer een vorm, of kies "Midden op het tekengebied" bij Plaats.':
+    'Nothing is selected. Select a shape, or choose "Centred on the artboard" under Position.',
+    'De selectie is te klein.': 'The selection is too small.',
+    'Bij een wiel binnen de ring moet het wiel minder tanden hebben dan de ring. Maak het wiel kleiner of kies "Wiel buiten de ring".':
+    'A wheel inside the ring needs fewer teeth than the ring. Make the wheel smaller or choose "Wheel outside the ring".',
+    'Dit patroon wordt te groot ({0} lussen, {1} omlopen per laag). Kies minder lagen, of tandaantallen met een gemeenschappelijke deler.':
+    'This pattern gets too large ({0} loops, {1} turns per layer). Choose fewer layers, or numbers of teeth with a common divisor.',
+    'Te veel punten ({0}, hooguit 50.000). Kies minder lagen of een eenvoudiger verhouding.':
+    'Too many points ({0}, at most 50,000). Choose fewer layers or a simpler ratio.',
+    'Dit document is alleen-lezen: je kunt hier niets aan toevoegen.': 'This document is read-only: you cannot add anything to it.',
+    '1 omloop': '1 turn',
+    '{0} omlopen': '{0} turns',
+    '1 laag': '1 layer',
+    '{0} lagen': '{0} layers',
+    '{0}-voudig symmetrisch, {1} per laag; {2}, Ø {3} mm, {4} punten.': '{0}-fold symmetry, {1} per layer; {2}, Ø {3} mm, {4} points.',
+    'Rolcirkels gemaakt: {0}-voudig, {1}.': 'Figure made: {0}-fold, {1}.',
+    'De figuur kon niet worden gemaakt.': 'The figure could not be made.',
+  },
+});
+
 
 // ---- venster-hulpjes -------------------------------------------------------
 
@@ -23,7 +88,7 @@ const leesGetal = (veld, terugval) => {
   return Number.isFinite(n) && String(veld.value).trim() !== '' ? n : terugval;
 };
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
-const getal = (n, cijfers = 1) => n.toLocaleString('nl-NL', { maximumFractionDigits: cijfers });
+const getal = (n, cijfers = 1) => n.toLocaleString(vexel.locale, { maximumFractionDigits: cijfers });
 
 function getalVeld(waarde, min, max, stap, naam) {
   const veld = maak('input', { klasse: 'veld', type: 'number', value: waarde, min, max, step: stap, inputmode: 'decimal' });
@@ -294,13 +359,13 @@ function maakSpiro(w, midden, straal, cmyk) {
       }));
     const t = w.lagen > 1 ? i / (w.lagen - 1) : 0;
     const kleur = alsKleur(kleurOpVerloop(palet, t), cmyk);
-    const vorm = { soort: 'pad', naam: `Laag ${i + 1}`, subpaden: [{ gesloten: true, punten }], vulregel: 'evenodd' };
+    const vorm = { soort: 'pad', naam: vexel.t('Laag {0}', i + 1), subpaden: [{ gesloten: true, punten }], vulregel: 'evenodd' };
     if (w.weergave === 'lijnen') Object.assign(vorm, { vulling: null, lijn: kleur, lijndikte: w.dikte, lijnhoek: 'round' });
     else if (w.weergave === 'vlakken') Object.assign(vorm, { vulling: kleur, lijn: null, lijndikte: 0, dekking: w.dekking / 100 });
     else Object.assign(vorm, { vulling: kleur, lijn: kleur, lijndikte: w.dikte, lijnhoek: 'round', dekking: w.dekking / 100 });
     return vorm;
   });
-  return { vormen: [{ soort: 'groep', naam: `Rolcirkels (${kenm.lussen}-voudig)`, kinderen }], kenm };
+  return { vormen: [{ soort: 'groep', naam: vexel.t('Rolcirkels ({0}-voudig)', kenm.lussen), kinderen }], kenm };
 }
 
 // ---- het venster ----------------------------------------------------------

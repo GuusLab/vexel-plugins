@@ -2,6 +2,65 @@
 // Eigen werk, MIT-licentie (zie de README van deze repo).
 'use strict';
 
+// De Nederlandse tekst in de code is de sleutel; Vexel vertaalt het venster en
+// de meldingen. Wat daarbuiten komt (namen en teksten in het document) gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    Annuleren: 'Cancel',
+    'Nederlands (eigen zinnen)': 'Dutch (original sentences)',
+    'Latijn (lorem ipsum)': 'Latin (lorem ipsum)',
+    'alinea’s': 'paragraphs',
+    zinnen: 'sentences',
+    woorden: 'words',
+    'tot het vol is': 'until full',
+    'Met kop': 'With heading',
+    Auto: 'Auto',
+    'In de selectie': 'In the selection',
+    'In de selectie (niets geselecteerd)': 'In the selection (nothing selected)',
+    'Midden op het tekengebied': 'Centred on the artboard',
+    Links: 'Left',
+    Gecentreerd: 'Centred',
+    Rechts: 'Right',
+    'Elke regel apart': 'Separate lines',
+    'Variëren': 'Vary',
+    'Andere zinnen: kies een nieuw zaadje': 'Different sentences: pick a new seed',
+    Plaatsen: 'Place',
+    'Regelafstand automatisch: 1,4 × de lettergrootte': 'Automatic leading: 1.4 × the font size',
+    Tekst: 'Text',
+    Zaadje: 'Seed',
+    Aantal: 'Amount',
+    Eenheid: 'Unit',
+    Grootte: 'Size',
+    Regelafstand: 'Leading',
+    Breedte: 'Width',
+    Uitlijning: 'Alignment',
+    Plaats: 'Position',
+    Marge: 'Margin',
+    'Ruimte tussen de rand van de selectie en de tekst': 'Space between the edge of the selection and the text',
+    'Ruimte boven en onder (telt bij ‘tot het vol is’)': 'Space above and below (used with ‘until full’)',
+    '{0} alinea': '{0} paragraph',
+    '{0} alinea’s': '{0} paragraphs',
+    '1 woorden': '1 word',
+    '{0} woorden': '{0} words',
+    '1 regels': '1 line',
+    '{0} regels': '{0} lines',
+    'Dit document is alleen-lezen; je kunt hier niets plaatsen.': 'This document is read-only; you cannot place anything here.',
+    'Te hoog voor de {0} mm ruimte: kies minder tekst of ‘tot het vol is’.':
+      'Too tall for the {0} mm available: choose less text or ‘until full’.',
+    'Dit document is alleen-lezen; open een kopie om tekst te plaatsen.': 'This document is read-only; open a copy to place text.',
+    'De tekst kon niet worden geplaatst.': 'The text could not be placed.',
+    'Blindtekst geplaatst: 1 woorden.': 'Placeholder text placed: 1 word.',
+    'Blindtekst geplaatst: {0} woorden.': 'Placeholder text placed: {0} words.',
+    'Blindtekst geplaatst: {0} woorden, maar hij loopt buiten de ruimte.':
+      'Placeholder text placed: {0} words, but it runs outside the space.',
+    Blindtekst: 'Placeholder text',
+    'Blindtekst (lorem ipsum)': 'Placeholder text (lorem ipsum)',
+    Kop: 'Heading',
+    'Alinea {0}': 'Paragraph {0}',
+    'Regel {0}': 'Line {0}',
+  },
+});
+
 // ---- hulpjes voor het venster ----------------------------------------------
 
 function maak(tag, opties = {}, ...kinderen) {
@@ -56,7 +115,7 @@ const leesGetal = (veld, terugval) => {
 };
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
 const css = (naam, terugval) => getComputedStyle(document.documentElement).getPropertyValue(naam).trim() || terugval;
-const nl = (n, cijfers = 1) => n.toLocaleString('nl-NL', { maximumFractionDigits: cijfers });
+const nl = (n, cijfers = 1) => n.toLocaleString(vexel.locale, { maximumFractionDigits: cijfers });
 const naarMm = (pt) => pt / vexel.mm(1);
 
 /** Canvas op de juiste pixeldichtheid; geeft { g, b, h } terug. */
@@ -567,11 +626,11 @@ async function toonVenster() {
     const basis = { soort: 'tekst', x: ax, uitlijning: w.uitlijning, vulling: zwart, lijn: null };
     let nummer = 0;
     const kinderen = zet.blokken.map((blok) => {
-      const naam = blok.soort === 'kop' ? 'Kop' : `Alinea ${++nummer}`;
+      const naam = blok.soort === 'kop' ? vexel.t('Kop') : vexel.t('Alinea {0}', ++nummer);
       const stijl = { grootte: blok.grootte, gewicht: blok.soort === 'kop' ? 700 : 400 };
       if (w.losseRegels) {
         const regels = blok.regels.map((r, i) => (r ? {
-          ...basis, ...stijl, naam: `Regel ${i + 1}`, y: p.y + blok.basis + i * blok.regelafstand, inhoud: r,
+          ...basis, ...stijl, naam: vexel.t('Regel {0}', i + 1), y: p.y + blok.basis + i * blok.regelafstand, inhoud: r,
         } : null)).filter(Boolean);
         return regels.length === 1 ? { ...regels[0], naam } : { soort: 'groep', naam, kinderen: regels };
       }
@@ -580,7 +639,7 @@ async function toonVenster() {
     return [{ soort: 'groep', naam: tekstNaam(w), kinderen }];
   }
 
-  const tekstNaam = (w) => (w.taal === 'lorem' ? 'Blindtekst (lorem ipsum)' : 'Blindtekst');
+  const tekstNaam = (w) => vexel.t(w.taal === 'lorem' ? 'Blindtekst (lorem ipsum)' : 'Blindtekst');
 
   formulier.addEventListener('input', teken);
   formulier.addEventListener('change', teken);

@@ -60,3 +60,15 @@ Doolhof leest je selectie niet en bewaart alleen zijn eigen instellingen.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+**Maze** makes a rectangular or round maze for puzzle books and worksheets. Choose
+**Plugins › Make Maze…**, pick the **Shape** and the **Corridor style**, set the
+**Cell size** and **Wall thickness** and click **Make Maze**. With **Solution** you
+get the route as a hidden group on top (turn it on in the Layers panel) or as a
+separate copy next to the artboard. **New Variant** draws another maze; the same
+**Variant** number with the same settings always gives the same maze.
+
+Permission: **change the document** (`document.schrijven`), to draw the maze.
+Your selection is never read.

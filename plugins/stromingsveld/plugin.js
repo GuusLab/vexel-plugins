@@ -2,6 +2,69 @@
 // Eigen werk van GuusLab, MIT-licentie.
 'use strict';
 
+// De Nederlandse tekst in de code is de sleutel; Vexel vertaalt het venster en
+// de meldingen. Wat niet in het venster komt (namen van vormen) gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    Vullen: 'Fill',
+    'Tekengebied met afloop': 'Artboard with bleed',
+    Tekengebied: 'Artboard',
+    'Selectie (het kader)': 'Selection (its bounds)',
+    Weergave: 'Style',
+    'Taps (beide uiteinden)': 'Tapered (both ends)',
+    Penseelstreek: 'Brush stroke',
+    Lijnen: 'Lines',
+    Afstand: 'Spacing',
+    Dikte: 'Thickness',
+    'Max. lengte': 'Max. length',
+    'Min. lengte': 'Min. length',
+    Golfmaat: 'Wave size',
+    Kronkel: 'Curl',
+    Richting: 'Direction',
+    Stroming: 'Flow',
+    Rustig: 'Calm',
+    Natuurlijk: 'Natural',
+    Onrustig: 'Turbulent',
+    Palet: 'Palette',
+    Gloed: 'Glow',
+    Oceaan: 'Ocean',
+    'Inkt op papier': 'Ink on paper',
+    Bos: 'Forest',
+    Pastel: 'Pastel',
+    Neon: 'Neon',
+    'Zwart-wit': 'Black and white',
+    Kleuren: 'Colours',
+    'Per lijn, in vlakken': 'Per line, in areas',
+    'Wisselend langs de lijn': 'Changing along the line',
+    'Willekeurig per lijn': 'Random per line',
+    Zaadje: 'Seed',
+    Anders: 'Shuffle',
+    'Een ander zaadje: hetzelfde soort veld, andere lijnen': 'Another seed: the same kind of field, different lines',
+    Achtergrondvlak: 'Background',
+    'Achteraan in de laag': 'Send to back of layer',
+    'Stromingsveld maken': 'Make Flow Field',
+    Annuleren: 'Cancel',
+    'Er is niets geselecteerd. Selecteer een vorm, of kies "Tekengebied" bij Vullen.':
+      'Nothing is selected. Select a shape, or choose "Artboard" under Fill.',
+    'De selectie is te klein om te vullen.': 'The selection is too small to fill.',
+    'De afstand is te klein voor dit gebied. Kies een afstand van minstens {0} mm.':
+      'The spacing is too small for this area. Choose a spacing of at least {0} mm.',
+    'Er past geen enkele lijn. Kies een kleinere minimale lengte of afstand.':
+      'Not a single line fits. Choose a smaller minimum length or spacing.',
+    'Te veel punten ({0}, hooguit 50.000). Kies een grotere afstand of een grotere golfmaat.':
+      'Too many points ({0}, 50,000 at most). Choose a larger spacing or a larger wave size.',
+    'Dit document is alleen-lezen: je kunt hier niets aan toevoegen.':
+      "This document is read-only: you can't add anything to it.",
+    '{0} lijnen op {1} mm afstand, in {2} kleuren ({3} punten, {4} × {5} mm).':
+      '{0} lines, {1} mm apart, in {2} colours ({3} points, {4} × {5} mm).',
+    'Stromingsveld gemaakt: {0} lijnen.': 'Flow field made: {0} lines.',
+    'Het stromingsveld kon niet worden gemaakt.': 'The flow field could not be made.',
+    Stromingsveld: 'Flow field',
+    Achtergrond: 'Background',
+    'Kleur {0}': 'Colour {0}',
+  },
+});
+
 // ---- venster-hulpjes -------------------------------------------------------
 
 function maak(tag, opties = {}, ...kinderen) {
@@ -22,7 +85,7 @@ const leesGetal = (veld, terugval) => {
   return Number.isFinite(n) && String(veld.value).trim() !== '' ? n : terugval;
 };
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
-const getal = (n, cijfers = 1) => n.toLocaleString('nl-NL', { maximumFractionDigits: cijfers });
+const getal = (n, cijfers = 1) => n.toLocaleString(vexel.locale, { maximumFractionDigits: cijfers });
 
 function getalVeld(waarde, min, max, stap, naam) {
   const veld = maak('input', { klasse: 'veld', type: 'number', value: waarde, min, max, step: stap, inputmode: 'decimal' });
@@ -495,14 +558,14 @@ function maakVeld(w, vak, cmyk) {
   }
   const kinderen = [];
   if (w.achtergrond) {
-    kinderen.push({ soort: 'rechthoek', naam: 'Achtergrond', x: rond(vak.x), y: rond(vak.y), b: rond(vak.b), h: rond(vak.h),
+    kinderen.push({ soort: 'rechthoek', naam: vexel.t('Achtergrond'), x: rond(vak.x), y: rond(vak.y), b: rond(vak.b), h: rond(vak.h),
       vulling: alsKleur(palet.achtergrond, cmyk), lijn: null, lijndikte: 0 });
   }
   const lijnenGroep = [];
   perKleur.forEach((subpaden, k) => {
     for (let i = 0; i < subpaden.length; i += GRENS.subpaden) {
       const deel = subpaden.slice(i, i + GRENS.subpaden);
-      const naam = `Kleur ${k + 1}` + (subpaden.length > GRENS.subpaden ? ` (${i / GRENS.subpaden + 1})` : '');
+      const naam = vexel.t('Kleur {0}', k + 1) + (subpaden.length > GRENS.subpaden ? ` (${i / GRENS.subpaden + 1})` : '');
       const kleur = alsKleur(kleuren[k], cmyk);
       if (w.weergave === 'lijnen') {
         lijnenGroep.push({ soort: 'pad', naam, subpaden: deel, vulling: null, lijn: kleur,
@@ -512,8 +575,8 @@ function maakVeld(w, vak, cmyk) {
       }
     }
   });
-  kinderen.push({ soort: 'groep', naam: 'Lijnen', kinderen: lijnenGroep });
-  return { vormen: [{ soort: 'groep', naam: 'Stromingsveld', kinderen }], lijnen: lijnen.length, stukken: stukken.length };
+  kinderen.push({ soort: 'groep', naam: vexel.t('Lijnen'), kinderen: lijnenGroep });
+  return { vormen: [{ soort: 'groep', naam: vexel.t('Stromingsveld'), kinderen }], lijnen: lijnen.length, stukken: stukken.length };
 }
 
 // ---- het venster ----------------------------------------------------------

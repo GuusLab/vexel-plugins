@@ -63,3 +63,16 @@ instellingen.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+**Photo to Halftone** turns a photo into a true vector halftone of dots, squares,
+diamonds or lines. Select a photo, choose **Plugins › Photo to Halftone…**, pick
+**One colour** or **CMYK (4 layers)**, set the **Dot**, the **Screen**
+size and the **Screen angle**, and click **Make Halftone**. Hold **Before/After**
+(or press O) to compare with the photo; **Magnifier** (L) shows the dots up close.
+The result is one group exactly over the photo; the photo itself does not change.
+
+Permissions: **read the selection** (`selectie.lezen`) to find the photo, **read
+photos** (`beeld.lezen`) to read its pixels, and **change the document**
+(`document.schrijven`) to draw the halftone.

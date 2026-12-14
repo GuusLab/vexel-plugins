@@ -61,3 +61,18 @@ Spelmateriaal leest je selectie niet.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Make your own game pieces to print: dice, playing cards and a game board.
+There are three commands under **Plugins › Game Pieces**.
+
+- **Dice…**: choose a foldable **Net** or **Separate faces**, the **Side** (mm),
+  **Pips** and **Colour**, then click **Make Dice**. *Cut and crease as spot
+  colours* names the lines *Cut line* and *Crease line*, set to overprint.
+- **Playing Cards…**: choose the **Size**, the **Cards** (one suit, all 52 or a
+  blank layout) and the **Face cards** (J, Q, K or B, V, H), then **Make Cards**.
+- **Game Board…**: choose the number of **Spaces**, the **Layout** and the
+  **Star spaces**, then click **Make Game Board**.
+
+Permission: edit the document (`document.schrijven`), to draw the pieces.

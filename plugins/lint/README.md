@@ -56,3 +56,14 @@ instellingen.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Ribbons and Banners makes ribbons with folded ends, curved ribbons, corner
+ribbons, pennants and tags, with your text on them. Click a shape under the
+preview, set its size, **Ends** and colours, type your **Text** (it shrinks to
+fit) and click **Make Ribbon**. A corner ribbon goes across a corner of the
+artboard or of the selected shape.
+
+Permissions: *read the selection* (`selectie.lezen`), only to find the corner
+for a corner ribbon, and *change the document* (`document.schrijven`) to draw.

@@ -4,6 +4,115 @@
 // Eigen werk, MIT-licentie (zie de README van deze repo).
 'use strict';
 
+// Plugin-API 1.3: de Nederlandse tekst in de code is de sleutel. Vexel vertaalt het venster en
+// de meldingen zelf; wat in de tekening komt (namen, tekst op een canvas) gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    'Wit met zwarte ogen': 'White with black pips',
+    'Ivoor met rode één': 'Ivory with red one',
+    'Rood met witte ogen': 'Red with white pips',
+    'Zwart met witte ogen': 'Black with white pips',
+    'Blauw met witte ogen': 'Blue with white pips',
+    Vlak: 'Face',
+    'Vlak {0}': 'Face {0}',
+    Cijfer: 'Digit',
+    Ogen: 'Pips',
+    Lijmranden: 'Glue flaps',
+    Vouwlijnen: 'Fold lines',
+    Snijlijn: 'Cut line',
+    Rillijn: 'Crease line',
+    'Bouwplaat dobbelsteen': 'Dice net',
+    Dobbelsteen: 'Dice',
+    'Dobbelsteen {0}': 'Dice {0}',
+    'Groot 70 × 120 mm': 'Large 70 × 120 mm',
+    'Eigen maat': 'Custom size',
+    Schoppen: 'Spades',
+    Harten: 'Hearts',
+    Ruiten: 'Diamonds',
+    Klaveren: 'Clubs',
+    Kaart: 'Card',
+    'Veilige zone': 'Safe zone',
+    Hoekvakken: 'Corner areas',
+    'Lege kaart': 'Blank card',
+    Rang: 'Rank',
+    Kader: 'Frame',
+    Letter: 'Letter',
+    Hoekindex: 'Corner index',
+    Symbolen: 'Symbols',
+    Speelkaarten: 'Playing cards',
+    'Speelkaarten, vel {0}': 'Playing cards, sheet {0}',
+    'Vak {0}': 'Space {0}',
+    Bord: 'Board',
+    Vakken: 'Spaces',
+    Bonusvakken: 'Star spaces',
+    Nummers: 'Numbers',
+    'Speelbord {0} vakken': 'Game board, {0} spaces',
+    Annuleren: 'Cancel',
+    'Andere variant': 'Another Variant',
+    'Dat worden {0} vormen; hooguit 5000 in één keer. Kies minder.': 'That makes {0} shapes; the limit is 5,000 at once. Choose fewer.',
+    'Dat worden {0} punten; hooguit 50 000 in één keer. Kies minder.': 'That makes {0} points; the limit is 50,000 at once. Choose fewer.',
+    'Dit document is alleen-lezen; je kunt hier niets aan toevoegen.': 'This document is read-only, so nothing can be added.',
+    'Dat lukte niet.': 'That did not work.',
+    'Dobbelsteen maken': 'Make Dice',
+    'Bouwplaat (kubus om te vouwen)': 'Net (folds into a cube)',
+    'Losse vlakken 1–6': 'Separate faces 1–6',
+    'Ronde ogen': 'Round pips',
+    'Vierkante ogen': 'Square pips',
+    Cijfers: 'Digits',
+    'Snij- en rillijn als steunkleur': 'Cut and crease as spot colours',
+    Hoeken: 'Corners',
+    Vorm: 'Shape',
+    Zijde: 'Side',
+    Kleur: 'Colour',
+    'Kleur [speelkaart]': 'Suit',
+    Aantal: 'Quantity',
+    'Dat wordt {0} × {1} mm en past niet op het tekengebied. Kies een kleinere zijde.':
+      'That comes to {0} × {1} mm and does not fit on the artboard. Choose a smaller side.',
+    '{0} {1} van {2} × {3} mm: een kubus van {4} mm met 7 lijmranden; overstaande vlakken samen 7.':
+      '{0} {1} of {2} × {3} mm: a {4} mm cube with 7 glue flaps; opposite faces add up to 7.',
+    bouwplaat: 'net',
+    bouwplaten: 'nets',
+    '{0} {1} van zes vlakken van {2} mm.': '{0} {1} of six {2} mm faces.',
+    set: 'set',
+    sets: 'sets',
+    'Er past er maar één op het tekengebied.': 'Only one fits on the artboard.',
+    'Er passen er {0} op het tekengebied.': '{0} fit on the artboard.',
+    'Bouwplaat gemaakt: snijden over de doorgetrokken lijn, vouwen over de stippellijnen.': 'Net made: cut along the solid line, fold along the dashed lines.',
+    'Dobbelsteenvlakken gemaakt.': 'Dice faces made.',
+    'Kaarten maken': 'Make Cards',
+    'Eén kleur (13 kaarten)': 'One suit (13 cards)',
+    'Alle vier kleuren (52)': 'All four suits (52)',
+    'Lege indeling': 'Blank layout',
+    'Vier kleuren': 'Four-colour deck',
+    'Ruiten blauw en klaveren groen, makkelijker te onderscheiden': 'Blue diamonds and green clubs, easier to tell apart',
+    Formaat: 'Size',
+    Breedte: 'Width',
+    Hoogte: 'Height',
+    Kaarten: 'Cards',
+    Plaatjes: 'Face cards',
+    Snijruimte: 'Cutting gap',
+    'Een kaart van {0} × {1} mm past niet op het tekengebied.': 'A {0} × {1} mm card does not fit on the artboard.',
+    '{0} {1} van {2} × {3} mm op één vel ({4} × {5}).': '{0} {1} of {2} × {3} mm on one sheet ({4} × {5}).',
+    '{0} {1} van {2} × {3} mm op {4} vellen ({5} per vel); de volgende vellen komen rechts naast het tekengebied.':
+      '{0} {1} of {2} × {3} mm on {4} sheets ({5} per sheet); further sheets go to the right of the artboard.',
+    kaart: 'card',
+    kaarten: 'cards',
+    'Speelkaarten gemaakt.': 'Playing cards made.',
+    'Speelkaarten gemaakt op {0} vellen.': 'Playing cards made on {0} sheets.',
+    'Speelbord maken': 'Make Game Board',
+    'Spiraal naar het midden': 'Spiral to the centre',
+    'Slinger (heen en weer)': 'Back and forth',
+    Indeling: 'Layout',
+    Sterrenvakken: 'Star spaces',
+    Variant: 'Variant',
+    'Een bord van {0} × {1} mm met {2} vakken, van START naar FINISH, {3} sterrenvakken.':
+      'A {0} × {1} mm board with {2} spaces, from START to FINISH, and {3} star spaces.',
+    'Let op: het is hoger dan het tekengebied.': 'Note: it is taller than the artboard.',
+    'Het is zo breed gemaakt als het tekengebied.': 'It was made as wide as the artboard.',
+    'Speelbord gemaakt. Bedenk zelf de regels voor de sterrenvakken!': 'Game board made. Make up your own rules for the star spaces!',
+  },
+});
+
 const r3 = (n) => Math.round(n * 1000) / 1000;
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
 const K = 0.5522847498;
@@ -149,7 +258,7 @@ function vlakVormen(n, x, y, z, w, kleur, metRand) {
   const kl = DOBBEL_KLEUREN[w.kleur] || DOBBEL_KLEUREN.wit;
   const kinderen = [];
   kinderen.push({
-    soort: 'pad', naam: 'Vlak', subpaden: [afgerond(x, y, z, z, metRand ? vexel.mm(w.hoek) : 0)],
+    soort: 'pad', naam: vexel.t('Vlak'), subpaden: [afgerond(x, y, z, z, metRand ? vexel.mm(w.hoek) : 0)],
     vulling: kleur(kl.vlak), lijn: metRand ? kleur(kl.rand) : null, lijndikte: 0.5,
   });
   const marge = z * 0.24;
@@ -157,7 +266,7 @@ function vlakVormen(n, x, y, z, w, kleur, metRand) {
   const ogen = [];
   if (w.ogen === 'cijfers') {
     kinderen.push({
-      soort: 'tekst', naam: 'Cijfer', inhoud: String(n), x: r3(x + z / 2), y: r3(y + z * 0.5 + z * 0.19), grootte: r3(z * 0.52), gewicht: 700,
+      soort: 'tekst', naam: vexel.t('Cijfer'), inhoud: String(n), x: r3(x + z / 2), y: r3(y + z * 0.5 + z * 0.19), grootte: r3(z * 0.52), gewicht: 700,
       uitlijning: 'midden', vulling: kleur(n === 1 && kl.een ? kl.een : kl.oog),
     });
   } else {
@@ -168,9 +277,9 @@ function vlakVormen(n, x, y, z, w, kleur, metRand) {
       if (w.ogen === 'vierkant') ogen.push(afgerond(cx - r, cy - r, 2 * r, 2 * r, r * 0.25));
       else ogen.push(cirkel(cx, cy, r));
     }
-    kinderen.push({ soort: 'pad', naam: 'Ogen', subpaden: ogen, vulling: kleur(n === 1 && kl.een ? kl.een : kl.oog), lijn: null });
+    kinderen.push({ soort: 'pad', naam: vexel.t('Ogen'), subpaden: ogen, vulling: kleur(n === 1 && kl.een ? kl.een : kl.oog), lijn: null });
   }
-  return { soort: 'groep', naam: `Vlak ${n}`, kinderen };
+  return { soort: 'groep', naam: vexel.t('Vlak {0}', n), kinderen };
 }
 
 /** Een kubus als uitslag: kruisvorm met lijmranden; overstaande vlakken samen 7. */
@@ -223,7 +332,7 @@ function bouwplaat(x, y, z, w, kleur, lijnen) {
     segmenten.set(sleutel(d, c), { a: d, b: c });
     segmenten.set(sleutel(c, a), { a: c, b: a });
   }
-  kinderen.unshift({ soort: 'pad', naam: 'Lijmranden', subpaden: lijmVormen, vulling: kleur(LICHTGRIJS), lijn: null });
+  kinderen.unshift({ soort: 'pad', naam: vexel.t('Lijmranden'), subpaden: lijmVormen, vulling: kleur(LICHTGRIJS), lijn: null });
   // vouwlijnen: gedeelde randen en de basis van de lijmranden
   const rand = [];
   for (const s of segmenten.values()) {
@@ -239,16 +348,16 @@ function bouwplaat(x, y, z, w, kleur, lijnen) {
     s = opBegin.get(`${r3(s.b[0])},${r3(s.b[1])}`);
     if (s === rand[0]) break;
   }
-  kinderen.push({ soort: 'pad', naam: 'Vouwlijnen', subpaden: vouw, vulling: null, ...lijnen.vouw });
-  kinderen.push({ soort: 'pad', naam: 'Snijlijn', subpaden: [{ gesloten: true, punten: snij }], vulling: null, ...lijnen.snij });
-  return { soort: 'groep', naam: 'Bouwplaat dobbelsteen', kinderen, breed: 3 * z + 2 * diep, hoog: 4 * z + 2 * diep };
+  kinderen.push({ soort: 'pad', naam: vexel.t('Vouwlijnen'), subpaden: vouw, vulling: null, ...lijnen.vouw });
+  kinderen.push({ soort: 'pad', naam: vexel.t('Snijlijn'), subpaden: [{ gesloten: true, punten: snij }], vulling: null, ...lijnen.snij });
+  return { soort: 'groep', naam: vexel.t('Bouwplaat dobbelsteen'), kinderen, breed: 3 * z + 2 * diep, hoog: 4 * z + 2 * diep };
 }
 
 function lijnStijlen(w, kleur) {
   if (w.steunkleur) {
     return {
-      snij: { lijn: { steunkleur: { naam: 'Snijlijn', cmyk: [0, 100, 0, 0] } }, lijndikte: 0.5, overdrukLijn: true },
-      vouw: { lijn: { steunkleur: { naam: 'Rillijn', cmyk: [100, 0, 0, 0] } }, lijndikte: 0.5, streep: [4, 2], overdrukLijn: true },
+      snij: { lijn: { steunkleur: { naam: vexel.t('Snijlijn'), cmyk: [0, 100, 0, 0] } }, lijndikte: 0.5, overdrukLijn: true },
+      vouw: { lijn: { steunkleur: { naam: vexel.t('Rillijn'), cmyk: [100, 0, 0, 0] } }, lijndikte: 0.5, streep: [4, 2], overdrukLijn: true },
     };
   }
   return { snij: { lijn: kleur(ZWART), lijndikte: 0.5 }, vouw: { lijn: kleur(GRIJS), lijndikte: 0.5, streep: [3, 2] } };
@@ -295,7 +404,7 @@ function dobbelVormen(w, tg, kleur) {
     for (let i = 0; i < 6; i++) {
       kinderen.push(vlakVormen(i + 1, sx + (i % perRij) * (z + vexel.mm(3)), sy + Math.floor(i / perRij) * (z + vexel.mm(3)), z, w, kleur, true));
     }
-    stukken.push({ soort: 'groep', naam: n > 1 ? `Dobbelsteen ${d + 1}` : 'Dobbelsteen', kinderen });
+    stukken.push({ soort: 'groep', naam: n > 1 ? vexel.t('Dobbelsteen {0}', d + 1) : vexel.t('Dobbelsteen'), kinderen });
   }
   return { vormen: stukken, past: kol * rij, maat: [setB, setH] };
 }
@@ -340,21 +449,21 @@ function kaartVormen(x, y, w, kleur, kaart) {
   const B = vexel.mm(w.b);
   const H = vexel.mm(w.h);
   const kinderen = [{
-    soort: 'pad', naam: 'Kaart', subpaden: [afgerond(x, y, B, H, vexel.mm(w.hoek))], vulling: kleur(WIT), lijn: kleur(GRIJS), lijndikte: 0.35,
+    soort: 'pad', naam: vexel.t('Kaart'), subpaden: [afgerond(x, y, B, H, vexel.mm(w.hoek))], vulling: kleur(WIT), lijn: kleur(GRIJS), lijndikte: 0.35,
   }];
   if (!kaart) {
     // alleen de indeling: hoekvakken en het middenvak als hulplijnen
     const veilig = vexel.mm(3);
     kinderen.push({
-      soort: 'pad', naam: 'Veilige zone', subpaden: [afgerond(x + veilig, y + veilig, B - 2 * veilig, H - 2 * veilig, vexel.mm(Math.max(0, w.hoek - 2)))],
+      soort: 'pad', naam: vexel.t('Veilige zone'), subpaden: [afgerond(x + veilig, y + veilig, B - 2 * veilig, H - 2 * veilig, vexel.mm(Math.max(0, w.hoek - 2)))],
       vulling: null, lijn: kleur(GRIJS), lijndikte: 0.35, streep: [2, 2],
     });
     const iB = B * 0.16;
     kinderen.push({
-      soort: 'pad', naam: 'Hoekvakken', vulling: null, lijn: kleur(GRIJS), lijndikte: 0.35, streep: [1, 1.5],
+      soort: 'pad', naam: vexel.t('Hoekvakken'), vulling: null, lijn: kleur(GRIJS), lijndikte: 0.35, streep: [1, 1.5],
       subpaden: [afgerond(x + veilig, y + veilig, iB, H * 0.2, 1), afgerond(x + B - veilig - iB, y + H - veilig - H * 0.2, iB, H * 0.2, 1)],
     });
-    return { soort: 'groep', naam: 'Lege kaart', kinderen };
+    return { soort: 'groep', naam: vexel.t('Lege kaart'), kinderen };
   }
   const { rang, kl } = kaart;
   const kleurPaar = kaartKleur(kl, w);
@@ -365,9 +474,9 @@ function kaartVormen(x, y, w, kleur, kaart) {
   const iy = y + H * 0.04 + ig * 0.92;
   const sym = ig * 0.72;
   const index = [];
-  index.push({ soort: 'tekst', naam: 'Rang', inhoud: rang, x: r3(ix), y: r3(iy), grootte: r3(rang === '10' ? ig * 0.86 : ig), gewicht: 700, uitlijning: 'midden',
+  index.push({ soort: 'tekst', naam: vexel.t('Rang'), inhoud: rang, x: r3(ix), y: r3(iy), grootte: r3(rang === '10' ? ig * 0.86 : ig), gewicht: 700, uitlijning: 'midden',
       letterafstand: rang === '10' ? -60 : 0, vulling: inkt });
-  index.push({ soort: 'tekst', naam: 'Rang', inhoud: rang, x: r3(x + B - (ix - x)), y: r3(y + H - (iy - y)), grootte: r3(rang === '10' ? ig * 0.86 : ig), gewicht: 700,
+  index.push({ soort: 'tekst', naam: vexel.t('Rang'), inhoud: rang, x: r3(x + B - (ix - x)), y: r3(y + H - (iy - y)), grootte: r3(rang === '10' ? ig * 0.86 : ig), gewicht: 700,
       uitlijning: 'midden', letterafstand: rang === '10' ? -60 : 0, vulling: inkt, draai: 180 });
   const symY = iy + ig * 0.22 + sym / 2;
   const subpaden = [...symbool(kl, ix, symY, sym), ...symbool(kl, x + B - (ix - x), y + H - (symY - y), sym, true)];
@@ -391,15 +500,15 @@ function kaartVormen(x, y, w, kleur, kaart) {
     const fy = y + H * 0.13;
     const fb = B * 0.56;
     const fh = H * 0.74;
-    kinderen.push({ soort: 'pad', naam: 'Kader', subpaden: [afgerond(fx, fy, fb, fh, vexel.mm(1.5))], vulling: kleur(kleurPaar === ZWART ? [[0, 0, 0, 6], '#f0f0f0'] : [[0, 8, 6, 0],
+    kinderen.push({ soort: 'pad', naam: vexel.t('Kader'), subpaden: [afgerond(fx, fy, fb, fh, vexel.mm(1.5))], vulling: kleur(kleurPaar === ZWART ? [[0, 0, 0, 6], '#f0f0f0'] : [[0, 8, 6, 0],
         '#fdeeee']), lijn: inkt, lijndikte: 0.6 });
-    kinderen.push({ soort: 'tekst', naam: 'Letter', inhoud: rang, x: r3(x + B / 2), y: r3(y + H / 2 - fh * 0.02), grootte: r3(fb * 0.62), gewicht: 800, uitlijning: 'midden', vulling: inkt });
+    kinderen.push({ soort: 'tekst', naam: vexel.t('Letter'), inhoud: rang, x: r3(x + B / 2), y: r3(y + H / 2 - fh * 0.02), grootte: r3(fb * 0.62), gewicht: 800, uitlijning: 'midden', vulling: inkt });
     subpaden.push(...symbool(kl, x + B / 2, y + H / 2 + fh * 0.2, fb * 0.3));
     subpaden.push(...symbool(kl, x + B / 2, fy + fh * 0.12, fb * 0.13), ...symbool(kl, x + B / 2, fy + fh * 0.88, fb * 0.13, true));
   }
-  kinderen.push({ soort: 'groep', naam: 'Hoekindex', kinderen: index });
-  kinderen.push({ soort: 'pad', naam: 'Symbolen', subpaden, vulling: inkt, lijn: null });
-  return { soort: 'groep', naam: `${KLEURNAAM[kl]} ${rang}`, kinderen };
+  kinderen.push({ soort: 'groep', naam: vexel.t('Hoekindex'), kinderen: index });
+  kinderen.push({ soort: 'pad', naam: vexel.t('Symbolen'), subpaden, vulling: inkt, lijn: null });
+  return { soort: 'groep', naam: `${vexel.t(KLEURNAAM[kl])} ${rang}`, kinderen };
 }
 
 function kaartenVormen(w, tg, kleur) {
@@ -431,7 +540,7 @@ function kaartenVormen(w, tg, kleur) {
       const dx = v * (tg.b + vexel.mm(20));
       kinderen.push(kaartVormen(x0 + dx + (i % kol) * (B + gat), y0 + Math.floor(i / kol) * (H + gat), w, kleur, kaarten[k]));
     }
-    vormen.push({ soort: 'groep', naam: vellen > 1 ? `Speelkaarten, vel ${v + 1}` : 'Speelkaarten', kinderen });
+    vormen.push({ soort: 'groep', naam: vellen > 1 ? vexel.t('Speelkaarten, vel {0}', v + 1) : vexel.t('Speelkaarten'), kinderen });
   }
   return { vormen, perVel, n: kaarten.length, vellen, kol, rij };
 }
@@ -511,7 +620,7 @@ function bordVormen(w, tg, kleur) {
     const eerste = i === 0;
     const laatste = i === cellen.length - 1;
     const kl = eerste || laatste ? [[0, 0, 0, 0], '#ffffff'] : BORD_KLEUREN[i % BORD_KLEUREN.length];
-    vakken.push({ soort: 'pad', naam: `Vak ${i + 1}`, subpaden: [afgerond(x, y, z, z, z * 0.16)], vulling: kleur(kl), lijn: tekstKleur, lijndikte: eerste || laatste ? 1.2 : 0.6 });
+    vakken.push({ soort: 'pad', naam: vexel.t('Vak {0}', i + 1), subpaden: [afgerond(x, y, z, z, z * 0.16)], vulling: kleur(kl), lijn: tekstKleur, lijndikte: eerste || laatste ? 1.2 : 0.6 });
     if (eerste || laatste) {
       const woord = eerste ? 'START' : 'FINISH';
       nummers.push({ soort: 'tekst', naam: woord, inhoud: woord, x: r3(x + z / 2), y: r3(y + z * 0.62), grootte: r3(Math.min(z * 0.22, (z * 0.86) / (woord.length * 0.68))),
@@ -522,12 +631,12 @@ function bordVormen(w, tg, kleur) {
     }
   });
   const kinderen = [
-    { soort: 'pad', naam: 'Bord', subpaden: [afgerond(x0, y0, bb, bh, rand * 0.8)], vulling: kleur([[3, 2, 12, 0], '#f6f3e2']), lijn: tekstKleur, lijndikte: 1.5 },
-    { soort: 'groep', naam: 'Vakken', kinderen: vakken },
+    { soort: 'pad', naam: vexel.t('Bord'), subpaden: [afgerond(x0, y0, bb, bh, rand * 0.8)], vulling: kleur([[3, 2, 12, 0], '#f6f3e2']), lijn: tekstKleur, lijndikte: 1.5 },
+    { soort: 'groep', naam: vexel.t('Vakken'), kinderen: vakken },
   ];
-  if (sterren.length) kinderen.push({ soort: 'pad', naam: 'Bonusvakken', subpaden: sterren, vulling: kleur([[0, 0, 0, 0], '#ffffff']), lijn: tekstKleur, lijndikte: 0.6, lijnhoek: 'round' });
-  kinderen.push({ soort: 'groep', naam: 'Nummers', kinderen: nummers });
-  return { vormen: [{ soort: 'groep', naam: `Speelbord ${w.vakken} vakken`, kinderen }], maat: [bb, bh], bonus: sterren.length };
+  if (sterren.length) kinderen.push({ soort: 'pad', naam: vexel.t('Bonusvakken'), subpaden: sterren, vulling: kleur([[0, 0, 0, 0], '#ffffff']), lijn: tekstKleur, lijndikte: 0.6, lijnhoek: 'round' });
+  kinderen.push({ soort: 'groep', naam: vexel.t('Nummers'), kinderen: nummers });
+  return { vormen: [{ soort: 'groep', naam: vexel.t('Speelbord {0} vakken', w.vakken), kinderen }], maat: [bb, bh], bonus: sterren.length };
 }
 
 // ---- voorvertoning ------------------------------------------------------------------
@@ -681,7 +790,7 @@ function vinkje(tekst, aan) {
   vak.checked = Boolean(aan);
   return { vak, el: maak('label', { stijl: { display: 'flex', alignItems: 'center', gap: '5px', whiteSpace: 'nowrap', height: '26px' } }, vak, tekst) };
 }
-const getal = (n, c = 0) => n.toLocaleString('nl-NL', { maximumFractionDigits: c });
+const getal = (n, c = 0) => n.toLocaleString(vexel.locale, { maximumFractionDigits: c });
 
 /**
  * Het gemeenschappelijke venster: velden, voorvertoning, samenvatting en de knoppen.
@@ -804,7 +913,7 @@ vexel.opCommando('dobbelsteen', () => venster({
 
 vexel.opCommando('kaarten', () => venster({
   sleutel: 'kaarten',
-  standaard: { formaat: 'poker', b: 63, h: 88, hoek: 3, inhoud: 'kleur', kleur: 'harten', plaatjes: 'bvh', vierkleuren: false, snijruimte: 4, aantalLeeg: 9 },
+  standaard: { formaat: 'poker', b: 63, h: 88, hoek: 3, inhoud: 'kleur', kleur: 'harten', plaatjes: vexel.taal === 'nl' ? 'bvh' : 'jqk', vierkleuren: false, snijruimte: 4, aantalLeeg: 9 },
   knop: 'Kaarten maken',
   velden: (w0) => {
     const v = {
@@ -821,6 +930,7 @@ vexel.opCommando('kaarten', () => venster({
     };
     v.vierkleuren.el.title = 'Ruiten blauw en klaveren groen, makkelijker te onderscheiden';
     v.kleurVak = metLabel('Kleur', v.kleur);
+    v.kleurVak.setAttribute('data-taal-context', 'speelkaart');
     v.leegVak = metLabel('Aantal', v.aantalLeeg);
     v.rijen = [
       kolommenRij('1.6fr 0.8fr 0.8fr 0.8fr', metLabel('Formaat', v.formaat), metLabel('Breedte', v.b, 'mm'), metLabel('Hoogte', v.h, 'mm'), metLabel('Hoeken', v.hoek, 'mm')),

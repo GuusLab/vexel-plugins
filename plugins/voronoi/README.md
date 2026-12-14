@@ -65,3 +65,17 @@ Voronoi-cellen bewaart alleen zijn eigen instellingen.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Fills the artboard or a shape with organic, rounded cells with a gap between them,
+from pebbles to honeycomb.
+
+Choose **Plugins › Voronoi Cells…** and pick the area under **Fill**. Set the
+**Cell size** and the **Regularity** (0 is messy, 5 to 10 is almost a honeycomb),
+the **Gap** and the **Rounding**. **Smaller** makes cells shrink towards one side,
+the centre or the edge. Pick a **Palette**, click **Shuffle** for another
+variation, then **Make Cells**. Each colour becomes one path.
+
+Permissions: read the selection (to fill its frame or shape) and change the
+document (to draw the cells).

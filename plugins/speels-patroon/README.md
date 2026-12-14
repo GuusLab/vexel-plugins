@@ -44,3 +44,16 @@ Speels patroon leest je selectie niet en bewaart alleen zijn eigen instellingen.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Fills the artboard with a playful eighties-style pattern of squiggles, triangles,
+dots and zigzags that never touch each other.
+
+Choose **Plugins › Make Pattern…**, click the **Motifs** you want, and set their
+**Size** and **Density**. **Clear centre** leaves room for a title. Pick a
+**Palette** or change the colours yourself; turn off **Fill background** for the
+motifs only. Click **New Pattern** until you like it, then **Make Pattern**. It
+runs into the bleed and goes behind your artwork.
+
+Permission: change the document (to draw the pattern). Your selection is not read.

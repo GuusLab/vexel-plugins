@@ -61,3 +61,16 @@ Doosontwerp leest je selectie niet en bewaart alleen zijn eigen instellingen.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Draws the dieline of a folding carton with tuck flaps, with cut and crease
+lines in separate groups and colours.
+
+Choose **Plugins › Box Design…**, enter the **Inside dimensions**, the board
+**Thickness** and the flaps, and pick a **Closure**: straight tuck (lid and
+bottom hinge on the back) or reverse tuck. **Named panels** adds light guide
+areas with the name and size of each wall; delete that group before you supply
+the dieline. Click **Make Dieline**: it is placed in the centre of the artboard.
+
+Permission: change the document (to draw the dieline). Your selection is not read.

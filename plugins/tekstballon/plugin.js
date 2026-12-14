@@ -2,6 +2,66 @@
 // Eigen werk van GuusLab, MIT-licentie.
 'use strict';
 
+// De Nederlandse tekst is de sleutel; Vexel vertaalt het venster en de meldingen.
+// Wat in het document of op het canvas komt, gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    'Spraak (ovaal)': 'Speech (oval)',
+    'Gedachte (wolkje met bolletjes)': 'Thought (cloud with small bubbles)',
+    'Schreeuw (gekarteld)': 'Shout (jagged)',
+    'Fluister (stippellijn)': 'Whisper (dotted line)',
+    'Rechthoekig met afgeronde hoeken': 'Rectangular with rounded corners',
+    Ballon: 'Bubble',
+    Maat: 'Size',
+    'Passend om de tekst': 'Fit to text',
+    'Vaste maat': 'Fixed size',
+    'Om de selectie heen': 'Around the selection',
+    'Om de selectie heen (niets geselecteerd)': 'Around the selection (nothing selected)',
+    'Breedte × hoogte': 'Width × height',
+    Hoeken: 'Corners',
+    Variant: 'Variant',
+    'Andere vorm': 'New Shape',
+    'Variant (zaadje)': 'Variant (seed)',
+    Staart: 'Tail',
+    Richting: 'Direction',
+    'Lengte · breedte': 'Length · width',
+    Kromming: 'Curve',
+    'Tekst en kleur': 'Text and colour',
+    Tekst: 'Text',
+    Grootte: 'Size',
+    'Vulling · lijn': 'Fill · stroke',
+    Vulling: 'Fill',
+    geen: 'none',
+    Lijnkleur: 'Stroke colour',
+    Tekstkleur: 'Text colour',
+    Normaal: 'Regular',
+    Halfvet: 'Semibold',
+    Vet: 'Bold',
+    'Ballon maken': 'Make Bubble',
+    Annuleren: 'Cancel',
+    'Spraakballon van {0} × {1} mm, {2}.': 'Speech bubble, {0} × {1} mm, {2}.',
+    'Gedachteballon van {0} × {1} mm, {2}.': 'Thought bubble, {0} × {1} mm, {2}.',
+    'Schreeuwballon van {0} × {1} mm, {2}.': 'Shout bubble, {0} × {1} mm, {2}.',
+    'Fluisterballon van {0} × {1} mm, {2}.': 'Whisper bubble, {0} × {1} mm, {2}.',
+    'Rechthoekige ballon van {0} × {1} mm, {2}.': 'Rectangular bubble, {0} × {1} mm, {2}.',
+    'om de selectie': 'around the selection',
+    'midden op het tekengebied': 'centred on the artboard',
+    'Selecteer eerst iets om de ballon omheen te zetten, of kies een andere maat.':
+      'Select something to put the bubble around first, or choose another size.',
+    'Typ een tekst, of kies een vaste maat voor een lege ballon.': 'Type some text, or choose a fixed size for an empty bubble.',
+    'Dit document is alleen-lezen: maak een kopie om hierin te tekenen.': 'This document is read-only: make a copy to draw in it.',
+    'Dat is te veel in één keer ({0} vormen, {1} punten). Kies minder of grotere elementen.':
+      'That is too much at once ({0} shapes, {1} points). Choose fewer or larger elements.',
+    'Dat lukte niet. Probeer het nog eens.': 'That did not work. Please try again.',
+    'Tekstballon gemaakt.': 'Speech bubble made.',
+    'Tekstballon gemaakt, achteraan in de laag zodat je selectie zichtbaar blijft.':
+      'Speech bubble made, at the back of the layer so your selection stays visible.',
+    Tekstballon: 'Speech bubble',
+    'Tekstballon · {0}': 'Speech bubble · {0}',
+    'Wat een goed idee!': 'What a great idea!',
+  },
+});
+
 // ---- algemene hulpjes -------------------------------------------------------
 
 function maak(tag, opties = {}, ...kinderen) {
@@ -22,7 +82,7 @@ const leesGetal = (veld, terugval) => {
   return Number.isFinite(n) ? n : terugval;
 };
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
-const getal = (n, cijfers = 1) => n.toLocaleString('nl-NL', { maximumFractionDigits: cijfers });
+const getal = (n, cijfers = 1) => n.toLocaleString(vexel.locale, { maximumFractionDigits: cijfers });
 const css = (naam, terugval) => getComputedStyle(document.documentElement).getPropertyValue(naam).trim() || terugval;
 const PT_NAAR_MM = 25.4 / 72;
 const mmVan = (pt, cijfers = 0) => getal(pt * PT_NAAR_MM, cijfers);
@@ -708,7 +768,7 @@ const SOORTEN = [
 
 const STANDAARD = {
   soort: 'spraak', maatSoort: 'tekst', b: 70, h: 40, afronding: 40,
-  tekst: 'Wat een goed idee!', grootte: 14, gewicht: 600,
+  tekst: vexel.t('Wat een goed idee!'), grootte: 14, gewicht: 600,
   richting: 120, lengte: 14, breedte: 9, kromming: 25,
   vulling: '#ffffff', lijn: '#1d1d1f', tekstKleur: '#1d1d1f', lijndikte: 0.5, zaad: 7,
 };
@@ -928,19 +988,19 @@ function bouwVormen(w, plek, cmyk, metTekst) {
   const { subpaden } = ballonVorm(w, plek.cx, plek.cy, maat.b, maat.h);
   const lijndikte = vexel.mm(w.lijndikte);
   const ballon = {
-    soort: 'pad', naam: 'Ballon', subpaden: rond(subpaden),
+    soort: 'pad', naam: vexel.t('Ballon'), subpaden: rond(subpaden),
     vulling: w.vulling === 'geen' ? null : kleurVoor(w.vulling, cmyk),
     lijn: lijndikte > 0 ? kleurVoor(w.lijn, cmyk) : null, lijndikte, lijnhoek: 'round', lijneinde: 'round',
   };
   if (w.soort === 'fluister' && lijndikte > 0) ballon.streep = [lijndikte * 0.1, lijndikte * 2.6];
   const kort = tm ? tm.regels.join(' ').slice(0, 40) : '';
-  if (!tm) return { vormen: [{ ...ballon, naam: 'Tekstballon' }], maat };
+  if (!tm) return { vormen: [{ ...ballon, naam: vexel.t('Tekstballon') }], maat };
   const midden = plek.cy - (tm.regels.length - 1) * tm.regelafstand / 2 + w.grootte * 0.35;
   const tekst = {
-    soort: 'tekst', naam: 'Tekst', x: plek.cx, y: midden, inhoud: tm.regels.join('\n'), grootte: w.grootte,
+    soort: 'tekst', naam: vexel.t('Tekst'), x: plek.cx, y: midden, inhoud: tm.regels.join('\n'), grootte: w.grootte,
     gewicht: w.gewicht, uitlijning: 'midden', regelafstand: tm.regelafstand, vulling: kleurVoor(w.tekstKleur, cmyk), lijn: null,
   };
-  return { vormen: [{ soort: 'groep', naam: `Tekstballon · ${kort}`, kinderen: [ballon, tekst] }], maat };
+  return { vormen: [{ soort: 'groep', naam: vexel.t('Tekstballon · {0}', kort), kinderen: [ballon, tekst] }], maat };
 }
 
 // ---- de plaatjes op de soortknoppen ------------------------------------------------

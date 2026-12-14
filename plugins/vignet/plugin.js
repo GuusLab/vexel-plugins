@@ -2,6 +2,67 @@
 // Eigen werk van GuusLab, MIT-licentie.
 'use strict';
 
+// De Nederlandse tekst is de sleutel; Vexel vertaalt het venster en de meldingen.
+// Wat in het document of op het canvas komt, gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    Voorvertoning: 'Preview',
+    Origineel: 'Original',
+    'Voor/na': 'Before/After',
+    'Ingedrukt houden (of de toets V) toont het origineel': 'Hold down (or press V) to show the original',
+    Passend: 'Fit',
+    Standaard: 'Reset',
+    'Alle instellingen terugzetten': 'Reset all settings',
+    Annuleren: 'Cancel',
+    Toepassen: 'Apply',
+    'Andere variant': 'New Variant',
+    'variant {0}': 'variant {0}',
+    Soort: 'Type',
+    'Donkere rand': 'Dark edge',
+    'Lichte rand': 'Light edge',
+    Sterkte: 'Strength',
+    Grootte: 'Size',
+    klein: 'small',
+    groot: 'large',
+    'Hoe groot het heldere midden is.': 'How large the clear centre is.',
+    Zachtheid: 'Softness',
+    hard: 'hard',
+    zacht: 'soft',
+    Rondheid: 'Roundness',
+    langwerpig: 'elongated',
+    rond: 'round',
+    'Bij 0 volgt de vorm de verhouding van de foto.': 'At 0 the shape follows the proportions of the photo.',
+    'Middelpunt naar het midden': 'Reset Centre Point',
+    'Donkere rand van {0} %, middelpunt in het midden.': 'Dark edge at {0}%, centre point in the middle.',
+    'Lichte rand van {0} %, middelpunt in het midden.': 'Light edge at {0}%, centre point in the middle.',
+    'Donkere rand van {0} %, middelpunt op {1} % × {2} %.': 'Dark edge at {0}%, centre point at {1}% × {2}%.',
+    'Lichte rand van {0} %, middelpunt op {1} % × {2} %.': 'Light edge at {0}%, centre point at {1}% × {2}%.',
+    'Klik in de voorvertoning om het te verplaatsen.': 'Click in the preview to move it.',
+    'Op alle {0} geselecteerde foto\'s (voorbeeld: de eerste).': 'On all {0} selected photos (preview: the first).',
+    'Een CMYK-foto wordt na toepassen RGB.': 'A CMYK photo becomes RGB when applied.',
+    'Dit document is alleen-lezen: je kunt kijken, niet toepassen.': 'This document is read-only: you can look, but not apply.',
+    'Je selectie bevat geen foto.': 'Your selection contains no photo.',
+    'Er is niets geselecteerd.': 'Nothing is selected.',
+    'Selecteer eerst een foto (Bestand › Plaatsen).': 'Select a photo first (File › Place).',
+    'Je selectie bevat vormen, maar geen foto. Klik een foto aan en open dit venster opnieuw.':
+      'Your selection contains shapes, but no photo. Click a photo and open this window again.',
+    'Klik een foto aan en open dit venster opnieuw.': 'Click a photo and open this window again.',
+    'Voorvertoning laden…': 'Loading preview…',
+    'Ware grootte laden…': 'Loading actual size…',
+    'Dit lukt niet in de voorvertoning.': 'This does not work in the preview.',
+    'De foto kon niet worden gelezen.': 'The photo could not be read.',
+    'De foto kon niet op ware grootte worden gelezen.': 'The photo could not be read at actual size.',
+    'sleep om te verschuiven': 'drag to pan',
+    'Bezig…': 'Working…',
+    'Bezig met de foto op volle resolutie…': 'Processing the photo at full resolution…',
+    'Bezig met foto {0} van {1}…': 'Processing photo {0} of {1}…',
+    'Het toepassen is niet gelukt.': 'Applying did not work.',
+    'Vignet toegepast op {0}.': 'Vignette applied to {0}.',
+    '1 foto': '1 photo',
+    '{0} foto\'s': '{0} photos',
+  },
+});
+
 // ---- Het fotovenster ---------------------------------------------------------
 // Dezelfde opbouw in alle fotobewerkers: links een grote live voorvertoning,
 // rechts de instellingen, onderin een samenvatting en Toepassen.
@@ -24,7 +85,7 @@ function el(tag, opties = {}, ...kinderen) {
 }
 
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
-const getalTekst = (n, d = 0) => Number(n).toLocaleString('nl-NL', { minimumFractionDigits: d, maximumFractionDigits: d });
+const getalTekst = (n, d = 0) => Number(n).toLocaleString(vexel.locale, { minimumFractionDigits: d, maximumFractionDigits: d });
 const pauze = () => new Promise((klaar) => requestAnimationFrame(() => setTimeout(klaar, 0)));
 const meervoud = (n, een, veel) => `${getalTekst(n)} ${n === 1 ? een : veel}`;
 
@@ -274,7 +335,7 @@ async function fotoVenster(def) {
   }
 
   function toonLeeg(kop, uitleg) {
-    leeg.replaceChildren(el('strong', { tekst: kop }), uitleg ? el('span', { klasse: 'uitleg', tekst: uitleg }) : null);
+    leeg.replaceChildren(el('strong', { tekst: kop }), uitleg ? el('span', { klasse: 'uitleg', tekst: uitleg }) : '');
     leeg.hidden = false;
   }
 

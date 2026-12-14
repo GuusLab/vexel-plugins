@@ -2,6 +2,66 @@
 // Eigen werk, MIT-licentie (zie de README van deze repo).
 'use strict';
 
+// Plugin-API 1.3: de Nederlandse tekst in de code is de sleutel. Vexel vertaalt het venster en
+// de meldingen zelf; wat in de tekening komt (namen, tekst op een canvas) gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    Annuleren: 'Cancel',
+    Fris: 'Fresh',
+    Zakelijk: 'Business',
+    Aarde: 'Earth',
+    Pastel: 'Pastel',
+    'Eén kleur': 'One colour',
+    Grijs: 'Grey',
+    'Dit lukte niet: {0}. Probeer andere invoer.': 'That did not work: {0}. Try different input.',
+    'Dit worden te veel vormen ({0}) of punten ({1}); maak het kleiner.': 'That makes too many shapes ({0}) or points ({1}); make it smaller.',
+    'Dit document is alleen-lezen: je kunt hier niets toevoegen.': 'This document is read-only, so nothing can be added.',
+    'Verkleind tot {0}% om op het tekengebied te passen.': 'Scaled down to {0}% to fit the artboard.',
+    'De tekst wordt dan erg klein.': 'The text will be very small.',
+    'Er is nog niets om te maken.': 'There is nothing to make yet.',
+    'Het kon niet worden gemaakt.': 'It could not be made.',
+    'Wat je goed kunt\nWat je graag doet\nWaar vraag naar is': 'What you are good at\nWhat you love\nWhat people need',
+    '1+2: Passie\n1+3: Beroep\n2+3: Roeping\nalle: Jouw plek': '1+2: Passion\n1+3: Profession\n2+3: Vocation\nall: Your place',
+    'Typ twee, drie of vier namen van verzamelingen, één per regel.': 'Type two, three or four set names, one per line.',
+    'Dat zijn {0} namen; een Venn-diagram heeft er hier hooguit vier.': 'That is {0} names; a Venn diagram here has at most four.',
+    Alle: 'All',
+    'Alleen {0}': '{0} only',
+    Vlakken: 'Areas',
+    Verzamelingen: 'Sets',
+    Randen: 'Outlines',
+    'Rand {0}': 'Outline {0}',
+    'Naam {0}': 'Name {0}',
+    'Tekst {0}': 'Text {0}',
+    Teksten: 'Text',
+    'Regel {0} van de teksten herken ik niet; schrijf bijvoorbeeld "1+2: tekst".': 'Line {0} of the texts is not recognised; write "1+2: text", for example.',
+    '{0} tekst past krap; maak ze korter of het diagram groter.': '{0} text is a tight fit; shorten it or make the diagram larger.',
+    '{0} teksten passen krap; maak ze korter of het diagram groter.': '{0} texts are a tight fit; shorten them or make the diagram larger.',
+    'Venn-diagram': 'Venn diagram',
+    '{0} verzamelingen, {1} vlakken, {2} mm doorsnede.': '{0} sets, {1} areas, {2} mm in diameter.',
+    '{0} verzamelingen, {1} vlakken, {2} mm lang.': '{0} sets, {1} areas, {2} mm long.',
+    'Venn-diagram maken': 'Make Venn Diagram',
+    'Venn-diagram gemaakt met {0} verzamelingen.': 'Venn diagram made with {0} sets.',
+    'Eén naam per regel (2 tot 4)': 'One name per line (2 to 4)',
+    'Teksten in de vlakken': 'Text in the areas',
+    'Per regel: 1+2: tekst (nummers of namen), of alle: tekst voor het midden.': 'Per line: 1+2: text (numbers or names), or all: text for the centre.',
+    '1+2: tekst': '1+2: text',
+    'Overlap mengen': 'Blend overlaps',
+    Doorzichtig: 'Transparent',
+    Geen: 'None',
+    'In de kleur': 'In colour',
+    Wit: 'White',
+    Buiten: 'Outside',
+    'In het vlak': 'Inside',
+    Overlap: 'Overlap',
+    Kleuren: 'Colours',
+    Weergave: 'Display',
+    Kleurkracht: 'Colour strength',
+    Doorsnede: 'Diameter',
+    Letter: 'Text size',
+    Namen: 'Names',
+  },
+});
+
 // ---- hulpjes voor het venster ----------------------------------------------
 
 function maak(tag, opties = {}, ...kinderen) {
@@ -78,7 +138,7 @@ const leesGetal = (veld, terugval) => {
 };
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
 const css = (naam, terugval) => getComputedStyle(document.documentElement).getPropertyValue(naam).trim() || terugval;
-const nl = (n, cijfers = 1) => n.toLocaleString('nl-NL', { maximumFractionDigits: cijfers });
+const nl = (n, cijfers = 1) => n.toLocaleString(vexel.locale, { maximumFractionDigits: cijfers });
 const naarMm = (pt) => pt / vexel.mm(1);
 
 /** Canvas op de juiste pixeldichtheid; geeft { g, b, h } terug. */
@@ -728,15 +788,18 @@ function leesTeksten(invoer, namen) {
     const m = regel.match(/^([^:]+):\s*(.*)$/);
     if (!m) { fouten.push(nr + 1); return; }
     const sleutel = m[1].trim().toLowerCase();
-    let M = 0;
-    if (['alle', 'midden', 'allemaal', 'alles'].includes(sleutel)) M = alle;
-    else {
-      for (const stuk of sleutel.split(/\s*(?:\+|&|,|\sen\s|∩)\s*/)) {
+    const combinatie = (scheiding) => {
+      let som = 0;
+      for (const stuk of sleutel.split(scheiding)) {
         const i = /^\d+$/.test(stuk) ? Number(stuk) - 1 : namen.findIndex((nm) => nm.toLowerCase() === stuk);
-        if (i < 0 || i >= namen.length) { M = -1; break; }
-        M |= 1 << i;
+        if (i < 0 || i >= namen.length) return -1;
+        som |= 1 << i;
       }
-    }
+      return som;
+    };
+    // de Engelse woorden werken in elke taal, maar pas als het geen naam van een verzameling is
+    let M = ['alle', 'midden', 'allemaal', 'alles'].includes(sleutel) ? alle : combinatie(/\s*(?:\+|&|,|\sen\s|∩)\s*/);
+    if (M < 0) M = ['all', 'centre', 'center', 'middle'].includes(sleutel) ? alle : combinatie(/\s*(?:\+|&|,|\s(?:en|and)\s|∩)\s*/);
     if (M <= 0) { fouten.push(nr + 1); return; }
     teksten.set(M, teksten.has(M) ? `${teksten.get(M)}\n${m[2].trim()}` : m[2].trim());
   });
@@ -746,8 +809,8 @@ function leesTeksten(invoer, namen) {
 // ---- instellingen --------------------------------------------------------------------------
 
 const STANDAARD = {
-  namen: 'Wat je goed kunt\nWat je graag doet\nWaar vraag naar is',
-  teksten: '1+2: Passie\n1+3: Beroep\n2+3: Roeping\nalle: Jouw plek',
+  namen: vexel.t('Wat je goed kunt\nWat je graag doet\nWaar vraag naar is'),
+  teksten: vexel.t('1+2: Passie\n1+3: Beroep\n2+3: Roeping\nalle: Jouw plek'),
   palet: 'fris', menging: 'mengen', kracht: 55, randen: 'geen', maat: 70, overlap: 38, grootte: 10, namenPlek: 'buiten',
 };
 
@@ -777,8 +840,8 @@ function bouw(w, doc, cmyk) {
   };
   const naamVan = (M) => {
     const leden = namen.filter((_, i) => M & (1 << i));
-    if (leden.length === n && n > 2) return 'Alle';
-    return leden.length === 1 ? `Alleen ${leden[0]}` : leden.join(' + ');
+    if (leden.length === n && n > 2) return vexel.t('Alle');
+    return leden.length === 1 ? vexel.t('Alleen {0}', leden[0]) : leden.join(' + ');
   };
 
   const kinderen = [];
@@ -788,10 +851,10 @@ function bouw(w, doc, cmyk) {
       const k = meng(M);
       vlakVormen.push({ soort: 'pad', naam: naamVan(M).slice(0, 100), subpaden, vulregel: 'evenodd', vulling: kleur(k.cmyk, k.hex, cmyk), lijn: null });
     }
-    kinderen.push({ soort: 'groep', naam: 'Vlakken', kinderen: vlakVormen });
+    kinderen.push({ soort: 'groep', naam: vexel.t('Vlakken'), kinderen: vlakVormen });
   } else {
     kinderen.push({
-      soort: 'groep', naam: 'Verzamelingen', kinderen: E.map((e, i) => ({
+      soort: 'groep', naam: vexel.t('Verzamelingen'), kinderen: E.map((e, i) => ({
         soort: 'pad', naam: namen[i].slice(0, 100), subpaden: [{ gesloten: true, punten: sluitPunten(randStuk(e, 0, TAU)) }],
         vulling: kleur(volle[i].cmyk, volle[i].hex, cmyk), dekking: Math.max(0.15, Math.min(0.9, w.kracht / 100 * 0.75)), lijn: null,
       })),
@@ -799,8 +862,8 @@ function bouw(w, doc, cmyk) {
   }
   if (w.randen !== 'geen') {
     kinderen.push({
-      soort: 'groep', naam: 'Randen', kinderen: E.map((e, i) => ({
-        soort: 'pad', naam: `Rand ${namen[i]}`.slice(0, 100), subpaden: [{ gesloten: true, punten: sluitPunten(randStuk(e, 0, TAU)) }],
+      soort: 'groep', naam: vexel.t('Randen'), kinderen: E.map((e, i) => ({
+        soort: 'pad', naam: vexel.t('Rand {0}', namen[i]).slice(0, 100), subpaden: [{ gesloten: true, punten: sluitPunten(randStuk(e, 0, TAU)) }],
         vulling: null, lijn: w.randen === 'wit' ? kleur([0, 0, 0, 0], '#ffffff', cmyk) : kleur(volle[i].cmyk, volle[i].hex, cmyk),
         lijndikte: Math.max(0.75, R * 0.012),
       })),
@@ -834,14 +897,14 @@ function bouw(w, doc, cmyk) {
     let y = plek.y - hoog / 2 + g * 0.95;
     if (naamRegels.length) {
       tekstVormen.push({
-        soort: 'tekst', naam: `Naam ${naamHier}`.slice(0, 100), x: plek.x, y, inhoud: naamRegels.join('\n'), grootte: g * 1.15, gewicht: 700,
+        soort: 'tekst', naam: vexel.t('Naam {0}', naamHier).slice(0, 100), x: plek.x, y, inhoud: naamRegels.join('\n'), grootte: g * 1.15, gewicht: 700,
         regelafstand: g * 1.15 * 1.2, uitlijning: 'midden', vulling: kleur(kleurTekst.cmyk, kleurTekst.hex, cmyk), lijn: null,
       });
       y += naamRegels.length * g * 1.15 * 1.2;
     }
     if (regels.length) {
       tekstVormen.push({
-        soort: 'tekst', naam: `Tekst ${naamVan(M)}`.slice(0, 100), x: plek.x, y, inhoud: regels.join('\n').slice(0, 10000), grootte: g,
+        soort: 'tekst', naam: vexel.t('Tekst {0}', naamVan(M)).slice(0, 100), x: plek.x, y, inhoud: regels.join('\n').slice(0, 10000), grootte: g,
         gewicht: M === (1 << n) - 1 ? 700 : 500, regelafstand: g * 1.2, uitlijning: 'midden', vulling: kleur(kleurTekst.cmyk, kleurTekst.hex, cmyk), lijn: null,
       });
     }
@@ -875,18 +938,18 @@ function bouw(w, doc, cmyk) {
       }
       const k = volle[i];
       tekstVormen.push({
-        soort: 'tekst', naam: `Naam ${namen[i]}`.slice(0, 100), x, y, inhoud: regels.join('\n'), grootte: naamGrootte,
+        soort: 'tekst', naam: vexel.t('Naam {0}', namen[i]).slice(0, 100), x, y, inhoud: regels.join('\n'), grootte: naamGrootte,
         gewicht: 700, regelafstand: naamGrootte * 1.2, uitlijning, vulling: kleur(k.cmyk, k.hex, cmyk), lijn: null,
       });
     });
   }
-  if (tekstVormen.length) kinderen.push({ soort: 'groep', naam: 'Teksten', kinderen: tekstVormen });
+  if (tekstVormen.length) kinderen.push({ soort: 'groep', naam: vexel.t('Teksten'), kinderen: tekstVormen });
 
   const waarschuwingen = [];
   if (fouten.length) waarschuwingen.push(`Regel ${fouten.slice(0, 3).join(', ')} van de teksten herken ik niet; schrijf bijvoorbeeld "1+2: tekst".`);
   if (krap) waarschuwingen.push(`${krap} ${krap === 1 ? 'tekst past' : 'teksten passen'} krap; maak ze korter of het diagram groter.`);
   return {
-    vormen: [{ soort: 'groep', naam: 'Venn-diagram', kinderen }],
+    vormen: [{ soort: 'groep', naam: vexel.t('Venn-diagram'), kinderen }],
     samenvatting: `${n} verzamelingen, ${vl.size} vlakken, ${nl(w.maat)} mm ${n === 4 ? 'lang' : 'doorsnede'}.`,
     waarschuwingen, kleinsteLetter: s * 0.6, aantal: n,
   };

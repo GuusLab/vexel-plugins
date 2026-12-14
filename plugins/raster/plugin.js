@@ -2,6 +2,30 @@
 // Eigen werk, MIT-licentie (zie de README van deze repo).
 'use strict';
 
+// De Nederlandse tekst in de code is de sleutel; Vexel vertaalt het venster en de meldingen.
+// Wat daarbuiten valt (namen van vormen, teksten met iets van de gebruiker erin) gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    'Annuleren': 'Cancel',
+    'Alleen een lijn': 'Stroke only',
+    'Licht gevulde vakken': 'Light filled cells',
+    'Raster maken': 'Make Grid',
+    'Kolommen': 'Columns',
+    'Rijen': 'Rows',
+    'Tussenruimte': 'Gutter',
+    'Marge': 'Margin',
+    'Weergave': 'Appearance',
+    'Dit document is alleen-lezen.': 'This document is read-only.',
+    'Dat past niet: maak de marge of tussenruimte kleiner, of kies minder vakken.':
+      'That does not fit: reduce the margin or gutter, or choose fewer cells.',
+    '{0} vakken van {1} × {2} mm.': '{0} cells of {1} × {2} mm.',
+    'Vak {0}': 'Cell {0}',
+    'Raster {0} × {1}': 'Grid {0} × {1}',
+    'Raster gemaakt: {0} vakken.': 'Grid made: {0} cells.',
+    'Het raster kon niet worden gemaakt.': 'The grid could not be made.',
+  },
+});
+
 const STANDAARD = { kolommen: 3, rijen: 4, tussenruimte: 5, marge: 10, stijl: 'lijn' };
 
 // ---- kleine hulpjes voor het venster ------------------------------------
@@ -36,7 +60,7 @@ const leesGetal = (veld, terugval) => {
   return Number.isFinite(n) ? n : terugval;
 };
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
-const mmTekst = (n) => n.toLocaleString('nl-NL', { maximumFractionDigits: 1 });
+const mmTekst = (n) => n.toLocaleString(vexel.locale, { maximumFractionDigits: 1 });
 const css = (naam, terugval) => getComputedStyle(document.documentElement).getPropertyValue(naam).trim() || terugval;
 
 // ---- de rekensom ----------------------------------------------------------
@@ -155,12 +179,12 @@ async function toonVenster() {
     const lijn = cmyk ? { cmyk: [70, 15, 0, 0] } : { hex: '#3d9be9' };
     const vulling = w.stijl === 'vlak' ? (cmyk ? { cmyk: [20, 4, 0, 0] } : { hex: '#d5e9fb' }) : null;
     const vormen = uitkomst.vakken.map((v, i) => ({
-      soort: 'rechthoek', ...v, vulling, lijn, lijndikte: 0.5, naam: `Vak ${i + 1}`,
+      soort: 'rechthoek', ...v, vulling, lijn, lijndikte: 0.5, naam: vexel.t('Vak {0}', i + 1),
     }));
 
     maakKnop.disabled = true;
     try {
-      await vexel.maak([{ soort: 'groep', naam: `Raster ${w.kolommen} × ${w.rijen}`, kinderen: vormen }]);
+      await vexel.maak([{ soort: 'groep', naam: vexel.t('Raster {0} × {1}', w.kolommen, w.rijen), kinderen: vormen }]);
       await vexel.bewaar('instellingen', w);
       vexel.melding(`Raster gemaakt: ${vormen.length} vakken.`, 'ok');
       vexel.sluit();

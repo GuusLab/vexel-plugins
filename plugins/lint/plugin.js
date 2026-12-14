@@ -2,6 +2,86 @@
 // Eigen werk van GuusLab, MIT-licentie.
 'use strict';
 
+// De Nederlandse tekst in de code is de sleutel; Vexel vertaalt het venster en de
+// meldingen. Wat in het document of op een canvas komt, gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    'Variant (zaadje)': 'Variant (seed)',
+    Annuleren: 'Cancel',
+    'Dit document is alleen-lezen: maak een kopie om hierin te tekenen.': 'This document is read-only: make a copy to draw in it.',
+    'Dat is te veel in één keer ({0} vormen, {1} punten). Kies minder of grotere elementen.':
+    'That is too much at once ({0} shapes, {1} points). Choose fewer or larger elements.',
+    'Dat lukte niet. Probeer het nog eens.': 'That did not work. Please try again.',
+    'Gevouwen lint met omgevouwen uiteinden': 'Folded ribbon with folded ends',
+    'Gebogen lint (boog)': 'Curved ribbon (arc)',
+    'Hoeklint, schuin over een hoek': 'Corner ribbon, diagonally across a corner',
+    'Vaandel aan een stok': 'Pennant on a pole',
+    'Label met gaatje': 'Tag with a hole',
+    'FEESTELIJKE OPENING': 'GRAND OPENING',
+    Rood: 'Red',
+    Blauw: 'Blue',
+    Groen: 'Green',
+    Goud: 'Gold',
+    Paars: 'Purple',
+    Zwart: 'Black',
+    Tekst: 'Text',
+    'Uiteinde links': 'Left end',
+    'Uiteinde rechts': 'Right end',
+    'Vouw links': 'Left fold',
+    'Vouw rechts': 'Right fold',
+    Band: 'Band',
+    'Omslag boven': 'Top wrap',
+    'Omslag zijkant': 'Side wrap',
+    Stok: 'Pole',
+    Knoppen: 'Knobs',
+    Koord: 'Cord',
+    Omslag: 'Hem',
+    Doek: 'Cloth',
+    Label: 'Tag',
+    Versterking: 'Reinforcement',
+    Touwtje: 'String',
+    Lint: 'Ribbon',
+    'Gevouwen lint': 'Folded ribbon',
+    'Gebogen lint': 'Curved ribbon',
+    Hoeklint: 'Corner ribbon',
+    Vaandel: 'Pennant',
+    'Zwaluwstaart (V-inkeping)': 'Swallowtail (V-notch)',
+    Punt: 'Pointed',
+    Recht: 'Straight',
+    Rechtsboven: 'Top right',
+    Linksboven: 'Top left',
+    Rechtsonder: 'Bottom right',
+    Linksonder: 'Bottom left',
+    'Het tekengebied': 'The artboard',
+    'De selectie': 'The selection',
+    'De selectie (niets geselecteerd)': 'The selection (nothing selected)',
+    'omslag over de rand': 'wrap over the edge',
+    Normaal: 'Regular',
+    Vet: 'Bold',
+    'Extra vet': 'Extra bold',
+    Lintkleur: 'Ribbon colour',
+    Tekstkleur: 'Text colour',
+    'Breedte · hoogte': 'Width · height',
+    'Breedte · lengte': 'Width · length',
+    Bandbreedte: 'Band width',
+    Uiteinden: 'Ends',
+    Kromming: 'Curvature',
+    Hoek: 'Corner',
+    'Over de hoek van': 'Corner of',
+    'Afstand tot hoek': 'From corner',
+    'Lint maken': 'Make Ribbon',
+    Vorm: 'Shape',
+    'Tekst en kleur': 'Text and colour',
+    Grootte: 'Size',
+    'Kleur · tekst': 'Colour · text',
+    'Selecteer eerst een vlak voor het hoeklint, of kies het tekengebied.': 'Select a shape for the corner ribbon first, or choose the artboard.',
+    '{0} van {1}, over de hoek van de selectie.': '{0}, {1}, across the corner of the selection.',
+    '{0} van {1}, over de hoek van het tekengebied.': '{0}, {1}, across the corner of the artboard.',
+    '{0} van {1}, midden op het tekengebied.': '{0}, {1}, centred on the artboard.',
+    'Lint gemaakt.': 'Ribbon made.',
+  },
+});
+
 // ---- algemene hulpjes -------------------------------------------------------
 
 function maak(tag, opties = {}, ...kinderen) {
@@ -22,7 +102,7 @@ const leesGetal = (veld, terugval) => {
   return Number.isFinite(n) ? n : terugval;
 };
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
-const getal = (n, cijfers = 1) => n.toLocaleString('nl-NL', { maximumFractionDigits: cijfers });
+const getal = (n, cijfers = 1) => n.toLocaleString(vexel.locale, { maximumFractionDigits: cijfers });
 const css = (naam, terugval) => getComputedStyle(document.documentElement).getPropertyValue(naam).trim() || terugval;
 const PT_NAAR_MM = 25.4 / 72;
 const mmVan = (pt, cijfers = 0) => getal(pt * PT_NAAR_MM, cijfers);
@@ -642,7 +722,7 @@ const STANDAARD = {
   soort: 'gevouwen', breedte: 120, hoogte: 18,
   maten: { gevouwen: [120, 18], boog: [120, 18], hoek: [120, 14], vaandel: [60, 90], label: [70, 34] }, uiteinde: 'zwaluw', kromming: 35,
   hoek: 'rb', afstand: 18, plaats: 'tekengebied', omslag: true,
-  tekst: 'FEESTELIJKE OPENING', tekstgrootte: 100, kleur: '#d6283b', tekstKleur: '#ffffff', gewicht: 800,
+  tekst: vexel.t('FEESTELIJKE OPENING'), tekstgrootte: 100, kleur: '#d6283b', tekstKleur: '#ffffff', gewicht: 800,
 };
 
 const PALET = [
@@ -686,7 +766,7 @@ function pasTekst(w, regel, lengte, H) {
 
 function tekstVorm(w, inhoud, x, y, grootte, cmyk, extra = {}) {
   return {
-    soort: 'tekst', naam: 'Tekst', x, y, inhoud, grootte, gewicht: w.gewicht, letterafstand: 40,
+    soort: 'tekst', naam: vexel.t('Tekst'), x, y, inhoud, grootte, gewicht: w.gewicht, letterafstand: 40,
     uitlijning: 'midden', vulling: kleurVoor(w.tekstKleur, cmyk), lijn: null, ...extra,
   };
 }
@@ -732,7 +812,7 @@ function lintVormen(w, cx, cy, cmyk) {
         letters.push(tekstVorm(w, t, C.x + Math.cos(a) * rb, C.y + Math.sin(a) * rb, grootte, cmyk,
           { naam: t, letterafstand: 0, draai: Math.round(((a + Math.PI / 2) * 180) / Math.PI * 100) / 100 }));
       });
-      if (letters.length) tekst = { soort: 'groep', naam: `Tekst · ${regel.slice(0, 40)}`, kinderen: letters };
+      if (letters.length) tekst = { soort: 'groep', naam: `${vexel.t('Tekst')} · ${regel.slice(0, 40)}`, kinderen: letters };
     }
   } else {
     band = { gesloten: true, punten: [
@@ -750,11 +830,11 @@ function lintVormen(w, cx, cy, cmyk) {
   }
   const delen = einden.map((e) => uiteinde(e.o, e.t, e.n, H, w));
   const kinderen = [
-    { soort: 'pad', naam: 'Uiteinde links', subpaden: rond([delen[0].staart]), vulling: staartKleur, lijn: null },
-    { soort: 'pad', naam: 'Uiteinde rechts', subpaden: rond([delen[1].staart]), vulling: staartKleur, lijn: null },
-    { soort: 'pad', naam: 'Vouw links', subpaden: rond([delen[0].vouw]), vulling: vouwKleur, lijn: null },
-    { soort: 'pad', naam: 'Vouw rechts', subpaden: rond([delen[1].vouw]), vulling: vouwKleur, lijn: null },
-    { soort: 'pad', naam: 'Band', subpaden: rond([band]), vulling: kleur, lijn: null },
+    { soort: 'pad', naam: vexel.t('Uiteinde links'), subpaden: rond([delen[0].staart]), vulling: staartKleur, lijn: null },
+    { soort: 'pad', naam: vexel.t('Uiteinde rechts'), subpaden: rond([delen[1].staart]), vulling: staartKleur, lijn: null },
+    { soort: 'pad', naam: vexel.t('Vouw links'), subpaden: rond([delen[0].vouw]), vulling: vouwKleur, lijn: null },
+    { soort: 'pad', naam: vexel.t('Vouw rechts'), subpaden: rond([delen[1].vouw]), vulling: vouwKleur, lijn: null },
+    { soort: 'pad', naam: vexel.t('Band'), subpaden: rond([band]), vulling: kleur, lijn: null },
   ];
   if (tekst) kinderen.push(tekst);
   return kinderen;
@@ -781,10 +861,10 @@ function hoekVormen(w, kader, cmyk) {
     const boven = sp([{ x: a + Hs, y: 0 }, { x: a + Hs + t, y: -t }, { x: a + t, y: -t }, { x: a, y: 0 }]);
     const zij = sp([{ x: 0, y: a }, { x: -t, y: a + t }, { x: -t, y: a + Hs + t }, { x: 0, y: a + Hs }]);
     const omslagKleur = kleurVoor(donkerder(w.kleur, 0.45), cmyk);
-    kinderen.push({ soort: 'pad', naam: 'Omslag boven', subpaden: rond([boven]), vulling: omslagKleur, lijn: null });
-    kinderen.push({ soort: 'pad', naam: 'Omslag zijkant', subpaden: rond([zij]), vulling: omslagKleur, lijn: null });
+    kinderen.push({ soort: 'pad', naam: vexel.t('Omslag boven'), subpaden: rond([boven]), vulling: omslagKleur, lijn: null });
+    kinderen.push({ soort: 'pad', naam: vexel.t('Omslag zijkant'), subpaden: rond([zij]), vulling: omslagKleur, lijn: null });
   }
-  kinderen.push({ soort: 'pad', naam: 'Band', subpaden: rond([band]), vulling: kleurVoor(w.kleur, cmyk), lijn: null });
+  kinderen.push({ soort: 'pad', naam: vexel.t('Band'), subpaden: rond([band]), vulling: kleurVoor(w.kleur, cmyk), lijn: null });
   const regel = w.tekst.split('\n').map((r) => r.trim()).filter(Boolean).join(' ');
   if (regel) {
     const lengte = Math.SQRT2 * (a + Hs / 2);
@@ -814,19 +894,19 @@ function vaandelVormen(w, cx, cy, cmyk) {
   if (w.uiteinde === 'zwaluw') lap.push({ x: cx, y: y1 - inkeping });
   if (w.uiteinde === 'punt') lap.push({ x: cx, y: y1 + inkeping * 0.8 });
   lap.push({ x: x0, y: y1 });
-  const stok = { soort: 'pad', naam: 'Stok', subpaden: rond([plak(
+  const stok = { soort: 'pad', naam: vexel.t('Stok'), subpaden: rond([plak(
     boogPunten(x0 - stokH * 1.6, y0, stokH / 2, Math.PI / 2, Math.PI * 1.5),
     boogPunten(x1 + stokH * 1.6, y0, stokH / 2, -Math.PI / 2, Math.PI / 2),
   )]), vulling: kleurVoor(donkerder(w.kleur, 0.55), cmyk), lijn: null };
-  const knoppen = { soort: 'pad', naam: 'Knoppen', subpaden: rond([
+  const knoppen = { soort: 'pad', naam: vexel.t('Knoppen'), subpaden: rond([
     cirkelSubpad(x0 - stokH * 1.6, y0, stokH * 0.85), cirkelSubpad(x1 + stokH * 1.6, y0, stokH * 0.85),
   ]), vulling: kleurVoor(donkerder(w.kleur, 0.55), cmyk), lijn: null };
-  const koord = { soort: 'pad', naam: 'Koord', subpaden: rond([{ gesloten: false, punten: [
+  const koord = { soort: 'pad', naam: vexel.t('Koord'), subpaden: rond([{ gesloten: false, punten: [
     { x: x0 - stokH * 0.4, y: y0 }, { x: cx, y: y0 - breedte * 0.36 }, { x: x1 + stokH * 0.4, y: y0 },
   ] }]), vulling: null, lijn: kleurVoor(donkerder(w.kleur, 0.55), cmyk), lijndikte: Math.max(0.5, stokH * 0.22), lijnhoek: 'round', lijneinde: 'round' };
-  const omslag = { soort: 'rechthoek', naam: 'Omslag', x: x0, y: y0 + stokH / 2, b: breedte, h: stokH * 0.9,
+  const omslag = { soort: 'rechthoek', naam: vexel.t('Omslag'), x: x0, y: y0 + stokH / 2, b: breedte, h: stokH * 0.9,
     vulling: kleurVoor(donkerder(w.kleur, 0.26), cmyk), lijn: null };
-  const kinderen = [koord, { soort: 'pad', naam: 'Doek', subpaden: rond([{ gesloten: true, punten: lap }]), vulling: kleurVoor(w.kleur, cmyk), lijn: null },
+  const kinderen = [koord, { soort: 'pad', naam: vexel.t('Doek'), subpaden: rond([{ gesloten: true, punten: lap }]), vulling: kleurVoor(w.kleur, cmyk), lijn: null },
     omslag, stok, knoppen];
   const regels = w.tekst.split('\n').map((r) => r.trim()).filter(Boolean).slice(0, 4);
   if (regels.length) {
@@ -861,10 +941,10 @@ function labelVormen(w, cx, cy, cmyk) {
   ] };
   const gat = cirkelSubpad(hx, cy, hr, hr, true);
   const kinderen = [
-    { soort: 'pad', naam: 'Label', subpaden: rond([vorm, gat]), vulregel: 'evenodd', vulling: kleurVoor(w.kleur, cmyk), lijn: null },
-    { soort: 'pad', naam: 'Versterking', subpaden: rond([cirkelSubpad(hx, cy, hr * 1.75), cirkelSubpad(hx, cy, hr, hr, true)]), vulregel: 'evenodd',
+    { soort: 'pad', naam: vexel.t('Label'), subpaden: rond([vorm, gat]), vulregel: 'evenodd', vulling: kleurVoor(w.kleur, cmyk), lijn: null },
+    { soort: 'pad', naam: vexel.t('Versterking'), subpaden: rond([cirkelSubpad(hx, cy, hr * 1.75), cirkelSubpad(hx, cy, hr, hr, true)]), vulregel: 'evenodd',
       vulling: kleurVoor(donkerder(w.kleur, 0.3), cmyk), lijn: null },
-    { soort: 'pad', naam: 'Touwtje', subpaden: rond([{ gesloten: false, punten: [
+    { soort: 'pad', naam: vexel.t('Touwtje'), subpaden: rond([{ gesloten: false, punten: [
       { x: hx, y: cy, uit: { x: hx - H * 0.5, y: cy - H * 0.15 } },
       { x: x0 - H * 0.55, y: y0 - H * 0.35, in: { x: x0 - H * 0.1, y: y0 + H * 0.25 } },
     ] }]), vulling: null, lijn: kleurVoor(donkerder(w.kleur, 0.55), cmyk), lijndikte: Math.max(0.5, H * 0.025), lijneinde: 'round' },
@@ -891,7 +971,7 @@ function bouwVormen(w, doc, selKader, cmyk) {
   else if (w.soort === 'label') kinderen = labelVormen(w, cx, cy, cmyk);
   else kinderen = lintVormen(w, cx, cy, cmyk);
   const kort = w.tekst.split('\n').map((r) => r.trim()).filter(Boolean).join(' ').slice(0, 40);
-  const naam = { gevouwen: 'Lint', boog: 'Gebogen lint', hoek: 'Hoeklint', vaandel: 'Vaandel', label: 'Label' }[w.soort];
+  const naam = vexel.t({ gevouwen: 'Lint', boog: 'Gebogen lint', hoek: 'Hoeklint', vaandel: 'Vaandel', label: 'Label' }[w.soort]);
   return [{ soort: 'groep', naam: kort ? `${naam} · ${kort}` : naam, kinderen }];
 }
 

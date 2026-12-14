@@ -59,3 +59,17 @@ instellingen.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Turns a photo into triangles filled with their average colour. Points sit closer
+together along edges, so shapes stay recognisable.
+
+Select a photo, choose **Plugins › Low Poly…**, and set the number of **Points**
+and how strongly they follow the **Edges**. **New Variation** places the points
+again with the same settings. **Close seams** hides hairlines between triangles;
+**White stroke** and **Dark stroke** give a visible wireframe. Hold
+**Before/After** to see the photo, then click **Make Low Poly**.
+
+Permissions: read the selection (to find the photo), read photos (for the
+colours) and change the document (to draw the triangles).

@@ -2,6 +2,57 @@
 // Eigen werk, MIT-licentie (zie de README van deze repo).
 'use strict';
 
+// De Nederlandse tekst in de code is de sleutel; Vexel vertaalt het venster en de
+// meldingen. Wat in het document of op een canvas komt, gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    Annuleren: 'Cancel',
+    '1,125 · grote seconde': '1.125 · major second',
+    '1,2 · kleine terts': '1.2 · minor third',
+    '1,25 · grote terts': '1.25 · major third',
+    '1,333 · kwart': '1.333 · perfect fourth',
+    '1,5 · kwint': '1.5 · perfect fifth',
+    '1,618 · gulden snede': '1.618 · golden ratio',
+    'Eigen verhouding…': 'Custom ratio…',
+    'Een goede kop zegt meer': 'Headlines say it all',
+    'Goede typografie valt pas op als ze ontbreekt: rustige regels, genoeg wit en een duidelijke rangorde maken elke tekst prettig om te lezen.':
+    'You only notice good typography when it is missing: calm lines, enough white space and a clear hierarchy make any text a pleasure to read.',
+    Klein: 'Small',
+    'Het tekengebied is te klein voor deze marge: kies een kleinere marge.': 'The artboard is too small for this margin: choose a smaller margin.',
+    'H1 wordt {0}, groter dan 1.000 pt: kies een kleinere basisgrootte of verhouding.': 'H1 would be {0}, larger than 1,000 pt: choose a smaller base size or ratio.',
+    'Dit past niet op het tekengebied: kies een kleinere basisgrootte of verhouding.': 'This does not fit on the artboard: choose a smaller base size or ratio.',
+    '{0} (eigen)': '{0} (custom)',
+    'Typografische schaal': 'Type scale',
+    'Basis {0} · verhouding {1}': 'Base {0} · ratio {1}',
+    'getoond op {0}%': 'shown at {0}%',
+    'regelafstand {0}': 'leading {0}',
+    Lijn: 'Line',
+    'Eigen verhouding': 'Custom ratio',
+    'Op 0,1 pt': 'To 0.1 pt',
+    'Op 0,5 pt': 'To 0.5 pt',
+    'Op hele pt': 'To whole pt',
+    'Regelafstand-advies': 'Suggested leading',
+    'Met stap Klein': 'Include Small step',
+    'Specimen maken': 'Make Specimen',
+    'Basisgrootte (Body)': 'Base size (Body)',
+    Verhouding: 'Ratio',
+    Afronden: 'Rounding',
+    Marge: 'Margin',
+    'Voorbeeld voor koppen': 'Sample for headings',
+    'Voorbeeld voor lopende tekst': 'Sample for body text',
+    'Dit document is alleen-lezen: open een document dat je mag wijzigen.': 'This document is read-only: open a document you can edit.',
+    '{0} stappen van {1} ({2}) tot {3} (H1).': '{0} steps from {1} ({2}) to {3} (H1).',
+    'Past niet op ware grootte: het voorbeeld wordt op {0}% gezet (de pt-waarden kloppen wel).':
+    'Does not fit at actual size: the specimen is scaled to {0}% (the pt values are still correct).',
+    'Dit document is alleen-lezen.': 'This document is read-only.',
+    Titel: 'Title',
+    'Typeschaal {0} vanaf {1}': 'Type scale {0} from {1}',
+    'Het specimenblad kon niet worden gemaakt.': 'The specimen sheet could not be made.',
+    'Op {0}% gezet om te passen.': 'Scaled to {0}% to fit.',
+    'Typeschaal gemaakt: {0} stappen.': 'Type scale made: {0} steps.',
+  },
+});
+
 // ---- hulpjes voor het venster ----------------------------------------------
 
 function maak(tag, opties = {}, ...kinderen) {
@@ -56,7 +107,7 @@ const leesGetal = (veld, terugval) => {
 };
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
 const css = (naam, terugval) => getComputedStyle(document.documentElement).getPropertyValue(naam).trim() || terugval;
-const nl = (n, cijfers = 1) => n.toLocaleString('nl-NL', { maximumFractionDigits: cijfers });
+const nl = (n, cijfers = 1) => n.toLocaleString(vexel.locale, { maximumFractionDigits: cijfers });
 const naarMm = (pt) => pt / vexel.mm(1);
 
 /** Canvas op de juiste pixeldichtheid; geeft { g, b, h } terug. */
@@ -148,8 +199,8 @@ const STANDAARD = {
   eigen: 1.3,
   afronden: '0.5',
   marge: 15,
-  kop: 'Een goede kop zegt meer',
-  lopend: 'Goede typografie valt pas op als ze ontbreekt: rustige regels, genoeg wit en een duidelijke rangorde maken elke tekst prettig om te lezen.',
+  kop: vexel.t('Een goede kop zegt meer'),
+  lopend: vexel.t('Goede typografie valt pas op als ze ontbreekt: rustige regels, genoeg wit en een duidelijke rangorde maken elke tekst prettig om te lezen.'),
   advies: true,
   klein: true,
 };
@@ -231,23 +282,23 @@ function opzet(w, gebied) {
   }
   if (uit.hoogte > beschikbaar || f < 0.2) return { fout: 'Dit past niet op het tekengebied: kies een kleinere basisgrootte of verhouding.' };
 
-  const naamVerhouding = w.verhouding === 'eigen' ? `${nl(w.r, 3)} (eigen)` : VERHOUDINGEN.find(([v]) => v === w.verhouding)[1];
+  const naamVerhouding = w.verhouding === 'eigen' ? vexel.t('{0} (eigen)', nl(w.r, 3)) : vexel.t(VERHOUDINGEN.find(([v]) => v === w.verhouding)[1]);
   const titel = [
-    { soort: 'tekst', x: marge, y: marge + 14, inhoud: 'Typografische schaal', grootte: 16, gewicht: 700, kleur: 'tekst' },
+    { soort: 'tekst', x: marge, y: marge + 14, inhoud: vexel.t('Typografische schaal'), grootte: 16, gewicht: 700, kleur: 'tekst' },
     { soort: 'tekst', x: marge, y: marge + 29, grootte: 8, kleur: 'zacht',
-      inhoud: `Basis ${ptTekst(w.basis)} · verhouding ${naamVerhouding}${f < 0.999 ? ` · getoond op ${Math.round(f * 100)}%` : ''}` },
+      inhoud: `${vexel.t('Basis {0} · verhouding {1}', ptTekst(w.basis), naamVerhouding)}${f < 0.999 ? ` · ${vexel.t('getoond op {0}%', Math.round(f * 100))}` : ''}` },
     { soort: 'lijn', x1: marge, x2: gebied.b - marge, y: marge + kopHoogte - 4, dik: 0.75, kleur: 'tekst' },
   ];
   const groepen = uit.rijen.map((r, i) => {
-    const info = w.advies ? [ptTekst(r.s.grootte), `regelafstand ${ptTekst(r.s.regelafstand)}`] : [ptTekst(r.s.grootte)];
+    const info = w.advies ? [ptTekst(r.s.grootte), vexel.t('regelafstand {0}', ptTekst(r.s.regelafstand))] : [ptTekst(r.s.grootte)];
     const tekens = [
-      { soort: 'tekst', x: marge, y: r.basislijn, inhoud: r.s.naam, grootte: 8, gewicht: 700, kleur: 'accent' },
+      { soort: 'tekst', x: marge, y: r.basislijn, inhoud: vexel.t(r.s.naam), grootte: 8, gewicht: 700, kleur: 'accent' },
       { soort: 'tekst', x: marge, y: r.basislijn + 10, inhoud: info.join('\n'), grootte: 7, regelafstand: 9, kleur: 'zacht' },
       { soort: 'tekst', x: xTekst, y: r.basislijn, inhoud: r.regels.join('\n'), grootte: r.g, gewicht: r.gewicht,
         regelafstand: r.regels.length > 1 ? r.la : undefined, kleur: 'tekst' },
     ];
     if (i < uit.rijen.length - 1) tekens.push({ soort: 'lijn', x1: marge, x2: gebied.b - marge, y: r.y + r.hoogte, dik: 0.25, kleur: 'fijn' });
-    return { naam: `${r.s.naam} · ${ptTekst(r.s.grootte)}`, tekens };
+    return { naam: `${vexel.t(r.s.naam)} · ${ptTekst(r.s.grootte)}`, tekens };
   });
   return { titel, groepen, f, stappen: uit.rijen.map((r) => r.s) };
 }
@@ -265,7 +316,7 @@ function alsVorm(t, isCmyk) {
   const k = KLEUREN[t.kleur];
   const kl = kleur(k.cmyk, k.hex, isCmyk);
   if (t.soort === 'lijn') {
-    return { soort: 'pad', naam: 'Lijn', subpaden: [{ gesloten: false, punten: [{ x: t.x1, y: t.y }, { x: t.x2, y: t.y }] }],
+    return { soort: 'pad', naam: vexel.t('Lijn'), subpaden: [{ gesloten: false, punten: [{ x: t.x1, y: t.y }, { x: t.x2, y: t.y }] }],
       vulling: null, lijn: kl, lijndikte: t.dik };
   }
   const v = { soort: 'tekst', x: t.x, y: t.y, inhoud: t.inhoud, grootte: Math.round(t.grootte * 100) / 100, vulling: kl, lijn: null };
@@ -392,12 +443,12 @@ async function toonVenster() {
     try { await vexel.bewaar('instellingen', { ...w, r: undefined }); } catch (fout) { /* instellingen onthouden is bijzaak */ }
 
     const kinderen = [
-      { soort: 'groep', naam: 'Titel', kinderen: uit.titel.map((t) => alsVorm(t, isCmyk)) },
+      { soort: 'groep', naam: vexel.t('Titel'), kinderen: uit.titel.map((t) => alsVorm(t, isCmyk)) },
       ...uit.groepen.map((gr) => ({ soort: 'groep', naam: gr.naam, kinderen: gr.tekens.map((t) => alsVorm(t, isCmyk)) })),
     ];
     hoofd.disabled = true;
     try {
-      await vexel.maak([{ soort: 'groep', naam: `Typeschaal ${nl(w.r, 3)} vanaf ${ptTekst(w.basis)}`, kinderen }]);
+      await vexel.maak([{ soort: 'groep', naam: vexel.t('Typeschaal {0} vanaf {1}', nl(w.r, 3), ptTekst(w.basis)), kinderen }]);
     } catch (fout) {
       hoofd.disabled = false;
       return vexel.melding(fout && fout.message ? fout.message : 'Het specimenblad kon niet worden gemaakt.', 'fout');

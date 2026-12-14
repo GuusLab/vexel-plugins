@@ -2,6 +2,44 @@
 // Eigen werk, MIT-licentie (zie de README van deze repo).
 'use strict';
 
+// De Nederlandse tekst is de sleutel; Vexel vertaalt het venster en de meldingen.
+// Wat in het document of op het canvas komt, gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    Complementair: 'Complementary',
+    'De kleur, de tegenkleur en van beide een 50%-tint.': 'The colour, its complement and a 50% tint of each.',
+    Analoog: 'Analogous',
+    'Vijf buren op de kleurcirkel, telkens 20° verder.': 'Five neighbours on the colour wheel, 20° apart.',
+    Triade: 'Triad',
+    'Drie kleuren op gelijke afstand van elkaar (120°).': 'Three colours evenly spaced (120°).',
+    Tinten: 'Tints',
+    'De kleur in 100, 80, 60, 40 en 20 procent.': 'The colour at 100, 80, 60, 40 and 20 per cent.',
+    '{0} (procent)': '{0} (per cent)',
+    'Uit selectie': 'From Selection',
+    'Onder de selectie': 'Below the selection',
+    'Naast het tekengebied': 'Next to the artboard',
+    Voorbeeld: 'Preview',
+    'Vlakjes maken': 'Make Patches',
+    Annuleren: 'Cancel',
+    'Beginkleur (CMYK, procent)': 'Start colour (CMYK, per cent)',
+    Harmonie: 'Harmony',
+    Plaats: 'Position',
+    'Vlakje (mm)': 'Patch (mm)',
+    'Tussenruimte (mm)': 'Spacing (mm)',
+    'CMYK-waarden onder de vlakjes zetten': 'Put CMYK values below the patches',
+    'De selectie kon niet worden gelezen.': 'The selection could not be read.',
+    'Beginkleur uit de selectie gehaald.': 'Start colour taken from the selection.',
+    'De selectie heeft geen vulkleur; kies hierboven zelf een kleur.': 'The selection has no fill colour; choose a colour above.',
+    'Niets geselecteerd; kies hierboven zelf een kleur.': 'Nothing selected; choose a colour above.',
+    'De vlakjes komen naast het tekengebied.': 'The patches go next to the artboard.',
+    'Dit document is alleen-lezen.': 'This document is read-only.',
+    '{0} kleurvlakjes gemaakt.': '{0} colour patches made.',
+    'De vlakjes konden niet worden gemaakt.': 'The patches could not be made.',
+    Waarde: 'Value',
+    'Kleurharmonie: {0}': 'Colour harmony: {0}',
+  },
+});
+
 const STANDAARD = { harmonie: 'analoog', plaats: 'onder', grootte: 15, tussenruimte: 3, waarden: true };
 
 const HARMONIEEN = {
@@ -147,14 +185,14 @@ async function toonVenster() {
   const kanalen = ['C', 'M', 'Y', 'K'].map((letter, i) =>
     maak('input', {
       klasse: 'veld', type: 'number', min: 0, max: 100, step: 1, value: basis[i],
-      'aria-label': `${letter} (procent)`, stijl: { width: '100%', minWidth: '0' },
+      'aria-label': `${letter} (procent)`, stijl: { width: '100%', minWidth: '0', padding: '0 2px 0 6px' },
     }),
   );
   const staal = maak('div', {
     'aria-hidden': 'true',
     stijl: { width: '30px', height: '30px', borderRadius: '6px', border: '1px solid var(--lijn)', flex: 'none' },
   });
-  const uitSelectie = maak('button', { klasse: 'knop', type: 'button', tekst: 'Uit selectie' });
+  const uitSelectie = maak('button', { klasse: 'knop', type: 'button', tekst: 'Uit selectie', stijl: { padding: '0 8px' } });
   const selectieUitleg = maak('p', { klasse: 'uitleg', 'aria-live': 'polite', stijl: { margin: '0' } });
 
   const keuze = maak('select', { klasse: 'veld' },
@@ -260,14 +298,14 @@ async function toonVenster() {
       if (metWaarden) {
         kinderen.push({
           soort: 'tekst', x: kx, y: y + maat + 8, inhoud: cmykTekst(kleur), grootte: 6,
-          vulling: cmyk ? { cmyk: [0, 0, 0, 100] } : { hex: '#000000' }, naam: 'Waarde',
+          vulling: cmyk ? { cmyk: [0, 0, 0, 100] } : { hex: '#000000' }, naam: vexel.t('Waarde'),
         });
       }
     });
 
     maakKnop.disabled = true;
     try {
-      await vexel.maak([{ soort: 'groep', naam: `Kleurharmonie: ${HARMONIEEN[keuze.value].naam.toLowerCase()}`, kinderen }]);
+      await vexel.maak([{ soort: 'groep', naam: vexel.t('Kleurharmonie: {0}', vexel.t(HARMONIEEN[keuze.value].naam).toLowerCase()), kinderen }]);
       await vexel.bewaar('instellingen', {
         harmonie: keuze.value, plaats: plaats.value, grootte: leesGetal(grootte, 15),
         tussenruimte: leesGetal(tussen, 3), waarden: metWaarden, laatsteKleur: leesBasis(),

@@ -61,3 +61,16 @@ instellingen.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Build isometric blocks, stairs and cylinders from a height map, in three shades of one
+colour, plus a matching guide grid.
+
+**Make Blocks…**: pick an **Example** or type your own **Heights** (one line per row, one
+number per cell; 0 or . is empty). Choose the **Shape**, **Edge length**, **Step height**,
+**Colour** and **Shades**. **Isometric Guide Grid…** puts lines or dots at the back of the
+artboard; with the same edge length the blocks land exactly on it.
+
+Permissions: **edit document** (`document.schrijven`) to draw the blocks and the grid. The
+plugin does not read your selection.

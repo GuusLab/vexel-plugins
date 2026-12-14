@@ -3,22 +3,86 @@
 // Eigen werk, MIT-licentie (zie de README van deze repo).
 'use strict';
 
+// Engels (API 1.3): de Nederlandse tekst in de code is de sleutel. Vexel vertaalt daarmee het venster en
+// de meldingen. Wat niet in het venster komt (namen en tekst in het document, canvas) gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    'bloesem\ntulp\nnarcis\nvlinder\nlammetje\nkikker\nregenboog\nmadelief\nzonnetje\nvogelnest\nkievit\nbij':
+      'blossom\ntulip\ndaffodil\nbutterfly\nlamb\ntadpole\nrainbow\nbluebell\nsunshine\nbirdsong\nrobin\nbee',
+    'Typ minstens één woord van twee letters of meer.': 'Type at least one word of two letters or more.',
+    'Dat zijn {0} woorden; hooguit {1}.': 'That is {0} words; the limit is {1}.',
+    'Zet minstens één richting aan.': 'Turn on at least one direction.',
+    '“{0}” is te lang voor een rooster van {1} × {2}. Maak het rooster groter.': '“{0}” is too long for a grid of {1} × {2}. Make the grid larger.',
+    Raster: 'Grid',
+    Kader: 'Frame',
+    Oplossing: 'Solution',
+    Woordenlijst: 'Word list',
+    Titel: 'Title',
+    'Woorden, één per regel': 'Words, one per line',
+    'Eén woord per regel, of gescheiden door komma’s': 'One word per line, or separated by commas',
+    'Bijvoorbeeld: Zoek de lentewoorden': 'For example: Find the spring words',
+    Automatisch: 'Automatic',
+    'Vaste maat': 'Fixed size',
+    Horizontaal: 'Horizontal',
+    Verticaal: 'Vertical',
+    Diagonaal: 'Diagonal',
+    Achterstevoren: 'Backwards',
+    HOOFDLETTERS: 'UPPERCASE',
+    'kleine letters': 'lowercase',
+    'Gewone letters': 'Common letters',
+    'Letters uit de woorden': 'Letters from the words',
+    'IJ in één vakje': 'IJ in one square',
+    'Geen lijnen': 'No lines',
+    'Kader en raster': 'Frame and grid',
+    Geen: 'None',
+    'Groep erop': 'Group on top',
+    'Los ernaast': 'Separate copy',
+    'Opnieuw schudden': 'Shuffle Again',
+    'Woordzoeker maken': 'Make Word Search',
+    Annuleren: 'Cancel',
+    Woorden: 'Words',
+    'Titel (mag leeg)': 'Title (optional)',
+    Celmaat: 'Square size',
+    Rooster: 'Grid size',
+    Kolommen: 'Columns',
+    Rijen: 'Rows',
+    'Opvullen met': 'Fill with',
+    Lijnen: 'Lines',
+    Variant: 'Variation',
+    'Dit document is alleen-lezen; je kunt hier niets aan toevoegen.': 'This document is read-only; you cannot add anything to it.',
+    '{0} × {1} letters ({2} × {3} mm), {4} woorden verstopt.': '{0} × {1} letters ({2} × {3} mm), hidden words: {4}.',
+    'Past niet: {0}. Maak het rooster groter of zet meer richtingen aan.': 'Does not fit: {0}. Make the grid larger or turn on more directions.',
+    'Overgeslagen (te kort): {0}.': 'Skipped (too short): {0}.',
+    'Woordzoeker {0} × {1}': 'Word search {0} × {1}',
+    'Woordzoeker {0} × {1}, oplossing': 'Word search {0} × {1}, solution',
+    'Woordzoeker gemaakt met {0} woorden.': 'Word search made with {0} words.',
+    'Niet geplaatst: {0}.': 'Not placed: {0}.',
+    'De oplossing staat verborgen in de groep Oplossing; zet hem aan in het lagenpaneel.': 'The solution is hidden in the Solution group; show it in the Layers panel.',
+    'De oplossing staat rechts naast het tekengebied.': 'The solution is to the right of the artboard.',
+    'De woordzoeker kon niet worden gemaakt.': 'The word search could not be made.',
+  },
+});
+
+// IJ in één vakje is een Nederlandse gewoonte: in het Engels staat dat standaard uit.
 const STANDAARD = {
   raster: 'auto', kolommen: 15, rijen: 15, celmaat: 8,
   horizontaal: true, verticaal: true, diagonaal: true, achterstevoren: false,
-  hoofdletters: true, ij: true, vulling: 'gewoon',
+  hoofdletters: true, ij: vexel.taal === 'nl', vulling: 'gewoon',
   lijnen: 'kader', lijst: true, oplossing: 'groep', zaad: 1,
 };
 
-const VOORBEELD = 'bloesem\ntulp\nnarcis\nvlinder\nlammetje\nkikker\nregenboog\nmadelief\nzonnetje\nvogelnest\nkievit\nbij';
+const VOORBEELD = vexel.t('bloesem\ntulp\nnarcis\nvlinder\nlammetje\nkikker\nregenboog\nmadelief\nzonnetje\nvogelnest\nkievit\nbij');
 
 const MAX_RASTER = 30;
 const MAX_WOORDEN = 80;
 
-// Hoe vaak een letter in Nederlandse tekst voorkomt (ongeveer, in promille).
-const FREQUENTIE = {
+// Hoe vaak een letter in Nederlandse of Engelse tekst voorkomt (ongeveer, in promille).
+const FREQUENTIE = vexel.taal === 'nl' ? {
   E: 189, N: 100, A: 75, T: 68, I: 65, R: 64, O: 61, D: 59, S: 37, L: 36, G: 34, V: 29, H: 24, K: 23,
   M: 22, U: 20, B: 16, P: 16, W: 15, J: 10, Z: 14, C: 12, F: 8, X: 1, Y: 1, Q: 1,
+} : {
+  E: 127, T: 91, A: 82, O: 75, I: 70, N: 67, S: 63, H: 61, R: 60, D: 43, L: 40, C: 28, U: 28, M: 24,
+  W: 24, F: 22, G: 20, Y: 20, P: 19, B: 15, V: 10, K: 8, J: 2, X: 2, Q: 1, Z: 1,
 };
 const OPLOSKLEUR = { cmyk: [0, 90, 85, 0], hex: '#e2402f' };
 
@@ -183,8 +247,8 @@ function telVoorkomens(rooster, C, R, vakjes) {
 /** De hele puzzel: maat bepalen, woorden leggen, de rest vullen. */
 function maakPuzzel(w, woorden) {
   const richtingen = richtingenVan(w);
-  if (!woorden.length) return { fout: 'Typ minstens één woord van twee letters of meer.' };
-  if (woorden.length > MAX_WOORDEN) return { fout: `Dat zijn ${woorden.length} woorden; hooguit ${MAX_WOORDEN}.` };
+  if (!woorden.length) return { fout: vexel.t('Typ minstens één woord van twee letters of meer.') };
+  if (woorden.length > MAX_WOORDEN) return { fout: vexel.t('Dat zijn {0} woorden; hooguit {1}.', woorden.length, MAX_WOORDEN) };
   if (!richtingen.length) return { fout: 'Zet minstens één richting aan.' };
   const langste = Math.max(...woorden.map((x) => x.vakjes.length));
   const letters = woorden.reduce((n, x) => n + x.vakjes.length, 0);
@@ -200,7 +264,7 @@ function maakPuzzel(w, woorden) {
   const maxL = Math.max(w.horizontaal || w.diagonaal ? C : 0, w.verticaal || w.diagonaal ? R : 0);
   if (langste > maxL && w.raster !== 'auto') {
     const lang = woorden.find((x) => x.vakjes.length === langste);
-    return { fout: `“${lang.toon}” is te lang voor een rooster van ${C} × ${R}. Maak het rooster groter.` };
+    return { fout: vexel.t('“{0}” is te lang voor een rooster van {1} × {2}. Maak het rooster groter.', lang.toon, C, R) };
   }
 
   // Een vaste hoeveelheid werk (geen klok), zodat hetzelfde zaadje op elke
@@ -293,7 +357,7 @@ function puzzelVormen(p, w, opmaak, x, y, metOplossing) {
       for (let j = 1; j < R; j++) subpaden.push({ gesloten: false, punten: [{ x: r3(x), y: r3(y + j * c) }, { x: r3(x + breed), y: r3(y + j * c) }] });
     }
     kinderen.push({
-      soort: 'pad', naam: w.lijnen === 'raster' ? 'Raster' : 'Kader', subpaden, vulling: null,
+      soort: 'pad', naam: vexel.t(w.lijnen === 'raster' ? 'Raster' : 'Kader'), subpaden, vulling: null,
       lijn: opmaak.lijnKleur, lijndikte: w.lijnen === 'raster' ? 0.5 : 0.75, lijnhoek: 'miter',
     });
   }
@@ -322,7 +386,7 @@ function puzzelVormen(p, w, opmaak, x, y, metOplossing) {
       };
     });
     // als groep op de puzzel: verborgen, aan te zetten in het lagenpaneel
-    kinderen.push({ soort: 'groep', naam: 'Oplossing', zichtbaar: w.oplossing !== 'groep', kinderen: capsules });
+    kinderen.push({ soort: 'groep', naam: vexel.t('Oplossing'), zichtbaar: w.oplossing !== 'groep', kinderen: capsules });
   }
   return kinderen;
 }
@@ -330,7 +394,7 @@ function puzzelVormen(p, w, opmaak, x, y, metOplossing) {
 /** De woordenlijst onder het rooster, in kolommen. */
 function lijstVormen(p, w, opmaak, x, y, breed) {
   const woorden = p.geplaatst.map((g) => (w.hoofdletters ? g.woord.toon.toUpperCase() : g.woord.toon.toLowerCase()))
-    .sort((a, b) => a.localeCompare(b, 'nl'));
+    .sort((a, b) => a.localeCompare(b, vexel.taal));
   const fs = 11;
   const breedste = Math.max(...woorden.map((t) => breedteEm(t.toUpperCase()))) * fs + vexel.mm(6);
   const n = begrens(Math.floor(breed / breedste), 1, 5);
@@ -344,7 +408,7 @@ function lijstVormen(p, w, opmaak, x, y, breed) {
       grootte: fs, regelafstand: 16, gewicht: 400, uitlijning: 'links', letterafstand: w.hoofdletters ? 40 : 0, vulling: opmaak.tekstKleur,
     });
   }
-  return { vorm: { soort: 'groep', naam: 'Woordenlijst', kinderen: kolommen }, hoogte: perKolom * 16 };
+  return { vorm: { soort: 'groep', naam: vexel.t('Woordenlijst'), kinderen: kolommen }, hoogte: perKolom * 16 };
 }
 
 // ---- venster-hulpjes ----------------------------------------------------------
@@ -367,7 +431,7 @@ const leesGetal = (veld, terugval) => {
   return Number.isFinite(n) ? n : terugval;
 };
 const css = (naam, terugval) => getComputedStyle(document.documentElement).getPropertyValue(naam).trim() || terugval;
-const getal = (n, cijfers = 1) => n.toLocaleString('nl-NL', { maximumFractionDigits: cijfers });
+const getal = (n, cijfers = 1) => n.toLocaleString(vexel.locale, { maximumFractionDigits: cijfers });
 
 const getalVeld = (waarde, min, max, stap) =>
   maak('input', { klasse: 'veld', type: 'number', min, max, step: stap, value: waarde, stijl: { width: '100%' } });
@@ -538,17 +602,17 @@ async function toonVenster() {
     }
 
     let tekst;
-    if (doc.alleenLezen) tekst = 'Dit document is alleen-lezen; je kunt hier niets aan toevoegen.';
+    if (doc.alleenLezen) tekst = vexel.t('Dit document is alleen-lezen; je kunt hier niets aan toevoegen.');
     else if (puzzel.fout) tekst = puzzel.fout;
     else {
       const maat = getal((puzzel.C * vexel.mm(w.celmaat)) / vexel.mm(1), 0);
       const hoogte = getal((puzzel.R * vexel.mm(w.celmaat)) / vexel.mm(1), 0);
-      tekst = `${puzzel.C} × ${puzzel.R} letters (${maat} × ${hoogte} mm), ${puzzel.geplaatst.length} woorden verstopt.`;
+      tekst = vexel.t('{0} × {1} letters ({2} × {3} mm), {4} woorden verstopt.', puzzel.C, puzzel.R, maat, hoogte, puzzel.geplaatst.length);
       if (puzzel.mislukt.length) {
-        tekst = `Past niet: ${puzzel.mislukt.map((x) => x.toon).join(', ')}. Maak het rooster groter of zet meer richtingen aan.`;
+        tekst = vexel.t('Past niet: {0}. Maak het rooster groter of zet meer richtingen aan.', puzzel.mislukt.map((x) => x.toon).join(', '));
       }
     }
-    if (teKort.length && !puzzel.fout) tekst += ` Overgeslagen (te kort): ${teKort.join(', ')}.`;
+    if (teKort.length && !puzzel.fout) tekst += ` ${vexel.t('Overgeslagen (te kort): {0}.', teKort.join(', '))}`;
     samenvatting.textContent = tekst;
     samenvatting.classList.toggle('fout', Boolean(puzzel.fout || (puzzel.mislukt && puzzel.mislukt.length)));
     maakKnop.disabled = doc.alleenLezen || Boolean(puzzel.fout);
@@ -588,7 +652,7 @@ async function toonVenster() {
       const kinderen = [];
       if (titelTekst) {
         kinderen.push({
-          soort: 'tekst', naam: 'Titel', inhoud: titelTekst, x: r3(dx + tg.b / 2), y: r3(bovenkant + 20),
+          soort: 'tekst', naam: vexel.t('Titel'), inhoud: titelTekst, x: r3(dx + tg.b / 2), y: r3(bovenkant + 20),
           grootte: 20, gewicht: 700, uitlijning: 'midden', vulling: opmaak.tekstKleur,
         });
       }
@@ -596,17 +660,17 @@ async function toonVenster() {
       if (w.lijst && puzzel.geplaatst.length) kinderen.push(lijstVormen(puzzel, w, opmaak, x + dx, y + puzzel.R * c + vexel.mm(8), breed).vorm);
       return { soort: 'groep', naam, kinderen };
     };
-    const vormen = [exemplaar(0, w.oplossing === 'groep', `Woordzoeker ${puzzel.C} × ${puzzel.R}`)];
-    if (w.oplossing === 'ernaast') vormen.push(exemplaar(tg.b + vexel.mm(20), true, `Woordzoeker ${puzzel.C} × ${puzzel.R}, oplossing`));
+    const vormen = [exemplaar(0, w.oplossing === 'groep', vexel.t('Woordzoeker {0} × {1}', puzzel.C, puzzel.R))];
+    if (w.oplossing === 'ernaast') vormen.push(exemplaar(tg.b + vexel.mm(20), true, vexel.t('Woordzoeker {0} × {1}, oplossing', puzzel.C, puzzel.R)));
 
     maakKnop.disabled = true;
     try {
       await vexel.maak(vormen);
       await vexel.bewaar('instellingen', w);
-      let melding = `Woordzoeker gemaakt met ${puzzel.geplaatst.length} woorden.`;
-      if (puzzel.mislukt.length) melding += ` Niet geplaatst: ${puzzel.mislukt.map((m) => m.toon).join(', ')}.`;
-      if (w.oplossing === 'groep') melding += ' De oplossing staat verborgen in de groep Oplossing; zet hem aan in het lagenpaneel.';
-      if (w.oplossing === 'ernaast') melding += ' De oplossing staat rechts naast het tekengebied.';
+      let melding = vexel.t('Woordzoeker gemaakt met {0} woorden.', puzzel.geplaatst.length);
+      if (puzzel.mislukt.length) melding += ` ${vexel.t('Niet geplaatst: {0}.', puzzel.mislukt.map((m) => m.toon).join(', '))}`;
+      if (w.oplossing === 'groep') melding += ` ${vexel.t('De oplossing staat verborgen in de groep Oplossing; zet hem aan in het lagenpaneel.')}`;
+      if (w.oplossing === 'ernaast') melding += ` ${vexel.t('De oplossing staat rechts naast het tekengebied.')}`;
       vexel.melding(melding, puzzel.mislukt.length ? 'let' : 'ok');
       vexel.sluit();
     } catch (fout) {

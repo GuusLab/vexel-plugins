@@ -58,3 +58,15 @@ Organogram leest je selectie niet en bewaart alleen zijn eigen instellingen.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Organisation Chart turns an indented list into a chart with boxes and
+right-angled lines. Type one person per line under **Structure** as
+`Name | Role`, and indent a line (tab or two spaces) to place someone below the
+line above. Choose a **Direction**, **Style** and **Colours**, set the type size
+and the maximum box width, and click **Make Chart**. A chart that is too large is
+scaled down to fit the artboard.
+
+Permission: *change the document* (`document.schrijven`), to draw the chart.
+The plugin does not read your selection and stores only its own settings.

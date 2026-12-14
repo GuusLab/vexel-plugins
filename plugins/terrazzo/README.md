@@ -66,3 +66,18 @@ Terrazzo bewaart alleen zijn eigen instellingen.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+**Terrazzo** fills the artboard or the selection with terrazzo chips, confetti
+stone or wavy marble veins, without overlaps.
+
+Choose **Plugins › Terrazzo…**, pick a **Type**, the area under **Fill** and a
+**Palette**. For chips, set **Largest**, **Smallest**, **Density**, **Gap** and
+**Angularity**; for marble, set **Veins**, **Thickness**, **Branching** and
+**Waviness**. **Shuffle** gives another arrangement; the same **Seed** always gives
+the same one. Click **Make Terrazzo** (or the button for the type you chose).
+
+Permissions: *read the selection* (`selectie.lezen`), only for the position and
+size of the area to fill, and *edit the document* (`document.schrijven`), to draw
+the shapes.

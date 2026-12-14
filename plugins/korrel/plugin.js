@@ -2,6 +2,64 @@
 // Eigen werk van GuusLab, MIT-licentie.
 'use strict';
 
+// De Nederlandse tekst in de code is de sleutel; Vexel vertaalt het venster en
+// de meldingen. Wat daarbuiten komt (namen en teksten in het document) gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    Annuleren: 'Cancel',
+    'Variant (zaadje)': 'Variation (seed)',
+    'Dit document is alleen-lezen: maak een kopie om hierin te tekenen.': 'This document is read-only: make a copy to draw in it.',
+    'Dat is te veel in één keer ({0} vormen, {1} punten). Kies minder of grotere elementen.':
+      'That is too much at once ({0} shapes, {1} points). Choose fewer or larger elements.',
+    'Dat lukte niet. Probeer het nog eens.': 'That did not work. Please try again.',
+    'Eigen kleuren': 'Custom colours',
+    'Kleur {0}': 'Colour {0}',
+    'Geen verloop (gelijkmatig)': 'No gradient (even)',
+    'Dicht onder, ijl boven': 'Dense bottom, sparse top',
+    'Dicht boven, ijl onder': 'Dense top, sparse bottom',
+    'Dicht links, ijl rechts': 'Dense left, sparse right',
+    'Dicht rechts, ijl links': 'Dense right, sparse left',
+    'Dicht linksonder, ijl rechtsboven': 'Dense bottom left, sparse top right',
+    'Dicht in het midden': 'Dense in the centre',
+    'Dicht aan de rand': 'Dense at the edge',
+    Zwart: 'Black',
+    Drukblauw: 'Print blue',
+    Fluorroze: 'Fluorescent pink',
+    'Warm rood': 'Warm red',
+    Groen: 'Green',
+    'Wit (op een donker vlak)': 'White (on a dark area)',
+    'Er komen zo geen stippen: kies een hogere dichtheid of minder verloop.':
+      'This gives no dots: choose a higher density or less gradient.',
+    Stippen: 'Dots',
+    'Stippen {0}': 'Dots {0}',
+    'Korrel · {0} stippen': 'Grain · {0} dots',
+    'Nieuwe korrel': 'New Grain',
+    'Het tekengebied': 'The artboard',
+    'De selectie (kader)': 'The selection (frame)',
+    'Korrelig (onregelmatig)': 'Grainy (irregular)',
+    Rond: 'Round',
+    Afloop: 'Bleed',
+    Sterkte: 'Strength',
+    'Korrel maken': 'Make Grain',
+    Dichtheid: 'Density',
+    Stipgrootte: 'Dot size',
+    tot: 'to',
+    Vorm: 'Shape',
+    Verloop: 'Gradient',
+    Richting: 'Direction',
+    'Plaats en kleur': 'Position and colour',
+    Vullen: 'Fill',
+    Kleur: 'Colour',
+    '{0} stippen in de selectie.': '{0} dots in the selection.',
+    '{0} stippen over het tekengebied.': '{0} dots across the artboard.',
+    '{0} stippen in de selectie, beperkt tot het maximum van {1}.': '{0} dots in the selection, limited to the maximum of {1}.',
+    '{0} stippen over het tekengebied, beperkt tot het maximum van {1}.': '{0} dots across the artboard, limited to the maximum of {1}.',
+    'Korrel gemaakt: {0} stippen.': 'Grain made: {0} dots.',
+    'Korrel gemaakt: {0} stippen (beperkt tot {1}; kies grotere stippen of een kleiner vlak voor meer dichtheid).':
+      'Grain made: {0} dots (limited to {1}; choose larger dots or a smaller area for more density).',
+  },
+});
+
 // ---- algemene hulpjes -------------------------------------------------------
 
 function maak(tag, opties = {}, ...kinderen) {
@@ -22,7 +80,7 @@ const leesGetal = (veld, terugval) => {
   return Number.isFinite(n) ? n : terugval;
 };
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
-const getal = (n, cijfers = 1) => n.toLocaleString('nl-NL', { maximumFractionDigits: cijfers });
+const getal = (n, cijfers = 1) => n.toLocaleString(vexel.locale, { maximumFractionDigits: cijfers });
 const css = (naam, terugval) => getComputedStyle(document.documentElement).getPropertyValue(naam).trim() || terugval;
 const PT_NAAR_MM = 25.4 / 72;
 
@@ -618,9 +676,9 @@ function bouwKorrel(w, vak, cmyk) {
   if (!subpaden.length) return { fout: 'Er komen zo geen stippen: kies een hogere dichtheid of minder verloop.', aantal: 0, beperkt };
   const kleur = kleurVoor(w.kleuren[0], cmyk);
   const stukken = inStukken(subpaden).map((stuk, i, alle) => ({
-    soort: 'pad', naam: alle.length > 1 ? `Stippen ${i + 1}` : 'Stippen', subpaden: stuk, vulling: kleur, lijn: null, lijndikte: 0,
+    soort: 'pad', naam: alle.length > 1 ? vexel.t('Stippen {0}', i + 1) : vexel.t('Stippen'), subpaden: stuk, vulling: kleur, lijn: null, lijndikte: 0,
   }));
-  const naam = `Korrel · ${getal(subpaden.length, 0)} stippen`;
+  const naam = vexel.t('Korrel · {0} stippen', getal(subpaden.length, 0));
   return { vormen: [stukken.length === 1 ? { ...stukken[0], naam } : { soort: 'groep', naam, kinderen: stukken }], aantal: subpaden.length, beperkt };
 }
 

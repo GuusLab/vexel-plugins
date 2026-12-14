@@ -2,6 +2,69 @@
 // Eigen werk van GuusLab, MIT-licentie.
 'use strict';
 
+// De Nederlandse tekst in de code is de sleutel; Vexel vertaalt het venster en de meldingen.
+// Wat daarbuiten valt (namen van vormen, teksten met iets van de gebruiker erin) gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    'Annuleren': 'Cancel',
+    'Voorvertoning': 'Preview',
+    'Origineel': 'Original',
+    'Voor/na': 'Before/After',
+    'Standaard': 'Reset',
+    'Alle instellingen terugzetten': 'Reset all settings',
+    'Toepassen': 'Apply',
+    'Bezig…': 'Working…',
+    'Ingedrukt houden (of de toets V) toont het origineel': 'Hold down (or hold the V key) to show the original',
+    'Passend': 'Fit',
+    '100 %': '100%',
+    'Andere variant': 'New Variant',
+    'variant {0}': 'variant {0}',
+    'Ware grootte laden…': 'Loading actual size…',
+    'Dit lukt niet in de voorvertoning.': 'This does not work in the preview.',
+    'De foto kon niet op ware grootte worden gelezen.': 'The photo could not be read at actual size.',
+    'Je selectie bevat geen foto.': 'Your selection contains no photo.',
+    'Er is niets geselecteerd.': 'Nothing is selected.',
+    "Op alle {0} geselecteerde foto's (voorbeeld: de eerste).": 'Applies to all {0} selected photos (preview: the first).',
+    'Een CMYK-foto wordt na toepassen RGB.': 'A CMYK photo becomes RGB once applied.',
+    'Dit document is alleen-lezen: je kunt kijken, niet toepassen.': 'This document is read-only: you can look, but not apply.',
+    '100 % · {0} × {1} px · sleep om te verschuiven': '100% · {0} × {1} px · drag to pan',
+    'Bezig met de foto op volle resolutie…': 'Processing the photo at full resolution…',
+    'Bezig met foto {0} van {1}…': 'Processing photo {0} of {1}…',
+    'Het toepassen is niet gelukt.': 'Applying failed.',
+    'Selecteer eerst een foto (Bestand › Plaatsen).': 'Select a photo first (File › Place).',
+    'Je selectie bevat vormen, maar geen foto. Klik een foto aan en open dit venster opnieuw.':
+      'Your selection contains shapes, but no photo. Click a photo and open this window again.',
+    'Klik een foto aan en open dit venster opnieuw.': 'Click a photo and open this window again.',
+    'Voorvertoning laden…': 'Loading preview…',
+    'De foto kon niet worden gelezen.': 'The photo could not be read.',
+    'Sterkte': 'Strength',
+    'Korrelgrootte': 'Grain size',
+    'fijn': 'fine',
+    'grof': 'coarse',
+    'Groeit mee met de foto: op een grote foto worden de korrels in pixels groter.':
+      'Scales with the photo: on a large photo the grains are larger in pixels.',
+    'Ruwheid': 'Roughness',
+    'zacht': 'soft',
+    'ruw': 'rough',
+    'Kleur in de korrel': 'Colour in the grain',
+    'zwart-wit': 'black and white',
+    'kleur': 'colour',
+    'Verdeling': 'Distribution',
+    'Als film': 'Like film',
+    'Meer korrel in de middentonen, minder in wit en diep zwart': 'More grain in the midtones, less in white and deep black',
+    'Overal gelijk': 'Even',
+    'Even veel korrel in licht en donker': 'The same amount of grain in light and dark areas',
+    'Zwart-witkorrel': 'Black and white grain',
+    'Korrel met wat kleur': 'Grain with some colour',
+    'Kleurkorrel': 'Colour grain',
+    '{0}, {1} % sterk, korrels van ongeveer {2} px op de volle foto.': '{0}, {1}% strength, grains of about {2} px in the full photo.',
+    'Kies 100 % om de korrel echt te zien.': 'Choose 100% to see the actual grain.',
+    'Filmkorrel toegevoegd aan {0}.': 'Film grain added to {0}.',
+    '{0} foto': '{0} photo',
+    "{0} foto's": '{0} photos',
+  },
+});
+
 // ---- Het fotovenster ---------------------------------------------------------
 // Dezelfde opbouw in alle fotobewerkers: links een grote live voorvertoning,
 // rechts de instellingen, onderin een samenvatting en Toepassen.
@@ -24,7 +87,7 @@ function el(tag, opties = {}, ...kinderen) {
 }
 
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
-const getalTekst = (n, d = 0) => Number(n).toLocaleString('nl-NL', { minimumFractionDigits: d, maximumFractionDigits: d });
+const getalTekst = (n, d = 0) => Number(n).toLocaleString(vexel.locale, { minimumFractionDigits: d, maximumFractionDigits: d });
 const pauze = () => new Promise((klaar) => requestAnimationFrame(() => setTimeout(klaar, 0)));
 const meervoud = (n, een, veel) => `${getalTekst(n)} ${n === 1 ? een : veel}`;
 
@@ -140,7 +203,7 @@ async function fotoVenster(def) {
   const voorNa = el('button', { klasse: 'knop', type: 'button', tekst: 'Voor/na', title: 'Ingedrukt houden (of de toets V) toont het origineel' });
   const maatTekst = el('span', { klasse: 'uitleg' });
   let modus = 'passend';
-  const zoomKeus = def.ware ? keuzeKnoppen([['passend', 'Passend'], ['ware', '100 %']], () => modus, (v) => {
+  const zoomKeus = def.ware ? keuzeKnoppen([['passend', 'Passend'], ['ware', vexel.t('100 %')]], () => modus, (v) => {
     modus = v;
     zetModus();
   }) : null;
@@ -274,7 +337,7 @@ async function fotoVenster(def) {
   }
 
   function toonLeeg(kop, uitleg) {
-    leeg.replaceChildren(el('strong', { tekst: kop }), uitleg ? el('span', { klasse: 'uitleg', tekst: uitleg }) : null);
+    leeg.replaceChildren(el('strong', { tekst: kop }), uitleg ? el('span', { klasse: 'uitleg', tekst: uitleg }) : '');
     leeg.hidden = false;
   }
 

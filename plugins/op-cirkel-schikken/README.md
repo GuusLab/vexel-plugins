@@ -47,3 +47,16 @@ onthouden; de straal wordt elke keer opnieuw passend voorgesteld.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Spaces the selected objects evenly on a circle or arc.
+
+Select at least two objects and choose **Arrange on Circle…**. Set the **Radius**
+(**Fit** picks one at which the objects do not touch), the **Centre point**,
+**Start angle** and **Arc**, and choose the **Order**, **Direction** and
+**Rotation**. The preview shows the old places dashed and the new ones in colour.
+Click **Arrange**; one undo puts everything back.
+
+Permissions: reading the selection (to know which objects there are and where)
+and changing the document (to move and rotate them).

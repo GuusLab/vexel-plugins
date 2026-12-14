@@ -51,3 +51,16 @@ kleurprofiel van het document.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Gives a photo a digital glitch: shifted colour channels, displaced strips, scan
+lines and noise blocks.
+
+Select one or more photos and choose **Glitch…**. Set the sliders and click
+**New Variant** until the strips and blocks fall nicely; the same settings and
+variant always give the same result. Hold **Before/After** (or the V key) to see
+the original, then click **Apply**. A CMYK photo becomes RGB.
+
+Permissions: reading the selection (to find the photos), reading pixels (to show
+and process them) and replacing pixels (to put the result back).

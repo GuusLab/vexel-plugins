@@ -3,6 +3,53 @@
 // Eigen werk van GuusLab, MIT-licentie.
 'use strict';
 
+// Engels (API 1.3): de Nederlandse tekst in de code is de sleutel. Vexel vertaalt daarmee het venster en
+// de meldingen. Wat niet in het venster komt (namen en tekst in het document, canvas) gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    Korrel: 'Grain',
+    Papiervezel: 'Paper fibre',
+    'Vlekken (grunge)': 'Stains (grunge)',
+    Rasterpunten: 'Halftone dots',
+    Krassen: 'Scratches',
+    'Een stukje op de resolutie van het resultaat': 'A detail at the resolution of the result',
+    Soort: 'Type',
+    Uiterlijk: 'Appearance',
+    Kleur: 'Colour',
+    'Zwart of wit werkt vaak het best': 'Black or white often works best',
+    Dekking: 'Opacity',
+    Grootte: 'Size',
+    Dichtheid: 'Density',
+    'Dubbelklik om terug te zetten': 'Double-click to reset',
+    Maat: 'Dimensions',
+    Vlak: 'Area',
+    Tekengebied: 'Artboard',
+    'Tekengebied met afloop': 'Artboard with bleed',
+    'Kader van de selectie': 'Selection bounds',
+    'Kader van de selectie (niets geselecteerd)': 'Selection bounds (nothing selected)',
+    Resolutie: 'Resolution',
+    '150 ppi (scherm, snel)': '150 ppi (screen, fast)',
+    '300 ppi (drukwerk)': '300 ppi (print)',
+    'Voorbeeld op': 'Preview on',
+    'Licht papier': 'Light paper',
+    'Donker vlak': 'Dark surface',
+    'Ruitjes (doorzichtig)': 'Checkerboard (transparent)',
+    'Andere variant': 'New Variation',
+    'Zelfde instellingen, ander toeval': 'Same settings, different randomness',
+    Standaard: 'Reset',
+    Annuleren: 'Cancel',
+    'Textuur maken': 'Make Texture',
+    '{0} × {1} px bij {2} ppi': '{0} × {1} px at {2} ppi',
+    'resolutie verlaagd (hooguit 16 miljoen pixels)': 'resolution lowered (16 million pixels at most)',
+    'dit document is alleen-lezen': 'this document is read-only',
+    'Dit document is alleen-lezen; er kan geen textuur bij.': 'This document is read-only; no texture can be added.',
+    'Bezig…': 'Working…',
+    'De textuur wordt gemaakt…': 'Making the texture…',
+    'Textuur: {0}': 'Texture: {0}',
+    'Textuur gemaakt: {0}, {1} × {2} px.': 'Texture made: {0}, {1} × {2} px.',
+  },
+});
+
 // ---- algemene hulpjes -------------------------------------------------------
 
 function maak(tag, opties = {}, ...kinderen) {
@@ -19,7 +66,7 @@ function maak(tag, opties = {}, ...kinderen) {
 }
 
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
-const getal = (n, cijfers = 0) => n.toLocaleString('nl-NL', { minimumFractionDigits: cijfers, maximumFractionDigits: cijfers });
+const getal = (n, cijfers = 0) => n.toLocaleString(vexel.locale, { minimumFractionDigits: cijfers, maximumFractionDigits: cijfers });
 const metTeken = (n, cijfers = 0) => {
   if (Math.abs(n) < Math.pow(10, -cijfers) / 2) return getal(0, cijfers);
   return (n > 0 ? '+' : '−') + getal(Math.abs(n), cijfers);
@@ -292,7 +339,7 @@ input[type=range]:focus{outline:none}input[type=range]:focus::-webkit-slider-thu
 
 const MAXPX = 16000000;
 const MAXZIJDE = 16384;
-const naam = (s) => (SOORTEN.find(([k]) => k === s) || SOORTEN[0])[1];
+const naam = (s) => vexel.t((SOORTEN.find(([k]) => k === s) || SOORTEN[0])[1]);
 
 async function venster() {
   document.head.append(maak('style', { tekst: STIJL }));
@@ -463,9 +510,9 @@ async function venster() {
     legOp(detail, textuur(w, mm, vak, k, n, n), n, n);
     detailTekst.textContent = `Detail ${getal(zijde, 0)} × ${getal(zijde, 0)} mm`;
 
-    const delen = [`${naam(w.soort)} · ${getal(mm.b, 0)} × ${getal(mm.h, 0)} mm`, `${getal(m.pb)} × ${getal(m.ph)} px bij ${m.ppi} ppi`];
-    if (m.verlaagd) delen.push('resolutie verlaagd (hooguit 16 miljoen pixels)');
-    if (doc.alleenLezen) delen.push('dit document is alleen-lezen');
+    const delen = [`${naam(w.soort)} · ${getal(mm.b, 0)} × ${getal(mm.h, 0)} mm`, vexel.t('{0} × {1} px bij {2} ppi', getal(m.pb), getal(m.ph), m.ppi)];
+    if (m.verlaagd) delen.push(vexel.t('resolutie verlaagd (hooguit 16 miljoen pixels)'));
+    if (doc.alleenLezen) delen.push(vexel.t('dit document is alleen-lezen'));
     samenvatting.textContent = delen.join(' · ');
     samenvatting.title = samenvatting.textContent;
   }
@@ -518,10 +565,10 @@ async function venster() {
       const pixels = naarRgba(dek, w.kleur, w.dekking / 100);
       await vexel.maak([{
         soort: 'beeld', x: m.plek.x, y: m.plek.y, b: m.plek.b, h: m.plek.h,
-        naam: 'Textuur: ' + naam(w.soort).toLowerCase(),
+        naam: vexel.t('Textuur: {0}', naam(w.soort).toLowerCase()),
         pixels: { breedte: m.pb, hoogte: m.ph, pixels },
       }]);
-      vexel.melding(`Textuur gemaakt: ${naam(w.soort).toLowerCase()}, ${getal(m.pb)} × ${getal(m.ph)} px.`, 'ok');
+      vexel.melding(vexel.t('Textuur gemaakt: {0}, {1} × {2} px.', naam(w.soort).toLowerCase(), getal(m.pb), getal(m.ph)), 'ok');
       vexel.sluit();
     } catch (fout) {
       vexel.melding(fout.message, 'fout');

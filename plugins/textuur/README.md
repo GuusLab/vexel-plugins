@@ -52,3 +52,15 @@ het kleurprofiel van het document.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Texture makes a transparent texture image to lay over your design. Choose **Plugins ›
+Make Texture…** and a **Type**: grain, paper fibre, stains, halftone dots or scratches.
+Set **Colour**, **Opacity**, **Size** and **Density**, the **Area** (artboard, artboard
+with bleed or the selection bounds) and the **Resolution**. **New Variation** keeps the
+settings and changes the randomness. Click **Make Texture** to place the image.
+
+Permissions: reading the selection (`selectie.lezen`), only for its bounds; changing
+the document (`document.schrijven`) and adding images (`beeld.schrijven`), to place the
+texture.

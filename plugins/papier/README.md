@@ -48,3 +48,15 @@ Papier leest je selectie niet en bewaart alleen zijn eigen instellingen.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+**Paper** puts writing or drawing paper on the artboard: ruled lines, squares, dots,
+graph paper, an isometric grid, hexagons or music staves. Choose
+**Plugins › Paper…**, pick the **Type**, set its size, the **Stroke weight**, the
+**Colour** and the four margins (ruled lines and squares can also get a **Margin
+line**), and click **Make Paper**. Each type remembers its own size, stroke weight
+and colour. The result is one group, with one path per layer of lines.
+
+Permission: **change the document** (`document.schrijven`), to draw the lines.
+Your selection is never read.

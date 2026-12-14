@@ -4,8 +4,80 @@
 // Eigen werk, MIT-licentie (zie de README van deze repo).
 'use strict';
 
+// De Nederlandse tekst is de sleutel; Vexel vertaalt het venster en de meldingen.
+// Wat in het document of op een canvas komt gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    'Knop {n}': 'Button {n}',
+    Pad: 'Path',
+    'Samengesteld pad': 'Compound path',
+    Tekst: 'Text',
+    Groep: 'Group',
+    Knipgroep: 'Clip group',
+    Foto: 'Photo',
+    Rechthoek: 'Rectangle',
+    Ellips: 'Ellipse',
+    Symbool: 'Symbol',
+    Object: 'Object',
+    Naam: 'Name',
+    'Nieuwe naam volgens patroon': 'New name from pattern',
+    'Huidige naam houden': 'Keep current name',
+    Patroon: 'Pattern',
+    'Bijvoorbeeld: Knop {n}': 'For example: Button {n}',
+    Gebruik: 'Use',
+    '(nummer),': '(number),',
+    '{naam}': '{name}',
+    '(huidige naam),': '(current name),',
+    '{soort}': '{type}',
+    '{b}': '{w}',
+    en: 'and',
+    '(breedte en hoogte in mm).': '(width and height in mm).',
+    'Begin bij': 'Start at',
+    Stap: 'Step',
+    Cijfers: 'Digits',
+    Volgorde: 'Order',
+    'Leesvolgorde (rij voor rij)': 'Reading order (row by row)',
+    'Van links naar rechts': 'Left to right',
+    'Van boven naar onder': 'Top to bottom',
+    'Volgorde van de lagen': 'Layer order',
+    Omgekeerd: 'Reversed',
+    Zoeken: 'Find',
+    'Zoek (mag leeg)': 'Find (optional)',
+    'Vervangen door': 'Replace with',
+    'Vervang door': 'Replace with',
+    Hoofdlettergevoelig: 'Match case',
+    'Zoek met patroon': 'Regular expression',
+    'Zoek met een reguliere expressie; in de vervanging werken $1, $2 …': 'Find with a regular expression; $1, $2 … work in the replacement',
+    Hoofdletters: 'Letter case',
+    'Zoals het is': 'As is',
+    HOOFDLETTERS: 'UPPERCASE',
+    'kleine letters': 'lowercase',
+    'Elk Woord Een Hoofdletter': 'Title Case',
+    'Eerste letter hoofdletter': 'Sentence case',
+    'Voorvertoning van de nieuwe namen': 'Preview of the new names',
+    Hernoemen: 'Rename',
+    Annuleren: 'Cancel',
+    '(geen naam)': '(no name)',
+    'Dit zoekpatroon klopt niet (sluit elk haakje). Zet “Zoek met patroon” uit om gewoon op tekst te zoeken.':
+      'This search pattern is not valid (close every bracket). Turn off “Regular expression” to search for plain text.',
+    'Er is niets geselecteerd. Sluit dit venster, selecteer de objecten die je wilt hernoemen en kies Objecten hernoemen opnieuw.':
+      'Nothing is selected. Close this window, select the objects you want to rename and choose Rename Objects again.',
+    'Selecteer eerst een of meer objecten.': 'Select one or more objects first.',
+    'Dit document is alleen-lezen; je kunt hier niets hernoemen.': 'This document is read-only; you cannot rename anything here.',
+    'Bij deze selectie verandert er niets.': 'Nothing changes for this selection.',
+    'Bij deze {0} objecten verandert er niets.': 'Nothing changes for these {0} objects.',
+    '{0} van {1} object krijgt een nieuwe naam.': '{0} of {1} object gets a new name.',
+    '{0} van {1} objecten krijgen een nieuwe naam.': '{0} of {1} objects get a new name.',
+    'Let op: sommige namen komen dubbel voor (geel); gebruik {n} voor een nummer.':
+      'Note: some names occur more than once (yellow); use {n} for a number.',
+    'Eén object hernoemd.': 'One object renamed.',
+    '{0} objecten hernoemd.': '{0} objects renamed.',
+    'Hernoemen lukte niet.': 'Renaming failed.',
+  },
+});
+
 const STANDAARD = {
-  basis: 'patroon', patroon: 'Knop {n}', begin: 1, stap: 1, cijfers: 1,
+  basis: 'patroon', patroon: vexel.t('Knop {n}'), begin: 1, stap: 1, cijfers: 1,
   volgorde: 'lezen', omkeren: false, zoek: '', vervang: '', hoofdgevoelig: false, regex: false, letters: 'zelfde',
 };
 
@@ -13,6 +85,7 @@ const SOORTNAAM = {
   pad: 'Pad', samengesteld: 'Samengesteld pad', tekst: 'Tekst', groep: 'Groep', knipgroep: 'Knipgroep',
   beeld: 'Foto', rechthoek: 'Rechthoek', ellips: 'Ellips', symbool: 'Symbool',
 };
+const soortNaam = (o) => vexel.t(SOORTNAAM[o.soort] || 'Object');
 
 // ---- venster-hulpjes ----------------------------------------------------------
 
@@ -103,7 +176,10 @@ function letterVan(n) {
   return s;
 }
 
-const mmTekst = (pt) => String(Math.round(vexel.naarMm(pt) * 10) / 10).replace('.', ',');
+const mmTekst = (pt) => {
+  const n = String(Math.round(vexel.naarMm(pt) * 10) / 10);
+  return vexel.taal === 'nl' ? n.replace('.', ',') : n;
+};
 
 function hoofdletters(tekst, soort) {
   if (soort === 'hoofd') return tekst.toLocaleUpperCase('nl');
@@ -145,14 +221,15 @@ function nieuweNamen(items, w) {
     if (w.basis === 'patroon') {
       const teken = nummer < 0 ? '-' : '';
       const n = teken + String(Math.abs(nummer)).padStart(w.cijfers, '0');
-      naam = w.patroon.replace(/\{(n|a|naam|soort|b|h|i)\}/gi, (_, sleutel) => {
+      // de Engelse namen ({name}, {type}, {w}) werken in elke taal, net als de Nederlandse
+      naam = w.patroon.replace(/\{(n|a|naam|name|soort|type|b|w|h|i)\}/gi, (_, sleutel) => {
         const s = sleutel.toLowerCase();
         if (s === 'n') return n;
         if (s === 'a') return letterVan(nummer);
         if (s === 'i') return String(i + 1);
-        if (s === 'naam') return oud || SOORTNAAM[o.soort] || 'Object';
-        if (s === 'soort') return SOORTNAAM[o.soort] || 'Object';
-        if (s === 'b') return o.kader ? mmTekst(o.kader.b) : '';
+        if (s === 'naam' || s === 'name') return oud || soortNaam(o);
+        if (s === 'soort' || s === 'type') return soortNaam(o);
+        if (s === 'b' || s === 'w') return o.kader ? mmTekst(o.kader.b) : '';
         return o.kader ? mmTekst(o.kader.h) : '';
       });
     } else naam = oud;
@@ -265,9 +342,9 @@ async function toonVenster() {
       const dubbel = telling.get(r.nieuw) > 1 && w.basis === 'patroon';
       lijstEl.append(maak('div', { klasse: 'r' + (dubbel ? ' dubbel' : ''), role: 'listitem' },
         maak('span', { klasse: 'nr', tekst: String(i + 1) }),
-        maak('span', { klasse: 'oud' + (r.oud ? '' : ' leeg'), tekst: r.oud || SOORTNAAM[r.o.soort] || 'Object', title: r.oud }),
+        maak('span', { klasse: 'oud' + (r.oud ? '' : ' leeg'), tekst: r.oud || soortNaam(r.o), title: r.oud, 'data-niet-vertalen': '' }),
         maak('span', { klasse: 'pijl', tekst: '›', 'aria-hidden': 'true' }),
-        maak('span', { klasse: 'nieuw' + (anders ? ' anders' : '') + (r.nieuw ? '' : ' leeg'), tekst: r.nieuw || '(geen naam)', title: r.nieuw })));
+        maak('span', { klasse: 'nieuw' + (anders ? ' anders' : '') + (r.nieuw ? '' : ' leeg'), tekst: r.nieuw || vexel.t('(geen naam)'), title: r.nieuw, 'data-niet-vertalen': '' })));
     });
     const veranderd = laatste.lijst.filter((r) => r.nieuw !== r.oud).length;
     const dubbele = [...telling.values()].filter((n) => n > 1).length;

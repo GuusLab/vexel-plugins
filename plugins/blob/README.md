@@ -44,3 +44,16 @@ Blob leest je selectie niet en bewaart alleen zijn eigen instellingen.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+**Blob** draws organic, flowing shapes: a single blob, or a composition of up to
+six overlapping blobs in a colour palette.
+
+Choose **Plugins › Make Blob…**, set the number of **Blobs**, the **Lobes**,
+**Irregularity** and **Width**, and pick **Filled** or **Outline only** with a
+**Palette**. **New Shape** gives another variant; the same seed number always
+gives the same shape. **Make Blob** places the result in the centre of the artboard.
+
+Permission: *edit the document* (`document.schrijven`), to draw the blobs. The
+plugin does not read your selection.

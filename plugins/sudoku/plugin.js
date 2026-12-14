@@ -2,6 +2,70 @@
 // Eigen werk, MIT-licentie (zie de README van deze repo).
 'use strict';
 
+// De Nederlandse tekst in de code is de sleutel; Vexel vertaalt het venster en de
+// meldingen. Wat in het document of op een canvas komt, gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    Makkelijk: 'Easy',
+    Gemiddeld: 'Medium',
+    Moeilijk: 'Hard',
+    'Heel moeilijk': 'Very hard',
+    'Er is te weinig ruimte: elk raster wordt maar {0} mm. Kies minder puzzels of een kleinere marge.':
+    'There is not enough room: each grid would be only {0} mm. Choose fewer puzzles or a smaller margin.',
+    'Dunne lijnen': 'Thin lines',
+    'Dikke lijnen': 'Thick lines',
+    Rand: 'Border',
+    Kop: 'Heading',
+    Code: 'Code',
+    Raster: 'Grid',
+    'Gegeven cijfers ({0})': 'Given digits ({0})',
+    'Oplossing {0}': 'Solution {0}',
+    Titel: 'Title',
+    "Sudoku's": 'Sudokus',
+    'Oplossingen (verborgen)': 'Solutions (hidden)',
+    Oplossingen: 'Solutions',
+    Scheidingslijn: 'Divider',
+    Nummer: 'Number',
+    Cijfers: 'Digits',
+    'Vlak (hulplijn)': 'Area (guide)',
+    '{0}: oplossingen': '{0}: solutions',
+    Gegeven: 'Given',
+    Ingevuld: 'Filled in',
+    'Oplossingen (apart vlak)': 'Solutions (separate area)',
+    '9 × 9 (klassiek)': '9 × 9 (classic)',
+    '6 × 6 (voor kinderen)': '6 × 6 (for children)',
+    'Verborgen in het raster (laag aanzetten)': 'Hidden in the grid (show the layer)',
+    'Klein onderaan het vel': 'Small at the bottom of the sheet',
+    'Op een apart vlak naast het vel': 'Separately, next to the sheet',
+    'Geen titel': 'No title',
+    'Nummer en niveau boven elk raster': 'Number and level above each grid',
+    Andere: 'New',
+    'Kies een nieuw zaadje: andere puzzels': 'Pick a new seed: different puzzles',
+    'Sudoku’s maken': 'Make Sudokus',
+    Annuleren: 'Cancel',
+    Zaadje: 'Seed',
+    Moeilijkheid: 'Difficulty',
+    'Aantal puzzels': 'Puzzles',
+    Marge: 'Margin',
+    Oplossing: 'Solution',
+    '1 puzzel van {0} × {1} mm · {2} · {3} · {4} cijfers gegeven.': '1 puzzle of {0} × {1} mm · {2} · {3} · {4} digits given.',
+    '{0} puzzels van {1} × {2} mm · {3} · {4} · {5} cijfers gegeven.': '{0} puzzles of {1} × {2} mm · {3} · {4} · {5} digits given.',
+    'Elke puzzel heeft precies één oplossing.': 'Every puzzle has exactly one solution.',
+    'Niet elke puzzel haalt dit niveau helemaal; probeer een ander zaadje.': 'Not every puzzle quite reaches this level; try another seed.',
+    'De oplossingen komen rechts naast het tekengebied.': 'The solutions go to the right of the artboard.',
+    'Dit document is alleen-lezen; je kunt hier geen sudoku’s maken.': 'This document is read-only; you cannot make sudokus here.',
+    'Bezig met de puzzel…': 'Making the puzzle…',
+    'Bezig met {0} puzzels…': 'Making {0} puzzles…',
+    'Dit document is alleen-lezen.': 'This document is read-only.',
+    '1 sudoku gemaakt': '1 sudoku made',
+    '{0} sudoku’s gemaakt': '{0} sudokus made',
+    'de oplossingen staan verborgen in het lagenpaneel.': 'the solutions are hidden in the Layers panel.',
+    'de oplossingen staan onderaan.': 'the solutions are at the bottom.',
+    'de oplossingen staan naast het tekengebied.': 'the solutions are next to the artboard.',
+    'De sudoku’s konden niet worden gemaakt.': 'The sudokus could not be made.',
+  },
+});
+
 // ---- kleine hulpjes (venster, getallen, kleuren, toeval) ---------------------
 
 const PT = vexel.mm(1);
@@ -56,8 +120,8 @@ const leesGetal = (veld, terugval) => {
   return String(veld.value).trim() !== '' && Number.isFinite(n) ? n : terugval;
 };
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
-const mmTekst = (n, dec = 1) => (Math.abs(n) < 0.005 ? 0 : n).toLocaleString('nl-NL', { maximumFractionDigits: dec });
-const getalTekst = (n) => n.toLocaleString('nl-NL');
+const mmTekst = (n, dec = 1) => (Math.abs(n) < 0.005 ? 0 : n).toLocaleString(vexel.locale, { maximumFractionDigits: dec });
+const getalTekst = (n) => n.toLocaleString(vexel.locale);
 const themaKleur = (naam, terugval) => getComputedStyle(document.documentElement).getPropertyValue(naam).trim() || terugval;
 
 /** Een kleur voor het document: CMYK in een CMYK-document, anders hex. */
@@ -425,9 +489,9 @@ function rasterVormen(s, x, y, zijde, dik, dun, kleur, naam) {
   return {
     soort: 'groep', naam,
     kinderen: [
-      { soort: 'pad', naam: 'Dunne lijnen', subpaden: dunne, vulling: null, lijn: kleur, lijndikte: dun, lijneinde: 'butt' },
-      { soort: 'pad', naam: 'Dikke lijnen', subpaden: dikke, vulling: null, lijn: kleur, lijndikte: dik, lijneinde: 'butt' },
-      { soort: 'rechthoek', naam: 'Rand', x, y, b: zijde, h: zijde, vulling: null, lijn: kleur, lijndikte: dik * 1.3, lijnhoek: 'miter' },
+      { soort: 'pad', naam: vexel.t('Dunne lijnen'), subpaden: dunne, vulling: null, lijn: kleur, lijndikte: dun, lijneinde: 'butt' },
+      { soort: 'pad', naam: vexel.t('Dikke lijnen'), subpaden: dikke, vulling: null, lijn: kleur, lijndikte: dik, lijneinde: 'butt' },
+      { soort: 'rechthoek', naam: vexel.t('Rand'), x, y, b: zijde, h: zijde, vulling: null, lijn: kleur, lijndikte: dik * 1.3, lijnhoek: 'miter' },
     ],
   };
 }
@@ -447,7 +511,7 @@ function cijferVormen(s, waarden, filter, x, y, zijde, kleur, gewicht) {
 
 function bouwVormen(w, puzzels, lay, cmyk) {
   const s = SOORTEN[w.grootte];
-  const niv = NIVEAUS[w.niveau];
+  const niveau = vexel.t(NIVEAUS[w.niveau].naam).toLowerCase();
   const zwart = kleurIn([0, 0, 0, 100], '#1a1a1a', cmyk);
   const grijs = kleurIn([0, 0, 0, 55], '#7a7a7a', cmyk);
   const blauw = kleurIn([100, 45, 0, 10], '#0a6fc2', cmyk);
@@ -460,60 +524,60 @@ function bouwVormen(w, puzzels, lay, cmyk) {
     const y = lay.plekken[i].y * PT;
     const kinderen = [];
     if (w.labels) {
-      kinderen.push({ soort: 'tekst', naam: 'Kop', x, y: y - 2.2 * PT, inhoud: `Sudoku ${i + 1} · ${niv.naam.toLowerCase()}`, grootte: 9, gewicht: 600, vulling: zwart });
-      kinderen.push({ soort: 'tekst', naam: 'Code', x: x + zijde, y: y - 2.2 * PT, inhoud: `#${w.zaad}-${i + 1}`, grootte: 7, uitlijning: 'rechts', vulling: grijs });
+      kinderen.push({ soort: 'tekst', naam: vexel.t('Kop'), x, y: y - 2.2 * PT, inhoud: `Sudoku ${i + 1} · ${niveau}`, grootte: 9, gewicht: 600, vulling: zwart });
+      kinderen.push({ soort: 'tekst', naam: vexel.t('Code'), x: x + zijde, y: y - 2.2 * PT, inhoud: `#${w.zaad}-${i + 1}`, grootte: 7, uitlijning: 'rechts', vulling: grijs });
     }
-    kinderen.push(rasterVormen(s, x, y, zijde, dik, 0.5, zwart, 'Raster'));
-    kinderen.push({ soort: 'groep', naam: `Gegeven cijfers (${pz.gegeven})`, kinderen: cijferVormen(s, pz.puzzel, () => true, x, y, zijde, zwart, 500) });
-    groepen.push({ soort: 'groep', naam: `Sudoku ${i + 1} · ${niv.naam.toLowerCase()}`, kinderen });
+    kinderen.push(rasterVormen(s, x, y, zijde, dik, 0.5, zwart, vexel.t('Raster')));
+    kinderen.push({ soort: 'groep', naam: vexel.t('Gegeven cijfers ({0})', pz.gegeven), kinderen: cijferVormen(s, pz.puzzel, () => true, x, y, zijde, zwart, 500) });
+    groepen.push({ soort: 'groep', naam: `Sudoku ${i + 1} · ${niveau}`, kinderen });
     if (w.oplossing === 'verborgen') {
-      oplossingen.push({ soort: 'groep', naam: `Oplossing ${i + 1}`, kinderen: cijferVormen(s, pz.oplossing, (j) => !pz.puzzel[j], x, y, zijde, blauw, 400) });
+      oplossingen.push({ soort: 'groep', naam: vexel.t('Oplossing {0}', i + 1), kinderen: cijferVormen(s, pz.oplossing, (j) => !pz.puzzel[j], x, y, zijde, blauw, 400) });
     }
   });
   const uit = [];
   if (w.titel) {
-    uit.push({ soort: 'tekst', naam: 'Titel', x: lay.tb * PT / 2, y: lay.titelY * PT, inhoud: w.titel, grootte: 22, gewicht: 700, uitlijning: 'midden', letterafstand: 20, vulling: zwart });
+    uit.push({ soort: 'tekst', naam: vexel.t('Titel'), x: lay.tb * PT / 2, y: lay.titelY * PT, inhoud: w.titel, grootte: 22, gewicht: 700, uitlijning: 'midden', letterafstand: 20, vulling: zwart });
   }
-  uit.push({ soort: 'groep', naam: `Sudoku's · ${s.naam} · ${niv.naam.toLowerCase()}`, kinderen: groepen });
+  uit.push({ soort: 'groep', naam: `${vexel.t("Sudoku's")} · ${s.naam} · ${niveau}`, kinderen: groepen });
   if (w.oplossing === 'verborgen') {
-    uit.push({ soort: 'groep', naam: 'Oplossingen (verborgen)', zichtbaar: false, kinderen: oplossingen });
+    uit.push({ soort: 'groep', naam: vexel.t('Oplossingen (verborgen)'), zichtbaar: false, kinderen: oplossingen });
   } else if (w.oplossing === 'onderaan') {
     const sk = lay.strook.sk * PT;
-    const kinderen = [{ soort: 'tekst', naam: 'Kop', x: w.marge * PT, y: (lay.strook.y + 4) * PT, inhoud: 'Oplossingen', grootte: 8, gewicht: 600, vulling: grijs }];
+    const kinderen = [{ soort: 'tekst', naam: vexel.t('Kop'), x: w.marge * PT, y: (lay.strook.y + 4) * PT, inhoud: vexel.t('Oplossingen'), grootte: 8, gewicht: 600, vulling: grijs }];
     const yl = (lay.strook.y - 2) * PT;
-    const lijn = { soort: 'pad', naam: 'Scheidingslijn', subpaden: [lijnStuk(w.marge * PT, yl, (lay.tb - w.marge) * PT, yl)],
+    const lijn = { soort: 'pad', naam: vexel.t('Scheidingslijn'), subpaden: [lijnStuk(w.marge * PT, yl, (lay.tb - w.marge) * PT, yl)],
       vulling: null, lijn: grijs, lijndikte: 0.4, streep: [2, 2] };
     kinderen.push(lijn);
     puzzels.forEach((pz, i) => {
       const x = lay.strookPlekken[i].x * PT;
       const y = lay.strookPlekken[i].y * PT;
-      kinderen.push({ soort: 'groep', naam: `Oplossing ${i + 1}`, kinderen: [
-        { soort: 'tekst', naam: 'Nummer', x, y: y - 1.5 * PT, inhoud: String(i + 1), grootte: 6, gewicht: 600, vulling: grijs },
-        rasterVormen(s, x, y, sk, 0.7, 0.25, grijs, 'Raster'),
-        { soort: 'groep', naam: 'Cijfers', kinderen: cijferVormen(s, pz.oplossing, () => true, x, y, sk, zwart, 400) },
+      kinderen.push({ soort: 'groep', naam: vexel.t('Oplossing {0}', i + 1), kinderen: [
+        { soort: 'tekst', naam: vexel.t('Nummer'), x, y: y - 1.5 * PT, inhoud: String(i + 1), grootte: 6, gewicht: 600, vulling: grijs },
+        rasterVormen(s, x, y, sk, 0.7, 0.25, grijs, vexel.t('Raster')),
+        { soort: 'groep', naam: vexel.t('Cijfers'), kinderen: cijferVormen(s, pz.oplossing, () => true, x, y, sk, zwart, 400) },
       ] });
     });
-    uit.push({ soort: 'groep', naam: 'Oplossingen', kinderen });
+    uit.push({ soort: 'groep', naam: vexel.t('Oplossingen'), kinderen });
   } else {
     // op een apart vlak, rechts naast het tekengebied, in dezelfde indeling
     const dx = (lay.tb + 20) * PT;
-    const kinderen = [{ soort: 'rechthoek', naam: 'Vlak (hulplijn)', x: dx, y: 0, b: lay.tb * PT, h: lay.th * PT, vulling: null, lijn: grijs, lijndikte: 0.5, streep: [4, 3] }];
+    const kinderen = [{ soort: 'rechthoek', naam: vexel.t('Vlak (hulplijn)'), x: dx, y: 0, b: lay.tb * PT, h: lay.th * PT, vulling: null, lijn: grijs, lijndikte: 0.5, streep: [4, 3] }];
     if (w.titel) {
-      kinderen.push({ soort: 'tekst', naam: 'Titel', x: dx + lay.tb * PT / 2, y: lay.titelY * PT, inhoud: `${w.titel}: oplossingen`,
+      kinderen.push({ soort: 'tekst', naam: vexel.t('Titel'), x: dx + lay.tb * PT / 2, y: lay.titelY * PT, inhoud: vexel.t('{0}: oplossingen', w.titel),
         grootte: 22, gewicht: 700, uitlijning: 'midden', letterafstand: 20, vulling: zwart });
     }
     puzzels.forEach((pz, i) => {
       const x = dx + lay.plekken[i].x * PT;
       const y = lay.plekken[i].y * PT;
       const z = zijde;
-      kinderen.push({ soort: 'groep', naam: `Oplossing ${i + 1}`, kinderen: [
-        { soort: 'tekst', naam: 'Kop', x, y: y - 2.2 * PT, inhoud: `Oplossing ${i + 1}`, grootte: 9, gewicht: 600, vulling: zwart },
-        rasterVormen(s, x, y, z, dik, 0.5, zwart, 'Raster'),
-        { soort: 'groep', naam: 'Gegeven', kinderen: cijferVormen(s, pz.oplossing, (j) => Boolean(pz.puzzel[j]), x, y, z, zwart, 500) },
-        { soort: 'groep', naam: 'Ingevuld', kinderen: cijferVormen(s, pz.oplossing, (j) => !pz.puzzel[j], x, y, z, blauw, 400) },
+      kinderen.push({ soort: 'groep', naam: vexel.t('Oplossing {0}', i + 1), kinderen: [
+        { soort: 'tekst', naam: vexel.t('Kop'), x, y: y - 2.2 * PT, inhoud: vexel.t('Oplossing {0}', i + 1), grootte: 9, gewicht: 600, vulling: zwart },
+        rasterVormen(s, x, y, z, dik, 0.5, zwart, vexel.t('Raster')),
+        { soort: 'groep', naam: vexel.t('Gegeven'), kinderen: cijferVormen(s, pz.oplossing, (j) => Boolean(pz.puzzel[j]), x, y, z, zwart, 500) },
+        { soort: 'groep', naam: vexel.t('Ingevuld'), kinderen: cijferVormen(s, pz.oplossing, (j) => !pz.puzzel[j], x, y, z, blauw, 400) },
       ] });
     });
-    uit.push({ soort: 'groep', naam: 'Oplossingen (apart vlak)', kinderen });
+    uit.push({ soort: 'groep', naam: vexel.t('Oplossingen (apart vlak)'), kinderen });
   }
   return uit;
 }
@@ -624,7 +688,7 @@ async function toonVenster() {
       g.textAlign = 'center';
       g.textBaseline = 'alphabetic';
       g.fillText(w.titel, ox + lay.tb * s / 2, oy + lay.titelY * s);
-      if (naast) g.fillText(`${w.titel}: oplossingen`, ox + (lay.tb * 1.5 + 20) * s, oy + lay.titelY * s);
+      if (naast) g.fillText(vexel.t('{0}: oplossingen', w.titel), ox + (lay.tb * 1.5 + 20) * s, oy + lay.titelY * s);
     }
     lay.plekken.forEach((p, i) => {
       const pz = puzzels[i];
@@ -647,13 +711,17 @@ async function toonVenster() {
     const puzzels = [];
     let tekst;
     const klaar = () => {
-      const niv = NIVEAUS[w.niveau];
+      const niveau = vexel.t(NIVEAUS[w.niveau].naam).toLowerCase();
       const gegeven = puzzels.map((p) => p.gegeven);
       const vanTot = Math.min(...gegeven) === Math.max(...gegeven) ? `${gegeven[0]}` : `${Math.min(...gegeven)}–${Math.max(...gegeven)}`;
-      tekst = `${w.aantal} ${w.aantal === 1 ? 'puzzel' : 'puzzels'} van ${mmTekst(lay.zijde)} × ${mmTekst(lay.zijde)} mm · ${SOORTEN[w.grootte].naam} · `
-        + `${niv.naam.toLowerCase()} · ${vanTot} cijfers gegeven. Elke puzzel heeft precies één oplossing.`;
-      if (puzzels.some((p) => !p.gelukt)) tekst += ' Niet elke puzzel haalt dit niveau helemaal; probeer een ander zaadje.';
-      if (w.oplossing === 'naast') tekst += ' De oplossingen komen rechts naast het tekengebied.';
+      const maat = mmTekst(lay.zijde);
+      const raster = SOORTEN[w.grootte].naam;
+      tekst = w.aantal === 1
+        ? vexel.t('1 puzzel van {0} × {1} mm · {2} · {3} · {4} cijfers gegeven.', maat, maat, raster, niveau, vanTot)
+        : vexel.t('{0} puzzels van {1} × {2} mm · {3} · {4} · {5} cijfers gegeven.', w.aantal, maat, maat, raster, niveau, vanTot);
+      tekst += ` ${vexel.t('Elke puzzel heeft precies één oplossing.')}`;
+      if (puzzels.some((p) => !p.gelukt)) tekst += ` ${vexel.t('Niet elke puzzel haalt dit niveau helemaal; probeer een ander zaadje.')}`;
+      if (w.oplossing === 'naast') tekst += ` ${vexel.t('De oplossingen komen rechts naast het tekengebied.')}`;
       toon(tekst, false);
       maakKnop.disabled = doc.alleenLezen;
     };

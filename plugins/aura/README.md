@@ -41,3 +41,14 @@ Aura leest je selectie niet en bewaart alleen zijn eigen instellingen.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Aura fills the artboard with soft patches of colour that blend into each other,
+entirely in vectors. Set the **Count**, **Size**, **Softness** (layers per
+patch) and **Intensity**, pick a **Palette** or change the colours yourself,
+click **New Aura** until you like it and then **Make Aura**. The result is one
+group behind everything else on the artboard, running into the bleed.
+
+Permission: *change the document* (`document.schrijven`), to draw the patches.
+Aura does not read your selection and stores only its own settings.

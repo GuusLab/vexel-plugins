@@ -2,6 +2,65 @@
 // Eigen werk van GuusLab, MIT-licentie.
 'use strict';
 
+// Plugin-API 1.3: de Nederlandse tekst in de code is de sleutel. Vexel vertaalt het venster en
+// de meldingen zelf; wat in de tekening komt (namen, tekst op een canvas) gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    'Eigen kleuren': 'Custom colours',
+    'Kleur {0}': 'Colour {0}',
+    'Variant (zaadje)': 'Variant (seed)',
+    Annuleren: 'Cancel',
+    'Dit document is alleen-lezen: maak een kopie om hierin te tekenen.': 'This document is read-only: make a copy to draw in it.',
+    'Dat is te veel in één keer ({0} vormen, {1} punten). Kies minder of grotere elementen.':
+      'That is too much at once ({0} shapes, {1} points). Choose fewer or larger elements.',
+    'Dat lukte niet. Probeer het nog eens.': 'That did not work. Please try again.',
+    'NU\n-25%': 'NOW\n-25%',
+    'Prijsster (scherpe punten)': 'Price burst (sharp points)',
+    'Zonnebadge (golfrand)': 'Sun badge (wavy edge)',
+    'Rozet met lintjes': 'Rosette with ribbons',
+    'Cirkel met dubbele rand': 'Circle with double border',
+    'Schild met dubbele rand': 'Shield with double border',
+    'Rood en geel': 'Red and yellow',
+    'Geel en zwart': 'Yellow and black',
+    'Groen en zand': 'Green and sand',
+    'Zwart en goud': 'Black and gold',
+    Blauw: 'Blue',
+    Roze: 'Pink',
+    Lintjes: 'Ribbons',
+    'Lint links': 'Left ribbon',
+    'Lint rechts': 'Right ribbon',
+    Vorm: 'Shape',
+    Binnenrand: 'Inner border',
+    'Binnenrand 2': 'Inner border 2',
+    Tekst: 'Text',
+    Stippellijn: 'Dotted line',
+    Lijn: 'Solid line',
+    Geen: 'None',
+    Punten: 'Points',
+    Diepte: 'Depth',
+    'Badge maken': 'Make Badge',
+    'Enter in de tekst maakt een nieuwe regel.': 'Press Enter in the text for a new line.',
+    Soort: 'Type',
+    Breedte: 'Width',
+    Kanteling: 'Tilt',
+    'Tekst en kleur': 'Text and colour',
+    Tekstgrootte: 'Text size',
+    Palet: 'Palette',
+    'Vorm · tekst · lint': 'Shape · text · ribbon',
+    'Hooguit 4 regels tekst: haal er een paar weg.': 'Use at most 4 lines of text: remove a few.',
+    Prijsster: 'Price burst',
+    Zonnebadge: 'Sun badge',
+    Rozet: 'Rosette',
+    Cirkelbadge: 'Circle badge',
+    Schild: 'Shield',
+    '{0} van {1} mm met {2} {3} tekst, als één groep.': '{0} of {1} mm with {2} {3} of text, as one group.',
+    geen: 'no',
+    regel: 'line',
+    regels: 'lines',
+    'Badge gemaakt.': 'Badge made.',
+  },
+});
+
 // ---- algemene hulpjes -------------------------------------------------------
 
 function maak(tag, opties = {}, ...kinderen) {
@@ -22,7 +81,7 @@ const leesGetal = (veld, terugval) => {
   return Number.isFinite(n) ? n : terugval;
 };
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
-const getal = (n, cijfers = 1) => n.toLocaleString('nl-NL', { maximumFractionDigits: cijfers });
+const getal = (n, cijfers = 1) => n.toLocaleString(vexel.locale, { maximumFractionDigits: cijfers });
 const css = (naam, terugval) => getComputedStyle(document.documentElement).getPropertyValue(naam).trim() || terugval;
 const PT_NAAR_MM = 25.4 / 72;
 
@@ -522,7 +581,7 @@ function kaderVan(subpaden) {
 
 const STANDAARD = {
   vorm: 'ster', punten: 20, diepte: 14, binnenrand: 'stippel', maat: 50, kanteling: -8,
-  tekst: 'NU\n-25%', tekstgrootte: 100, palet: 'rood', kleuren: null,
+  tekst: vexel.t('NU\n-25%'), tekstgrootte: 100, palet: 'rood', kleuren: null,
 };
 
 const VORMEN = [
@@ -650,14 +709,14 @@ function bouwVormen(w, cx, cy, cmyk) {
     const [l1, l2] = lintjes(R).map(plek);
     kinderen.push({
       soort: 'groep',
-      naam: 'Lintjes',
+      naam: vexel.t('Lintjes'),
       kinderen: [
-        { soort: 'pad', naam: 'Lint links', subpaden: [l1], vulling: kleurVoor(kAccent, cmyk), lijn: null, lijndikte: 0 },
-        { soort: 'pad', naam: 'Lint rechts', subpaden: [l2], vulling: kleurVoor(mengHex(kAccent, '#000000', 0.18), cmyk), lijn: null, lijndikte: 0 },
+        { soort: 'pad', naam: vexel.t('Lint links'), subpaden: [l1], vulling: kleurVoor(kAccent, cmyk), lijn: null, lijndikte: 0 },
+        { soort: 'pad', naam: vexel.t('Lint rechts'), subpaden: [l2], vulling: kleurVoor(mengHex(kAccent, '#000000', 0.18), cmyk), lijn: null, lijndikte: 0 },
       ],
     });
   }
-  kinderen.push({ soort: 'pad', naam: 'Vorm', subpaden: [plek(buitenrand(w, R))], vulling: kleurVoor(kVorm, cmyk), lijn: null, lijndikte: 0 });
+  kinderen.push({ soort: 'pad', naam: vexel.t('Vorm'), subpaden: [plek(buitenrand(w, R))], vulling: kleurVoor(kVorm, cmyk), lijn: null, lijndikte: 0 });
 
   const rb = binnenStraal(w, R);
   const dikte = Math.max(0.5, R * 0.022);
@@ -667,8 +726,8 @@ function bouwVormen(w, cx, cy, cmyk) {
   if (w.binnenrand !== 'geen') {
     const streep = w.binnenrand === 'stippel' ? { streep: [0, dikte * 2.6] } : {};
     const f1 = w.vorm === 'schild' ? 0.88 : 0.94;
-    kinderen.push({ soort: 'pad', naam: 'Binnenrand', subpaden: [ring(f1)], ...lijnStijl, ...streep });
-    if (dubbel) kinderen.push({ soort: 'pad', naam: 'Binnenrand 2', subpaden: [ring(f1 - 0.05)], ...lijnStijl, lijndikte: dikte * 0.5 });
+    kinderen.push({ soort: 'pad', naam: vexel.t('Binnenrand'), subpaden: [ring(f1)], ...lijnStijl, ...streep });
+    if (dubbel) kinderen.push({ soort: 'pad', naam: vexel.t('Binnenrand 2'), subpaden: [ring(f1 - 0.05)], ...lijnStijl, lijndikte: dikte * 0.5 });
   }
 
   const regels = w.tekst.split('\n').map((r) => r.trim()).filter(Boolean).slice(0, 4);
@@ -680,8 +739,8 @@ function bouwVormen(w, cx, cy, cmyk) {
     if (w.kanteling) tekst.draai = w.kanteling;
     return tekst;
   });
-  if (teksten.length === 1) kinderen.push({ ...teksten[0], naam: 'Tekst' });
-  else if (teksten.length) kinderen.push({ soort: 'groep', naam: 'Tekst', kinderen: teksten });
+  if (teksten.length === 1) kinderen.push({ ...teksten[0], naam: vexel.t('Tekst') });
+  else if (teksten.length) kinderen.push({ soort: 'groep', naam: vexel.t('Tekst'), kinderen: teksten });
 
   const kort = regels.join(' ').slice(0, 40);
   return [{ soort: 'groep', naam: kort ? `Badge · ${kort}` : 'Badge', kinderen }];
@@ -749,7 +808,7 @@ async function toonVenster() {
     puntenRij.style.opacity = diepteRij.style.opacity = gekarteld ? '1' : '0.4';
     punten.invoer.disabled = diepte.invoer.disabled = !gekarteld;
     const vormen = bouwVormen(w, 0, 0, false);
-    const k = kaderVan(vormen[0].kinderen.filter((v) => v.soort !== 'tekst' && v.soort !== 'groep' || v.naam === 'Lintjes')
+    const k = kaderVan(vormen[0].kinderen.filter((v) => v.soort !== 'tekst' && v.soort !== 'groep' || v.naam === vexel.t('Lintjes'))
       .flatMap((v) => (v.soort === 'groep' ? v.kinderen : [v])).flatMap((v) => v.subpaden || []));
     const r = Math.max(k.b, k.h) * 0.62;
     const cx = k.x + k.b / 2;

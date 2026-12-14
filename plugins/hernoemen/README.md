@@ -51,3 +51,18 @@ blijven ongemoeid.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+**Rename Objects** gives a whole selection tidy names in one go, with a preview
+of every new name.
+
+Select the objects and choose **Plugins › Rename Objects…**. Type a **Pattern**
+such as `Button {n}`: `{n}` is the number, `{a}` a letter, `{name}` the current
+name, `{type}` the kind of object, `{w}` and `{h}` the width and height in mm. The
+Dutch codes (`{naam}`, `{soort}`, `{b}`) work too. Set **Start at**, **Step**,
+**Digits** and **Order**, use **Find** and **Replace with** or **Letter case** if
+you need them, and click **Rename**. It is a single undo step.
+
+Permissions: *read the selection* (`selectie.lezen`), for the current names, types
+and positions, and *edit the document* (`document.schrijven`), to set the new names.

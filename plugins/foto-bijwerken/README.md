@@ -59,3 +59,19 @@ ontwerp).
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Adjust a photo without leaving Vexel, with a histogram, a live preview and
+eight ready-made looks.
+
+1. Select one or more photos and choose **Plugins › Adjust Photo…**.
+2. Pick a look below the photo if you like, then fine-tune the sliders under
+   **Light**, **Colour** and **Detail and mood**. **Treatment** turns the photo
+   black and white, sepia or duotone.
+3. Hold **Before/After** to see the original; **Reset** sets everything to zero.
+4. Click **Apply**. The full-resolution photo is adjusted in one undo step.
+
+Permissions: read the selection (`selectie.lezen`), to find your photos; read
+pixels (`beeld.lezen`), to show and process them; replace pixels
+(`beeld.schrijven`), to put the adjusted photo back. A CMYK photo becomes RGB.

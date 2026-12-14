@@ -63,3 +63,17 @@ instellingen.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+**Envelope Design** draws the dieline of a paper envelope: cut line, crease
+lines and, if you like, named panels as guides.
+
+Choose **Plugins › Envelope Design…**, pick a **Size** (C6, C5, C4, DL, square or
+**Custom size**) and the side for the seal flap, and set the seal flap shape and
+**Corner radius**. Leave **Automatic flap sizes** on, or enter the flaps yourself.
+**Make Dieline** places it in the centre of the artboard, rotated if it only fits
+that way; the window warns you when it does not fit or the flaps barely overlap.
+
+Permission: *edit the document* (`document.schrijven`), to draw the dieline. The
+plugin does not read your selection.

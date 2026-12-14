@@ -2,6 +2,87 @@
 // Eigen werk van GuusLab, MIT-licentie.
 'use strict';
 
+// De Nederlandse tekst in de code is de sleutel; Vexel vertaalt het venster en
+// de meldingen. Wat daarbuiten komt (namen en teksten in het document) gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    Annuleren: 'Cancel',
+    Zwart: 'Black',
+    'Diepzwart (40 30 30 100)': 'Rich black (40 30 30 100)',
+    Cyaan: 'Cyan',
+    Magenta: 'Magenta',
+    Geel: 'Yellow',
+    Rood: 'Red',
+    Donkerblauw: 'Dark blue',
+    Sepia: 'Sepia',
+    Wit: 'White',
+    '{0} (deel {1})': '{0} (part {1})',
+    Voorvertoning: 'Preview',
+    'Ingedrukt houden (of de toets O) om de foto te zien': 'Hold down (or press O) to see the photo',
+    'Voor/na': 'Before/After',
+    'Vergroot het stuk onder de muis (toets L)': 'Magnify the area under the pointer (press L)',
+    Loep: 'Loupe',
+    Standaard: 'Reset',
+    'Alle instellingen terugzetten': 'Reset all settings',
+    'Dit is geen foto. Selecteer eerst een foto (Bestand › Plaatsen).': 'This is not a photo. Select a photo first (File › Place).',
+    'Selecteer eerst een foto (Bestand › Plaatsen).': 'Select a photo first (File › Place).',
+    'Sluit dit venster, klik de foto aan en kies de plugin opnieuw.': 'Close this window, click the photo and run the plugin again.',
+    'Geen foto geselecteerd.': 'No photo selected.',
+    'Foto lezen…': 'Reading photo…',
+    'De foto kon niet worden gelezen: {0}': 'The photo could not be read: {0}',
+    Origineel: 'Original',
+    'Dit document is alleen-lezen: je kunt hier niets aan toevoegen.': 'This document is read-only: you cannot add anything here.',
+    '{0} vormen': '{0} shapes',
+    '{0} vormen.': '{0} shapes.',
+    '{0} vormen, {1} ankerpunten': '{0} shapes, {1} anchor points',
+    '{0} vormen, {1} ankerpunten.': '{0} shapes, {1} anchor points.',
+    'Te fijn: {0} ankerpunten in {1} vormen.': 'Too fine: {0} anchor points in {1} shapes.',
+    'Kies een grovere instelling.': 'Choose a coarser setting.',
+    'Te groot voor één keer: komt in {0} groepen ({1}× ongedaan maken).':
+      'Too big to make at once: split into {0} groups (undo {1} times).',
+    "Voorvertoning van de eerste van {0} foto's; Maken doet ze allemaal.": 'Preview of the first of {0} photos; all of them will be made.',
+    'Rekenen…': 'Calculating…',
+    'Dat lukte niet: {0}': 'That did not work: {0}',
+    'Bezig…': 'Working…',
+    'Foto {0} van {1}…': 'Photo {0} of {1}…',
+    'Maken…': 'Making…',
+    'Dat zijn te veel vormen in één keer. Kies een grovere instelling.': 'That is too many shapes at once. Choose a coarser setting.',
+    'Dat lukte niet.': 'That did not work.',
+    Achtergrond: 'Background',
+    Kader: 'Frame',
+    'Naden dichten': 'Close seams',
+    'Geen lijn': 'No stroke',
+    'Witte lijn': 'White stroke',
+    'Donkere lijn': 'Dark stroke',
+    Punten: 'Points',
+    Randen: 'Edges',
+    'Andere variant': 'New Variation',
+    'Dezelfde instellingen, andere punten': 'Same settings, different points',
+    'variant {0}': 'variation {0}',
+    Lijn: 'Stroke',
+    Lijndikte: 'Weight',
+    Verzadiging: 'Saturation',
+    Helderheid: 'Brightness',
+    'Meer randen: de punten komen dichter bij de randen in de foto, zodat vormen herkenbaar blijven.':
+      'More edges: points move closer to the edges in the photo, so shapes stay recognisable.',
+    Driehoeken: 'Triangles',
+    'Kleur en lijn': 'Colour and stroke',
+    'Er blijft niets over: de foto is (bijna) helemaal doorzichtig.': 'Nothing is left: the photo is (almost) fully transparent.',
+    'Driehoeken {0}': 'Triangles {0}',
+    'Driehoek {0}': 'Triangle {0}',
+    'Low-poly, {0} driehoeken': 'Low poly, {0} triangles',
+    'Low-poly maken': 'Make Low Poly',
+    '{0} driehoeken in {1} kleuren': '{0} triangles in {1} colours',
+    '{0} driehoeken in {1} kleuren, {2} doorzichtig weggelaten': '{0} triangles in {1} colours, {2} transparent left out',
+    'Kies minder punten.': 'Choose fewer points.',
+    'Low-poly gemaakt: {0} driehoeken.': 'Low poly made: {0} triangles.',
+    'Low-poly gemaakt: {0} driehoeken. ({1} groepen)': 'Low poly made: {0} triangles. ({1} groups)',
+    "Low-poly gemaakt: {0} driehoeken (eerste van {1} foto's).": 'Low poly made: {0} triangles (first of {1} photos).',
+    "Low-poly gemaakt: {0} driehoeken (eerste van {1} foto's). ({2} groepen)":
+      'Low poly made: {0} triangles (first of {1} photos). ({2} groups)',
+  },
+});
+
 // ---- algemene hulpjes -----------------------------------------------------
 
 function el(tag, opties = {}, ...kinderen) {
@@ -19,7 +100,7 @@ function el(tag, opties = {}, ...kinderen) {
 }
 
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
-const getal = (n, cijfers = 1) => Number(n).toLocaleString('nl-NL', { maximumFractionDigits: cijfers });
+const getal = (n, cijfers = 1) => Number(n).toLocaleString(vexel.locale, { maximumFractionDigits: cijfers });
 const rond = (n, d = 2) => Math.round(n * 10 ** d) / 10 ** d;
 const rust = () => new Promise((klaar) => requestAnimationFrame(() => klaar()));
 
@@ -423,7 +504,7 @@ function verdeel(vormen) {
       tt = { vormen: tt.vormen + ts.vormen, punten: tt.punten + ts.punten };
     }
     if (huidig.length) delen.push(huidig);
-    return delen.map((k, i) => ({ ...v, naam: delen.length > 1 ? `${v.naam} (deel ${i + 1})` : v.naam, kinderen: k }));
+    return delen.map((k, i) => ({ ...v, naam: delen.length > 1 ? vexel.t('{0} (deel {1})', v.naam, i + 1) : v.naam, kinderen: k }));
   };
   const stukken = vormen.flatMap(knip);
   const aanroepen = [];
@@ -884,8 +965,8 @@ async function fotoVenster(cfg) {
 function fotoGroep(naam, bron, kinderen, achtergrond) {
   const k = bron.kader;
   const vlak = achtergrond
-    ? { soort: 'rechthoek', naam: 'Achtergrond', x: k.x, y: k.y, b: k.b, h: k.h, vulling: achtergrond, lijn: null }
-    : { soort: 'rechthoek', naam: 'Kader', x: k.x, y: k.y, b: k.b, h: k.h, vulling: null, lijn: null };
+    ? { soort: 'rechthoek', naam: vexel.t('Achtergrond'), x: k.x, y: k.y, b: k.b, h: k.h, vulling: achtergrond, lijn: null }
+    : { soort: 'rechthoek', naam: vexel.t('Kader'), x: k.x, y: k.y, b: k.b, h: k.h, vulling: null, lijn: null };
   return { soort: 'groep', naam, kinderen: [vlak, ...kinderen] };
 }
 
@@ -901,7 +982,7 @@ const STANDAARD = {
 function velden() {
   let zaad = STANDAARD.zaad;
   const aantal = schuif('Punten', 60, LP_MAX_PUNTEN, 10, (v) => `${getal(v, 0)}`);
-  const rand = schuif('Randen', 0, 100, 1, (v) => `${v} %`);
+  const rand = schuif('Randen', 0, 100, 1, (v) => (vexel.taal === 'en' ? `${v}%` : `${v} %`));
   const variant = el('button', { klasse: 'knop', type: 'button', tekst: 'Andere variant', title: 'Dezelfde instellingen, andere punten' });
   const zaadTekst = el('span', { klasse: 'uitleg' });
   variant.addEventListener('click', () => {
@@ -1195,10 +1276,10 @@ function bereken(bron, w, ctx) {
   let nr = 0;
   for (const { kleur, subpaden } of perKleur.values()) {
     nr++;
-    const pad = { soort: 'pad', naam: subpaden.length > 1 ? `Driehoeken ${nr}` : `Driehoek ${nr}`, subpaden, vulling: kleur, ...lijnStijl(w, kleur, ctx.cmyk) };
+    const pad = { soort: 'pad', naam: vexel.t(subpaden.length > 1 ? 'Driehoeken {0}' : 'Driehoek {0}', nr), subpaden, vulling: kleur, ...lijnStijl(w, kleur, ctx.cmyk) };
     paden.push(...splitsSubpaden(pad));
   }
-  const naam = `Low-poly, ${getal(aantal, 0)} driehoeken`;
+  const naam = vexel.t('Low-poly, {0} driehoeken', getal(aantal, 0));
   return { vormen: [fotoGroep(naam, bron, paden)], aantal, kleuren: perKleur.size, weg, punten: punten.length };
 }
 

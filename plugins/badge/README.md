@@ -50,3 +50,16 @@ Badge leest je selectie niet en bewaart alleen zijn eigen instellingen.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Make stickers and badges with centred text: a price burst, a sun badge, a
+rosette with ribbons, or a circle or shield with a double border.
+
+1. Choose **Plugins › Badge › Make Badge…** and pick a **Type**.
+2. Set the **Points**, **Depth**, **Inner border**, **Width** (mm) and **Tilt**.
+3. Type up to 4 lines of **Text** and choose a **Palette** or your own colours.
+4. Click **Make Badge**. The badge appears in the middle of the artboard as
+   one group, and the text stays editable.
+
+Permission: edit the document (`document.schrijven`), to draw the badge.

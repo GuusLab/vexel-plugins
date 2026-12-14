@@ -2,6 +2,50 @@
 // Eigen werk, MIT-licentie (zie de README van deze repo).
 'use strict';
 
+// De Nederlandse tekst in de code is de sleutel; Vexel vertaalt het venster en de meldingen.
+// Wat daarbuiten valt (namen van vormen, teksten met iets van de gebruiker erin) gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    'Annuleren': 'Cancel',
+    'Passend': 'Fit',
+    'Een straal waarbij de objecten elkaar niet raken': 'A radius at which the objects do not touch',
+    'Midden van de selectie': 'Centre of the selection',
+    'Midden van het tekengebied': 'Centre of the artboard',
+    'Zoals ze rond het midden staan': 'As they sit around the centre',
+    'Van links naar rechts': 'Left to right',
+    'Van boven naar onder': 'Top to bottom',
+    'Volgorde van selecteren': 'Selection order',
+    'Met de klok mee': 'Clockwise',
+    'Tegen de klok in': 'Anticlockwise',
+    'Niet draaien': 'Do not rotate',
+    'Naar buiten': 'Face outwards',
+    'Naar het midden': 'Face the centre',
+    'Schikken': 'Arrange',
+    'Straal': 'Radius',
+    'Middelpunt': 'Centre point',
+    'Beginhoek': 'Start angle',
+    'Boog': 'Arc',
+    'Volgorde': 'Order',
+    'Richting': 'Direction',
+    'Meedraaien': 'Rotation',
+    '0° is boven, met de klok mee. 360° is een hele cirkel.': '0° is the top, clockwise. 360° is a full circle.',
+    'De selectie kon niet worden gelezen: {0}': 'The selection could not be read: {0}',
+    'Dit document is alleen-lezen.': 'This document is read-only.',
+    'Selecteer eerst minstens twee objecten en open dit venster opnieuw.': 'Select at least two objects first and open this window again.',
+    '{0} objecten op {1} met een straal van {2} mm, om de {3}°.': '{0} objects on {1} with a radius of {2} mm, every {3}°.',
+    'een cirkel': 'a circle',
+    'een boog': 'an arc',
+    'Let op: ze overlappen elkaar; klik op Passend voor een grotere straal.': 'Note: they overlap; click Fit for a larger radius.',
+    'Het draaien komt bij de draaiing die ze nu al hebben.': 'This is added to the rotation they already have.',
+    'Let op: Vexel geeft hooguit 5000 objecten door; de rest blijft staan.':
+      'Note: Vexel passes on at most 5000 objects; the rest stay put.',
+    'De selectie is veranderd. Bekijk het voorbeeld en klik nog eens op Schikken.':
+      'The selection has changed. Check the preview and click Arrange again.',
+    '{0} objecten op {1} gezet.': '{0} objects placed on {1}.',
+    'Schikken lukte niet.': 'Arranging failed.',
+  },
+});
+
 const STANDAARD = { beginhoek: 0, boog: 360, middelpunt: 'selectie', volgorde: 'hoek', richting: 'mee', meedraaien: 'geen' };
 
 // ---- kleine hulpjes voor het venster ------------------------------------
@@ -43,7 +87,7 @@ const leesGetal = (veld, terugval) => {
   return Number.isFinite(n) ? n : terugval;
 };
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
-const getalTekst = (n, cijfers = 1) => n.toLocaleString('nl-NL', { maximumFractionDigits: cijfers, useGrouping: false });
+const getalTekst = (n, cijfers = 1) => n.toLocaleString(vexel.locale, { maximumFractionDigits: cijfers, useGrouping: false });
 const css = (naam, terugval) => getComputedStyle(document.documentElement).getPropertyValue(naam).trim() || terugval;
 const RAD = Math.PI / 180;
 

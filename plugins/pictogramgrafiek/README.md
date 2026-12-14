@@ -60,3 +60,17 @@ CMYK, anders RGB. Je laatste invoer en instellingen worden onthouden.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+**Pictogram Chart** shows figures such as "8 out of 10" as rows of partly filled
+pictograms, with labels and a legend.
+
+Choose **Plugins › Make Pictogram Chart…** and type one line per row under
+**Values**: `Readers: 8 out of 10`, `Readers: 8/10`, `Readers: 8` (of the **Default
+count**) or `Readers: 80%`. The Dutch `8 van de 10` works too, and decimals may use
+a point or a comma. Pick a **Pictogram**, or select your own path before opening
+the window, set sizes and colours and click **Make Chart**.
+
+Permissions: *read the selection* (`selectie.lezen`), to use a selected path as the
+pictogram, and *edit the document* (`document.schrijven`), to draw the chart.

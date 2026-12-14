@@ -66,3 +66,15 @@ Bingokaarten leest je selectie niet en bewaart alleen zijn eigen instellingen.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+**Bingo Cards** makes unique bingo cards to print: 75 balls (5 × 5), 90 balls
+(3 × 9, in strips of 6) or your own words. Choose **Plugins › Bingo Cards…**,
+pick the **Type**, the **Number of cards** and how many go **Per sheet**, and
+click **Make Cards**. The first sheet lands on the artboard; further sheets and
+the **Call list** go to the right of it. The same **Seed** always gives the same
+cards, so you can work in batches with **First number**.
+
+Permission: **change the document** (`document.schrijven`), to draw the cards,
+the call list and the guides. Your selection is never read.

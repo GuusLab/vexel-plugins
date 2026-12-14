@@ -2,6 +2,98 @@
 // Eigen werk, MIT-licentie (zie de README van deze repo).
 'use strict';
 
+// De Nederlandse tekst in de code is de sleutel; Vexel vertaalt het venster en
+// de meldingen. Wat daarbuiten komt (namen en teksten in het document) gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    Annuleren: 'Cancel',
+    Fris: 'Fresh',
+    Zakelijk: 'Business',
+    Aarde: 'Earth',
+    Pastel: 'Pastel',
+    'Eén kleur': 'One colour',
+    Grijs: 'Grey',
+    'Dit lukte niet: {0}. Probeer andere invoer.': 'That did not work: {0}. Try different input.',
+    'Dit worden te veel vormen ({0}) of punten ({1}); maak het kleiner.':
+      'This gives too many shapes ({0}) or points ({1}); make it smaller.',
+    'Dit document is alleen-lezen: je kunt hier niets toevoegen.': 'This document is read-only: you cannot add anything here.',
+    'Verkleind tot {0}% om op het tekengebied te passen.': 'Scaled down to {0}% to fit on the artboard.',
+    'De tekst wordt dan erg klein.': 'The text becomes very small.',
+    'Er is nog niets om te maken.': 'There is nothing to make yet.',
+    'Het kon niet worden gemaakt.': 'It could not be made.',
+    'Klanttevredenheid: 86': 'Customer satisfaction: 86',
+    'Op tijd geleverd: 94': 'Delivered on time: 94',
+    'Hergebruikt papier: 72': 'Recycled paper: 72',
+    'Groene stroom: 58': 'Green energy: 58',
+    Ringen: 'Rings',
+    'Halve meters': 'Half gauges',
+    Voortgangsbalken: 'Progress bars',
+    Meters: 'Gauges',
+    Spoor: 'Track',
+    Voortgang: 'Progress',
+    Waarde: 'Value',
+    Groen: 'Green',
+    Oranje: 'Orange',
+    Rood: 'Red',
+    Kleurzones: 'Colour zones',
+    Schaalgetal: 'Scale number',
+    Schaal: 'Scale',
+    Streepjes: 'Ticks',
+    Naald: 'Needle',
+    Wijzer: 'Pointer',
+    As: 'Pivot',
+    Asdop: 'Pivot cap',
+    Label: 'Label',
+    'Ring · {0}': 'Ring · {0}',
+    'Meter · {0}': 'Gauge · {0}',
+    'Balk · {0}': 'Bar · {0}',
+    'Regel {0} heeft geen geldig getal. Schrijf bijvoorbeeld "Omzet: 72" of "Taken: 18/24".':
+      'Line {0} has no valid number. For example, write "Revenue: 72" or "Tasks: 18/24".',
+    'Typ minstens één regel, bijvoorbeeld "Klanttevredenheid: 86".': 'Type at least one line, for example "Customer satisfaction: 86".',
+    'Dat zijn {0} regels; hooguit 60 tegelijk.': 'That is {0} lines; at most 60 at a time.',
+    'Het maximum moet groter zijn dan het minimum.': 'The maximum must be greater than the minimum.',
+    '{0} waarde valt buiten {1}–{2} en staat op de rand.': '{0} value is outside {1}–{2} and sits at the limit.',
+    '{0} waarden vallen buiten {1}–{2} en staan op de rand.': '{0} values are outside {1}–{2} and sit at the limit.',
+    '{0} ring van {1} mm doorsnede, {2} mm dik.': '{0} ring, {1} mm across, {2} mm thick.',
+    '{0} ringen van {1} mm doorsnede, {2} mm dik.': '{0} rings, {1} mm across, {2} mm thick.',
+    '{0} meter van {1} mm doorsnede, {2} mm dik.': '{0} gauge, {1} mm across, {2} mm thick.',
+    '{0} meters van {1} mm doorsnede, {2} mm dik.': '{0} gauges, {1} mm across, {2} mm thick.',
+    '{0} balk van {1} mm breed, {2} mm dik.': '{0} bar, {1} mm wide, {2} mm thick.',
+    '{0} balken van {1} mm breed, {2} mm dik.': '{0} bars, {1} mm wide, {2} mm thick.',
+    '{0} ring gemaakt.': '{0} ring made.',
+    '{0} ringen gemaakt.': '{0} rings made.',
+    '{0} meter gemaakt.': '{0} gauge made.',
+    '{0} meters gemaakt.': '{0} gauges made.',
+    '{0} balk gemaakt.': '{0} bar made.',
+    '{0} balken gemaakt.': '{0} bars made.',
+    Maken: 'Make',
+    'Elke regel een eigen kleur': 'Colour per line',
+    Waarden: 'Values',
+    'Eén per regel: label: waarde (72, 72%, 7,5 of 18/24).': 'One per line: label: value (72, 72%, 7.5 or 18/24).',
+    'Omzet: 72': 'Revenue: 72',
+    Rond: 'Round',
+    Recht: 'Square',
+    'Lichte tint': 'Light tint',
+    Lichtgrijs: 'Light grey',
+    Automatisch: 'Automatic',
+    'Boven de balk': 'Above the bar',
+    'Links ervan': 'To the left',
+    Doorsnede: 'Diameter',
+    Breedte: 'Width',
+    Kolommen: 'Columns',
+    Labels: 'Labels',
+    Schaalstappen: 'Scale steps',
+    Soort: 'Type',
+    Kleuren: 'Colours',
+    Minimum: 'Minimum',
+    Maximum: 'Maximum',
+    Eenheid: 'Unit',
+    Dikte: 'Thickness',
+    Letter: 'Text size',
+    Uiteinden: 'Ends',
+  },
+});
+
 // ---- hulpjes voor het venster ----------------------------------------------
 
 function maak(tag, opties = {}, ...kinderen) {
@@ -78,7 +170,7 @@ const leesGetal = (veld, terugval) => {
 };
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
 const css = (naam, terugval) => getComputedStyle(document.documentElement).getPropertyValue(naam).trim() || terugval;
-const nl = (n, cijfers = 1) => n.toLocaleString('nl-NL', { maximumFractionDigits: cijfers });
+const nl = (n, cijfers = 1) => n.toLocaleString(vexel.locale, { maximumFractionDigits: cijfers });
 const naarMm = (pt) => pt / vexel.mm(1);
 
 /** Canvas op de juiste pixeldichtheid; geeft { g, b, h } terug. */
@@ -580,7 +672,12 @@ async function startVenster(opzet) {
 function leesWaarde(tekst) {
   let t = String(tekst).replace(/[%€$\s]/g, '').replace(/[a-zA-Z]+$/, '');
   if (!t) return null;
-  if (t.includes('.') && t.includes(',')) t = t.replace(/\./g, '').replace(',', '.');
+  if (vexel.taal === 'en') {
+    // Engels: 1,234.5 en 1,234 hebben een komma tussen de duizendtallen; 7,5 blijft zeven en een half.
+    if (t.includes('.') && t.includes(',')) t = t.lastIndexOf('.') > t.lastIndexOf(',') ? t.replace(/,/g, '') : t.replace(/\./g, '').replace(',', '.');
+    else if (/^-?\d{1,3}(,\d{3})+$/.test(t)) t = t.replace(/,/g, '');
+    else t = t.replace(',', '.');
+  } else if (t.includes('.') && t.includes(',')) t = t.replace(/\./g, '').replace(',', '.');
   else if (t.includes(',')) t = t.replace(',', '.');
   else if (/^-?\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
   const n = Number(t);
@@ -596,7 +693,7 @@ function leesRijen(invoer) {
     const m = regel.match(/^(.*?)[\s]*[:;\t|=][\s]*([^:;\t|=]*)$/);
     let label = '', deel = regel;
     if (m) { label = m[1].trim(); deel = m[2].trim(); }
-    const breuk = deel.match(/^(.+?)\s*(?:\/|van)\s*(.+)$/);
+    const breuk = deel.match(/^(.+?)\s*(?:\/|van|of)\s*(.+)$/);
     if (breuk) {
       const a = leesWaarde(breuk[1]), b = leesWaarde(breuk[2]);
       if (a === null || b === null || b <= 0) { fout.push(nr + 1); return; }
@@ -617,7 +714,7 @@ const VOORBEELD = [
   'Op tijd geleverd: 94',
   'Hergebruikt papier: 72',
   'Groene stroom: 58',
-].join('\n');
+].map((r) => vexel.t(r)).join('\n');
 
 const STANDAARD = {
   soort: 'ring', tekst: VOORBEELD, palet: 'fris', perRij: true, min: 0, max: 100, eenheid: '%',
@@ -671,13 +768,13 @@ function bouwRing(r, w, k, maat, getalGrootte) {
   const R = maat / 2, d = Math.min(w.dik, R * 0.6), rm = R - d / 2;
   const { fractie, tekst } = meetRij(r, w);
   const rond = w.uiteinden === 'rond';
-  const kinderen = [{ soort: 'ellips', naam: 'Spoor', cx: 0, cy: 0, rx: rm, ry: rm, vulling: null, lijn: k.spoor, lijndikte: d }];
+  const kinderen = [{ soort: 'ellips', naam: vexel.t('Spoor'), cx: 0, cy: 0, rx: rm, ry: rm, vulling: null, lijn: k.spoor, lijndikte: d }];
   if (fractie > 0.0005) {
     const a0 = -Math.PI / 2, a1 = a0 + TAU * Math.min(fractie, 0.99999);
-    kinderen.push(boogLijn('Voortgang', rm, a0, a1, d, k.accent, rond && fractie < 0.9999));
+    kinderen.push(boogLijn(vexel.t('Voortgang'), rm, a0, a1, d, k.accent, rond && fractie < 0.9999));
   }
   kinderen.push({
-    soort: 'tekst', naam: 'Waarde', x: 0, y: getalGrootte * 0.36, inhoud: tekst, grootte: getalGrootte,
+    soort: 'tekst', naam: vexel.t('Waarde'), x: 0, y: getalGrootte * 0.36, inhoud: tekst, grootte: getalGrootte,
     gewicht: 700, uitlijning: 'midden', vulling: k.titel, lijn: null,
   });
   return kinderen;
@@ -693,12 +790,12 @@ function bouwMeter(r, w, k, maat, getalGrootte) {
     const zones = ZONES.map((z, i) => {
       const a0 = Math.PI + van * Math.PI, a1 = Math.PI + z.tot * Math.PI;
       van = z.tot;
-      return boogLijn(['Groen', 'Oranje', 'Rood'][i], rm, a0, a1, d, kleur(z.cmyk, z.hex, w.cmyk), false);
+      return boogLijn(vexel.t(['Groen', 'Oranje', 'Rood'][i]), rm, a0, a1, d, kleur(z.cmyk, z.hex, w.cmyk), false);
     });
-    kinderen.push({ soort: 'groep', naam: 'Kleurzones', kinderen: zones });
+    kinderen.push({ soort: 'groep', naam: vexel.t('Kleurzones'), kinderen: zones });
   } else {
-    kinderen.push(boogLijn('Spoor', rm, Math.PI, TAU, d, k.spoor, rond));
-    if (fractie > 0.0005) kinderen.push(boogLijn('Voortgang', rm, Math.PI, Math.PI + fractie * Math.PI, d, k.accent, rond));
+    kinderen.push(boogLijn(vexel.t('Spoor'), rm, Math.PI, TAU, d, k.spoor, rond));
+    if (fractie > 0.0005) kinderen.push(boogLijn(vexel.t('Voortgang'), rm, Math.PI, Math.PI + fractie * Math.PI, d, k.accent, rond));
   }
   // schaalverdeling: grote streepjes met getallen, kleine ertussen
   const n = Math.round(w.stappen);
@@ -715,15 +812,15 @@ function bouwMeter(r, w, k, maat, getalGrootte) {
       const waarde = w.min + (w.max - w.min) * (i / (n * sub));
       const rl = binnen - groot - letter * 1.1;
       getallen.push({
-        soort: 'tekst', naam: 'Schaalgetal', x: rl * c, y: rl * s + letter * 0.36, inhoud: nl(waarde, 1), grootte: letter,
+        soort: 'tekst', naam: vexel.t('Schaalgetal'), x: rl * c, y: rl * s + letter * 0.36, inhoud: nl(waarde, 1), grootte: letter,
         uitlijning: 'midden', vulling: k.tekst, lijn: null,
       });
     }
   }
   if (r.breuk) getallen.length = 0;
   kinderen.push({
-    soort: 'groep', naam: 'Schaal', kinderen: [
-      { soort: 'pad', naam: 'Streepjes', subpaden: streepjes, vulling: null, lijn: k.tekst, lijndikte: Math.max(0.5, R * 0.012), lijneinde: 'round' },
+    soort: 'groep', naam: vexel.t('Schaal'), kinderen: [
+      { soort: 'pad', naam: vexel.t('Streepjes'), subpaden: streepjes, vulling: null, lijn: k.tekst, lijndikte: Math.max(0.5, R * 0.012), lijneinde: 'round' },
       ...getallen,
     ],
   });
@@ -737,15 +834,15 @@ function bouwMeter(r, w, k, maat, getalGrootte) {
     const punten = [pt];
     plak(punten, boog(0, 0, half, half, a + Math.PI / 2, a + Math.PI * 1.5));
     kinderen.push({
-      soort: 'groep', naam: 'Naald', kinderen: [
-        { soort: 'pad', naam: 'Wijzer', subpaden: [{ gesloten: true, punten }], vulling: k.naald, lijn: null },
-        { soort: 'ellips', naam: 'As', cx: 0, cy: 0, rx: naaldR * 1.5, ry: naaldR * 1.5, vulling: k.naald, lijn: null },
-        { soort: 'ellips', naam: 'Asdop', cx: 0, cy: 0, rx: naaldR * 0.6, ry: naaldR * 0.6, vulling: k.wit, lijn: null },
+      soort: 'groep', naam: vexel.t('Naald'), kinderen: [
+        { soort: 'pad', naam: vexel.t('Wijzer'), subpaden: [{ gesloten: true, punten }], vulling: k.naald, lijn: null },
+        { soort: 'ellips', naam: vexel.t('As'), cx: 0, cy: 0, rx: naaldR * 1.5, ry: naaldR * 1.5, vulling: k.naald, lijn: null },
+        { soort: 'ellips', naam: vexel.t('Asdop'), cx: 0, cy: 0, rx: naaldR * 0.6, ry: naaldR * 0.6, vulling: k.wit, lijn: null },
       ],
     });
   }
   kinderen.push({
-    soort: 'tekst', naam: 'Waarde', x: 0, y: (w.naald ? naaldR * 1.5 + getalGrootte * 0.3 : 0) + getalGrootte * 0.9, inhoud: tekst,
+    soort: 'tekst', naam: vexel.t('Waarde'), x: 0, y: (w.naald ? naaldR * 1.5 + getalGrootte * 0.3 : 0) + getalGrootte * 0.9, inhoud: tekst,
     grootte: getalGrootte, gewicht: 700, uitlijning: 'midden', vulling: k.titel, lijn: null,
   });
   return kinderen;
@@ -785,11 +882,11 @@ function bouwRingenOfMeters(rijen, w, cmyk, doc) {
     const regels = labelRegels[i];
     if (regels.length) {
       kinderen.push({
-        soort: 'tekst', naam: 'Label', x: 0, y: itemH - (isRing ? R : R) + letter * 0.6 + letter * 0.95, inhoud: regels.join('\n'),
+        soort: 'tekst', naam: vexel.t('Label'), x: 0, y: itemH - (isRing ? R : R) + letter * 0.6 + letter * 0.95, inhoud: regels.join('\n'),
         grootte: letter, gewicht: 600, regelafstand: letter * 1.25, uitlijning: 'midden', vulling: k.titel, lijn: null,
       });
     }
-    const naam = `${isRing ? 'Ring' : 'Meter'} · ${r.label || meetRij(r, w).tekst}`.slice(0, 100);
+    const naam = vexel.t(isRing ? 'Ring · {0}' : 'Meter · {0}', r.label || meetRij(r, w).tekst).slice(0, 100);
     items.push({ soort: 'groep', naam, kinderen: schuif(kinderen, cx, cy) });
   });
   return { items, kleinste: Math.min(letter, getalGrootte) };
@@ -819,12 +916,12 @@ function bouwBalken(rijen, w, cmyk) {
       const regels = r.label ? breekAf(r.label, labelB, letter, 400) : [];
       if (regels.length) {
         kinderen.push({
-          soort: 'tekst', naam: 'Label', x: labelB, y: midden - (regels.length - 1) * letter * 0.6, inhoud: regels.join('\n'), grootte: letter,
+          soort: 'tekst', naam: vexel.t('Label'), x: labelB, y: midden - (regels.length - 1) * letter * 0.6, inhoud: regels.join('\n'), grootte: letter,
           regelafstand: letter * 1.2, uitlijning: 'rechts', vulling: k.titel, lijn: null,
         });
       }
       kinderen.push({
-        soort: 'tekst', naam: 'Waarde', x: balkX + balkB + gat, y: midden, inhoud: tekst, grootte: letter, gewicht: 700,
+        soort: 'tekst', naam: vexel.t('Waarde'), x: balkX + balkB + gat, y: midden, inhoud: tekst, grootte: letter, gewicht: 700,
         vulling: k.titel, lijn: null,
       });
       y += Math.max(rijH, regels.length * letter * 1.2) + Math.max(d * 0.9, letter * 0.9);
@@ -833,24 +930,24 @@ function bouwBalken(rijen, w, cmyk) {
       const basis = y + letter * 0.95;
       if (regels.length) {
         kinderen.push({
-          soort: 'tekst', naam: 'Label', x: 0, y: basis, inhoud: regels.join('\n'), grootte: letter, gewicht: 600,
+          soort: 'tekst', naam: vexel.t('Label'), x: 0, y: basis, inhoud: regels.join('\n'), grootte: letter, gewicht: 600,
           regelafstand: letter * 1.2, vulling: k.titel, lijn: null,
         });
       }
       kinderen.push({
-        soort: 'tekst', naam: 'Waarde', x: B, y: basis + Math.max(0, regels.length - 1) * letter * 1.2, inhoud: tekst, grootte: letter,
+        soort: 'tekst', naam: vexel.t('Waarde'), x: B, y: basis + Math.max(0, regels.length - 1) * letter * 1.2, inhoud: tekst, grootte: letter,
         gewicht: 700, uitlijning: 'rechts', vulling: k.accent, lijn: null,
       });
       balkY = basis + Math.max(0, regels.length - 1) * letter * 1.2 + letter * 0.55;
       y = balkY + d + Math.max(letter * 1.1, d);
     }
     const r0 = rond ? d / 2 : 0;
-    kinderen.unshift({ soort: 'pad', naam: 'Spoor', subpaden: [rondeRechthoek(balkX, balkY, balkB, d, r0)], vulling: k.spoor, lijn: null });
+    kinderen.unshift({ soort: 'pad', naam: vexel.t('Spoor'), subpaden: [rondeRechthoek(balkX, balkY, balkB, d, r0)], vulling: k.spoor, lijn: null });
     if (fractie > 0.0005) {
       const vb = balkB * fractie;
-      kinderen.splice(1, 0, { soort: 'pad', naam: 'Voortgang', subpaden: [rondeRechthoek(balkX, balkY, vb, d, r0)], vulling: k.accent, lijn: null });
+      kinderen.splice(1, 0, { soort: 'pad', naam: vexel.t('Voortgang'), subpaden: [rondeRechthoek(balkX, balkY, vb, d, r0)], vulling: k.accent, lijn: null });
     }
-    items.push({ soort: 'groep', naam: `Balk · ${r.label || tekst}`.slice(0, 100), kinderen });
+    items.push({ soort: 'groep', naam: vexel.t('Balk · {0}', r.label || tekst).slice(0, 100), kinderen });
   });
   return { items, kleinste: letter };
 }
@@ -868,7 +965,7 @@ function bouw(w, doc, cmyk) {
   const wat = { ring: ['ring', 'ringen'], meter: ['meter', 'meters'], balk: ['balk', 'balken'] }[w.soort];
   const maat = w.soort === 'balk' ? `${nl(w.breedte)} mm breed` : `${nl(w.breedte)} mm doorsnede`;
   return {
-    vormen: [{ soort: 'groep', naam, kinderen: items }],
+    vormen: [{ soort: 'groep', naam: vexel.t(naam), kinderen: items }],
     samenvatting: `${rijen.length} ${rijen.length === 1 ? wat[0] : wat[1]} van ${maat}, ${nl(w.dikte)} mm dik.`,
     waarschuwingen, kleinsteLetter: kleinste, aantal: rijen.length, wat,
   };

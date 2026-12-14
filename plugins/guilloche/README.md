@@ -47,3 +47,15 @@ Guilloche bewaart alleen zijn eigen instellingen.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+**Guilloche** draws an ornamental border or a medallion of fine, interwoven wavy
+lines, like those on certificates and vouchers. Choose **Plugins › Guilloche…**,
+pick the **Shape** and the **Position** (the artboard or your selection), set the
+**Layers**, **lines per layer**, **Amplitude** and **Stroke weight**, choose two
+colours and click **Make Guilloche**. The right half of the preview shows an
+enlarged detail. Each layer is one path, so you can recolour it in one go.
+
+Permissions: **read the selection** (`selectie.lezen`) to know its bounding box,
+and **change the document** (`document.schrijven`) to draw the lines.

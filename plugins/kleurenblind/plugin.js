@@ -6,6 +6,114 @@
 // Eigen werk, MIT-licentie (zie de README van deze repo).
 'use strict';
 
+// De Nederlandse tekst in de code is de sleutel; Vexel vertaalt het venster en de
+// meldingen. Wat in het document of op een canvas komt, gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    'Normaal zicht': 'Normal vision',
+    Protanopie: 'Protanopia',
+    Deuteranopie: 'Deuteranopia',
+    Tritanopie: 'Tritanopia',
+    Achromatopsie: 'Achromatopsia',
+    Protanomalie: 'Protanomaly',
+    Deuteranomalie: 'Deuteranomaly',
+    Tritanomalie: 'Tritanomaly',
+    protanopie: 'protanopia',
+    deuteranopie: 'deuteranopia',
+    tritanopie: 'tritanopia',
+    protanomalie: 'protanomaly',
+    deuteranomalie: 'deuteranomaly',
+    tritanomalie: 'tritanomaly',
+    zwart: 'black',
+    wit: 'white',
+    grijs: 'grey',
+    donkergrijs: 'dark grey',
+    rood: 'red',
+    bruin: 'brown',
+    oranje: 'orange',
+    olijf: 'olive',
+    geel: 'yellow',
+    groen: 'green',
+    turquoise: 'turquoise',
+    blauw: 'blue',
+    paars: 'purple',
+    roze: 'pink',
+    grijsrood: 'greyish red',
+    grijsbruin: 'greyish brown',
+    grijsoranje: 'greyish orange',
+    grijsolijf: 'greyish olive',
+    grijsgeel: 'greyish yellow',
+    grijsgroen: 'greyish green',
+    grijsturquoise: 'greyish turquoise',
+    grijsblauw: 'greyish blue',
+    grijspaars: 'greyish purple',
+    grijsroze: 'greyish pink',
+    donkerrood: 'dark red',
+    donkerbruin: 'dark brown',
+    donkeroranje: 'dark orange',
+    donkerolijf: 'dark olive',
+    donkergeel: 'dark yellow',
+    donkergroen: 'dark green',
+    donkerturquoise: 'dark turquoise',
+    donkerblauw: 'dark blue',
+    donkerpaars: 'dark purple',
+    donkerroze: 'dark pink',
+    lichtrood: 'light red',
+    lichtbruin: 'light brown',
+    lichtoranje: 'light orange',
+    lichtolijf: 'light olive',
+    lichtgeel: 'light yellow',
+    lichtgroen: 'light green',
+    lichtturquoise: 'light turquoise',
+    lichtblauw: 'light blue',
+    lichtpaars: 'light purple',
+    lichtroze: 'light pink',
+    'Volledig (-anopie)': 'Full (-anopia)',
+    'Gedeeltelijk (-anomalie)': 'Partial (-anomaly)',
+    'Alle vier naast elkaar': 'All four side by side',
+    'Voorvertoning per soort kleurenblindheid': 'Preview for each type of colour blindness',
+    'Gesimuleerde kopie maken': 'Make Simulated Copy',
+    Sluiten: 'Close',
+    Sterkte: 'Strength',
+    'Kopie ernaast': 'Copy alongside',
+    'Kleuren ({0})': 'Colours ({0})',
+    'Er is niets geselecteerd. Sluit dit venster, selecteer de vormen (geen groepen) en kies Kleurenblindheid opnieuw.':
+    'Nothing is selected. Close this window, select the shapes (not groups) and choose Colour Blindness again.',
+    'Selecteer eerst een of meer vormen.': 'Select one or more shapes first.',
+    'Groepen en foto’s kan de plugin niet uitlezen. Open de groep (dubbelklik) en selecteer de vormen erin.':
+    'The plugin cannot read groups and photos. Open the group (double-click) and select the shapes inside.',
+    'Niets in de selectie heeft een pad of tekst.': 'Nothing in the selection has a path or text.',
+    'Geen botsende kleuren gevonden.': 'No clashing colours found.',
+    'Er is maar één kleur, dus niets om te vergelijken.': 'There is only one colour, so nothing to compare.',
+    'De {0} kleuren blijven bij alle drie de soorten van elkaar te onderscheiden. Kijk wel of licht en donker genoeg verschillen (achromatopsie).':
+    'The {0} colours can be told apart with all three types. Do check that light and dark differ enough (achromatopsia).',
+    en: 'and',
+    '{0} en {1}': '{0} and {1}',
+    'vallen samen bij {0}': 'look alike with {0}',
+    '(verschil {0} in plaats van {1})': '(difference {0} instead of {1})',
+    '1 kleurpaar valt samen.': '1 colour pair looks alike.',
+    '{0} kleurparen vallen samen.': '{0} colour pairs look alike.',
+    'Verschil ze ook in licht/donker, patroon of tekst.': 'Vary them in lightness, pattern or text as well.',
+    '1 vorm, 1 kleur bekeken.': '1 shape, 1 colour checked.',
+    '1 vorm, {0} kleuren bekeken.': '1 shape, {0} colours checked.',
+    '{0} vormen, 1 kleur bekeken.': '{0} shapes, 1 colour checked.',
+    '{0} vormen, {1} kleuren bekeken.': '{0} shapes, {1} colours checked.',
+    '{0} overgeslagen (groep of foto).': '{0} skipped (group or photo).',
+    'Alleen-lezen: een kopie maken kan niet.': 'Read-only: you cannot make a copy.',
+    Vorm: 'Shape',
+    Bijschrift: 'Caption',
+    '{0} (gesimuleerd)': '{0} (simulated)',
+    Kopie: 'Copy',
+    'Dat zijn te veel punten voor één keer ({0}). Kies één soort in plaats van alle vier, of selecteer minder.':
+    'That is too many points at once ({0}). Choose one type instead of all four, or select less.',
+    'Gesimuleerde kopie': 'Simulated copy',
+    '{0} gesimuleerde kopieën': '{0} simulated copies',
+    '{0} gemaakt rechts naast de selectie.': '{0} made to the right of the selection.',
+    'Tekst is niet meegekopieerd.': 'Text was not copied.',
+    'De kopie kon niet worden gemaakt.': 'The copy could not be made.',
+  },
+});
+
 const STANDAARD = { sterkte: 'volledig', kopie: 'deuteranopie' };
 
 const SOORTEN = [
@@ -248,7 +356,7 @@ const metLabel = (tekst, veld) =>
 const kolommenRij = (sjabloon, ...kinderen) =>
   maak('div', { stijl: { display: 'grid', gridTemplateColumns: sjabloon.replace(/([0-9.]+fr)/g, 'minmax(0, $1)'), gap: '10px', alignItems: 'end' } },
     ...kinderen);
-const getal = (n, cijfers = 1) => n.toLocaleString('nl-NL', { minimumFractionDigits: cijfers, maximumFractionDigits: cijfers });
+const getal = (n, cijfers = 1) => n.toLocaleString(vexel.locale, { minimumFractionDigits: cijfers, maximumFractionDigits: cijfers });
 
 // ---- analyse --------------------------------------------------------------------
 
@@ -383,7 +491,7 @@ async function toonVenster() {
       g.font = `${i === 0 ? 600 : 500} 11px Inter, system-ui, sans-serif`;
       g.textBaseline = 'top';
       const naam = w.sterkte === 'gedeeltelijk' && soort.anomalie ? soort.anomalie : soort.naam;
-      g.fillText(naam, x + 1, y + ph + 3, pb);
+      g.fillText(vexel.t(naam), x + 1, y + ph + 3, pb);
     });
     // zesde vak: de kleuren uit de selectie, normaal en per soort
     const x = 2 * (pb + tussen);
@@ -403,7 +511,7 @@ async function toonVenster() {
     }
     g.fillStyle = vexel.thema.tekstZacht || '#b4b7bf';
     g.font = '500 11px Inter, system-ui, sans-serif';
-    g.fillText(`Kleuren (${kleuren.length})`, x + 1, y + ph + 3, pb);
+    g.fillText(vexel.t('Kleuren ({0})', kleuren.length), x + 1, y + ph + 3, pb);
   }
 
   function bijwerken() {
@@ -440,7 +548,7 @@ async function toonVenster() {
         const naamA = kleurNaam(z.a.rgb);
         const naamB = kleurNaam(z.b.rgb);
         const soortNaam = (w.sterkte === 'gedeeltelijk' ? z.soort.anomalie : z.soort.naam).toLowerCase();
-        regel.append(maak('b', { tekst: naamA === naamB ? `${naamA} (${z.a.hex}) en ${z.b.hex}` : `${naamA} en ${naamB}` }),
+        regel.append(maak('b', { tekst: naamA === naamB ? `${vexel.t(naamA)} (${z.a.hex}) ${vexel.t('en')} ${z.b.hex}` : `${naamA} en ${naamB}` }),
           ` vallen samen bij ${soortNaam}`, maak('span', { klasse: 'zacht', tekst: ` (verschil ${getal(z.d)} in plaats van ${getal(z.normaal)})` }));
         waarschuwing.append(maak('div', { klasse: 'w' },
           maak('span', { klasse: 'paar' }, staal(z.a.rgb), staal(z.b.rgb), maak('span', { klasse: 'pijl', tekst: '›' }), staal(sa), staal(sb)), regel));
@@ -487,7 +595,7 @@ async function toonVenster() {
           }),
         }));
         const vorm = {
-          soort: 'pad', naam: (o.naam || 'Vorm').slice(0, 100), subpaden, vulregel: o.vulregel === 'evenodd' ? 'evenodd' : 'nonzero',
+          soort: 'pad', naam: (o.naam || vexel.t('Vorm')).slice(0, 100), subpaden, vulregel: o.vulregel === 'evenodd' ? 'evenodd' : 'nonzero',
           vulling: kleurUit(simuleer(rgbVan(o.vulling), id, w.sterkte)),
           lijn: o.lijndikte > 0 ? kleurUit(simuleer(rgbVan(o.lijn), id, w.sterkte)) : null,
         };
@@ -495,12 +603,12 @@ async function toonVenster() {
         if (typeof o.dekking === 'number' && o.dekking < 1) vorm.dekking = o.dekking;
         kinderen.push(vorm);
       }
-      const naam = w.sterkte === 'gedeeltelijk' && soort.anomalie ? soort.anomalie : soort.naam;
+      const naam = vexel.t(w.sterkte === 'gedeeltelijk' && soort.anomalie ? soort.anomalie : soort.naam);
       kinderen.push({
-        soort: 'tekst', naam: 'Bijschrift', inhoud: `${naam} (gesimuleerd)`, x: kader.x + dx, y: kader.y + kader.h + vexel.mm(5),
+        soort: 'tekst', naam: vexel.t('Bijschrift'), inhoud: vexel.t('{0} (gesimuleerd)', naam), x: kader.x + dx, y: kader.y + kader.h + vexel.mm(5),
         grootte: 8, gewicht: 500, vulling: zacht,
       });
-      return { soort: 'groep', naam: `Kopie · ${naam.toLowerCase()}`, kinderen };
+      return { soort: 'groep', naam: `${vexel.t('Kopie')} · ${naam.toLowerCase()}`, kinderen };
     });
   }
 

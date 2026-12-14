@@ -68,3 +68,17 @@ instellingen.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Turns plain text with arrows into a clean flowchart.
+
+Choose **Make Flowchart…** and type one chain per line, for example
+`Start -> Order received -> In stock? -> yes: Pack; no: Reorder`. A name ending
+in `?` becomes a decision, the word before a colon becomes the label of the arrow,
+and the same name is the same step. `Start`, `End`, `Finish`, `Done` and `Stop`
+(and the Dutch words) become round; force a shape with `(round)`, `[step]`,
+`<decision>` or `/input/`. Set the style and click **Make Flowchart**.
+
+Permission: changing the document (to draw the flowchart). The plugin does not
+read your selection.

@@ -2,6 +2,88 @@
 // Eigen werk van GuusLab, MIT-licentie.
 'use strict';
 
+// De Nederlandse tekst is de sleutel; Vexel vertaalt het venster en de meldingen.
+// Wat in het document of op een canvas komt gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    Terrazzo: 'Terrazzo',
+    'Confetti-steen': 'Confetti stone',
+    'Marmer-aders': 'Marble veins',
+    'Terrazzo maken': 'Make Terrazzo',
+    'Confetti-steen maken': 'Make Confetti Stone',
+    'Marmer-aders maken': 'Make Marble Veins',
+    Annuleren: 'Cancel',
+    Klassiek: 'Classic',
+    Blos: 'Blush',
+    Antraciet: 'Anthracite',
+    Salie: 'Sage',
+    Zee: 'Sea',
+    Fel: 'Bright',
+    Snoep: 'Candy',
+    Nacht: 'Night',
+    Retro: 'Retro',
+    'Wit marmer': 'White marble',
+    'Zwart met goud': 'Black and gold',
+    'Groen marmer': 'Green marble',
+    'Roze marmer': 'Pink marble',
+    'Blauw marmer': 'Blue marble',
+    'Ongeveer even groot': 'Roughly equal',
+    Gemengd: 'Mixed',
+    'Veel klein, enkele groot': 'Many small, a few large',
+    'Vooral splinters': 'Mostly splinters',
+    Soort: 'Type',
+    Vullen: 'Fill',
+    'Tekengebied met afloop': 'Artboard with bleed',
+    Tekengebied: 'Artboard',
+    'Selectie (het kader)': 'Selection (its bounds)',
+    Palet: 'Palette',
+    Grootste: 'Largest',
+    Kleinste: 'Smallest',
+    Maten: 'Sizes',
+    Dichtheid: 'Density',
+    Voeg: 'Gap',
+    Hoekigheid: 'Angularity',
+    Splinters: 'Splinters',
+    Draaiing: 'Rotation',
+    Aders: 'Veins',
+    Dikte: 'Thickness',
+    Vertakking: 'Branching',
+    Kronkel: 'Waviness',
+    Richting: 'Direction',
+    Haarlijnen: 'Hairlines',
+    'Zachte wolken in de steen': 'Soft clouds in the stone',
+    Zaadje: 'Seed',
+    Anders: 'Shuffle',
+    'Een ander zaadje: dezelfde instellingen, een andere verdeling': 'A different seed: the same settings, another arrangement',
+    Achtergrondvlak: 'Background',
+    'Achteraan in de laag': 'At the back of the layer',
+    Achtergrond: 'Background',
+    Wolken: 'Clouds',
+    'Wolken, laag {0}': 'Clouds, layer {0}',
+    Hoofdaders: 'Main veins',
+    Marmer: 'Marble',
+    'Kleur {0}': 'Colour {0}',
+    Stenen: 'Chips',
+    'Er is niets geselecteerd. Selecteer een vorm, of kies "Tekengebied" bij Vullen.':
+      'Nothing is selected. Select a shape, or choose "Artboard" under Fill.',
+    'De selectie is te klein om te vullen.': 'The selection is too small to fill.',
+    'Dat worden te veel stenen (ongeveer {0}). Maak de kleinste steen groter of de dichtheid lager.':
+      'That would be too many chips (about {0}). Increase the smallest size or lower the density.',
+    'Te veel punten ({0}, hooguit 50.000).': 'Too many points ({0}, at most 50,000).',
+    'Kies minder aders of haarlijnen.': 'Choose fewer veins or hairlines.',
+    'Maak de kleinste steen groter of de dichtheid lager.': 'Increase the smallest size or lower the density.',
+    'Er zijn geen aders. Kies minstens één ader of haarlijn.': 'There are no veins. Choose at least one vein or hairline.',
+    'Er past geen enkele steen. Maak de stenen kleiner.': 'Not a single chip fits. Make the chips smaller.',
+    'Dit document is alleen-lezen: je kunt hier niets aan toevoegen.': 'This document is read-only: you cannot add anything here.',
+    '{0} aders en takken, op {1} ({2} punten).': '{0} veins and branches, on {1} ({2} points).',
+    '{0} aders en takken met wolken, op {1} ({2} punten).': '{0} veins and branches with clouds, on {1} ({2} points).',
+    '{0} stenen in {1} kleuren, {2} % bedekt, op {3} ({4} punten).': '{0} chips in {1} colours, {2}% covered, on {3} ({4} points).',
+    'Marmer gemaakt: {0} aders en takken.': 'Marble made: {0} veins and branches.',
+    '{0} gemaakt: {1} stenen.': '{0} made: {1} chips.',
+    'Het terrazzo kon niet worden gemaakt.': 'The terrazzo could not be made.',
+  },
+});
+
 // ---- venster-hulpjes -------------------------------------------------------
 
 function maak(tag, opties = {}, ...kinderen) {
@@ -22,7 +104,7 @@ const leesGetal = (veld, terugval) => {
   return Number.isFinite(n) && String(veld.value).trim() !== '' ? n : terugval;
 };
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
-const getal = (n, cijfers = 1) => n.toLocaleString('nl-NL', { maximumFractionDigits: cijfers });
+const getal = (n, cijfers = 1) => n.toLocaleString(vexel.locale, { maximumFractionDigits: cijfers });
 
 function getalVeld(waarde, min, max, stap, naam) {
   const veld = maak('input', { klasse: 'veld', type: 'number', value: waarde, min, max, step: stap, inputmode: 'decimal' });
@@ -710,7 +792,7 @@ function maakTerrazzo(w, vak, cmyk) {
   const palet = PALETTEN[w.soort][w.palet] || Object.values(PALETTEN[w.soort])[0];
   const kinderen = [];
   if (w.achtergrond) {
-    kinderen.push({ soort: 'rechthoek', naam: 'Achtergrond', x: rond(vak.x), y: rond(vak.y), b: rond(vak.b), h: rond(vak.h),
+    kinderen.push({ soort: 'rechthoek', naam: vexel.t('Achtergrond'), x: rond(vak.x), y: rond(vak.y), b: rond(vak.b), h: rond(vak.h),
       vulling: alsKleur(palet.achtergrond, cmyk), lijn: null, lijndikte: 0 });
   }
   /** Eén pad per kleur, opgedeeld als er meer dan 1000 subpaden zijn. */
@@ -726,20 +808,20 @@ function maakTerrazzo(w, vak, cmyk) {
   if (w.soort === 'marmer') {
     const a = maakAders(w, vak, palet);
     if (a.wolken[0].length) {
-      kinderen.push({ soort: 'groep', naam: 'Wolken', kinderen: a.wolken.map((lijst, i) => ({ soort: 'pad', naam: `Wolken, laag ${i + 1}`,
+      kinderen.push({ soort: 'groep', naam: vexel.t('Wolken'), kinderen: a.wolken.map((lijst, i) => ({ soort: 'pad', naam: vexel.t('Wolken, laag {0}', i + 1),
         subpaden: lijst, vulling: alsKleur(palet.kleuren[2], cmyk), lijn: null, lijndikte: 0, dekking: 0.22 })) });
     }
-    kinderen.push({ soort: 'groep', naam: 'Aders', kinderen: [
-      ...paden(a.haar, 'Haarlijnen', palet.kleuren[1]),
-      ...paden(a.hoofd, 'Hoofdaders', palet.kleuren[0]),
+    kinderen.push({ soort: 'groep', naam: vexel.t('Aders'), kinderen: [
+      ...paden(a.haar, vexel.t('Haarlijnen'), palet.kleuren[1]),
+      ...paden(a.hoofd, vexel.t('Hoofdaders'), palet.kleuren[0]),
     ] });
-    return { vormen: [{ soort: 'groep', naam: 'Marmer', kinderen }], aders: a.hoofd.length + a.haar.length };
+    return { vormen: [{ soort: 'groep', naam: vexel.t('Marmer'), kinderen }], aders: a.hoofd.length + a.haar.length };
   }
   const s = maakStenen(w, vak, palet);
   const stenen = [];
-  s.perKleur.forEach((lijst, k) => stenen.push(...paden(lijst, `Kleur ${k + 1}`, palet.kleuren[k])));
-  kinderen.push({ soort: 'groep', naam: 'Stenen', kinderen: stenen });
-  return { vormen: [{ soort: 'groep', naam: w.soort === 'confetti' ? 'Confetti-steen' : 'Terrazzo', kinderen }],
+  s.perKleur.forEach((lijst, k) => stenen.push(...paden(lijst, vexel.t('Kleur {0}', k + 1), palet.kleuren[k])));
+  kinderen.push({ soort: 'groep', naam: vexel.t('Stenen'), kinderen: stenen });
+  return { vormen: [{ soort: 'groep', naam: vexel.t(w.soort === 'confetti' ? 'Confetti-steen' : 'Terrazzo'), kinderen }],
     stenen: s.aantal, bedekt: s.bedekt };
 }
 

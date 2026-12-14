@@ -2,6 +2,63 @@
 // Eigen werk, MIT-licentie (zie de README van deze repo).
 'use strict';
 
+// De Nederlandse tekst is de sleutel; Vexel vertaalt het venster en de meldingen.
+// Wat in het document of op een canvas komt gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    'Vierkant · 160 × 160 mm': 'Square · 160 × 160 mm',
+    'Eigen maat': 'Custom size',
+    Envelop: 'Envelope',
+    Formaat: 'Size',
+    'Sluitklep aan de': 'Seal flap on',
+    'Lange zijde': 'Long side',
+    'Korte zijde': 'Short side',
+    Kleppen: 'Flaps',
+    'Vorm sluitklep': 'Seal flap shape',
+    Recht: 'Straight',
+    Puntig: 'Pointed',
+    Hoekafronding: 'Corner radius',
+    'Klepmaten automatisch': 'Automatic flap sizes',
+    Sluitklep: 'Seal flap',
+    Zijklep: 'Side flap',
+    Onderklep: 'Bottom flap',
+    'Panelen met namen (hulpvlakken, niet om te drukken)': 'Named panels (guides only, not for printing)',
+    'De voorkant is precies de envelopmaat, van rillijn tot rillijn. Kies een maat die rondom 2 tot 5 mm ruimer is dan de inhoud.':
+      'The front is exactly the envelope size, from crease to crease. Choose a size 2 to 5 mm larger all round than the contents.',
+    Annuleren: 'Cancel',
+    'Stansvorm maken': 'Make Dieline',
+    Voorkant: 'Front',
+    'Label {0}': 'Label {0}',
+    Panelen: 'Panels',
+    Rillijn: 'Crease line',
+    Rillijnen: 'Crease lines',
+    Snijlijn: 'Cut line',
+    'Snijlijn buitenkant': 'Outer cut line',
+    'puntige klep': 'pointed flap',
+    'rechte klep': 'straight flap',
+    'De sluitklep is te diep: maak hem minder dan {0} mm (de hoogte van de envelop).':
+      'The seal flap is too deep: make it less than {0} mm (the height of the envelope).',
+    'De onderklep is te hoog: maak hem minder dan {0} mm.': 'The bottom flap is too tall: make it less than {0} mm.',
+    'De zijkleppen zijn te breed: samen moeten ze smaller zijn dan {0} mm.':
+      'The side flaps are too wide: together they must be narrower than {0} mm.',
+    'Uitslag {0} × {1} mm.': 'Flat size {0} × {1} mm.',
+    'Uitslag {0} × {1} mm, een kwartslag gedraaid zodat hij past.': 'Flat size {0} × {1} mm, rotated 90° to fit.',
+    'De sluitklep valt maar {0} mm over de onderklep; maak een van beide dieper.':
+      'The seal flap overlaps the bottom flap by only {0} mm; make one of them deeper.',
+    'De sluitklep komt niet tot de onderklep; maak een van beide dieper.': 'The seal flap does not reach the bottom flap; make one of them deeper.',
+    'De sluitklep valt {0} mm over de onderklep.': 'The seal flap overlaps the bottom flap by {0} mm.',
+    'Past niet op het tekengebied ({0} × {1} mm): maak het tekengebied groter of kies een kleiner formaat.':
+      'Does not fit on the artboard ({0} × {1} mm): enlarge the artboard or choose a smaller size.',
+    'Dit document is alleen-lezen; je kunt hier geen stansvorm maken.': 'This document is read-only; you cannot make a dieline here.',
+    'Dit document is alleen-lezen.': 'This document is read-only.',
+    'Stansvorm gemaakt: uitslag {0} × {1} mm.': 'Dieline made: flat size {0} × {1} mm.',
+    'Stansvorm gemaakt: uitslag {0} × {1} mm (gedraaid).': 'Dieline made: flat size {0} × {1} mm (rotated).',
+    'Stansvorm gemaakt, maar de uitslag ({0} × {1} mm) is groter dan het tekengebied.':
+      'Dieline made, but the flat size ({0} × {1} mm) is larger than the artboard.',
+    'De stansvorm kon niet worden gemaakt.': 'The dieline could not be made.',
+  },
+});
+
 // Afgewerkte envelopmaten (korte × lange zijde, mm).
 const FORMATEN = {
   c6: { naam: 'C6 · 114 × 162 mm', kort: 114, lang: 162 },
@@ -57,7 +114,7 @@ const leesGetal = (veld, terugval) => {
   return Number.isFinite(n) ? n : terugval;
 };
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
-const mmTekst = (n) => n.toLocaleString('nl-NL', { maximumFractionDigits: 1 });
+const mmTekst = (n) => n.toLocaleString(vexel.locale, { maximumFractionDigits: 1 });
 const css = (naam, terugval) => getComputedStyle(document.documentElement).getPropertyValue(naam).trim() || terugval;
 
 // ---- afgeronde hoeken --------------------------------------------------------
@@ -176,11 +233,11 @@ function ontwerp(w) {
   ];
 
   const vlakken = [
-    { naam: 'Voorkant', label: `Voorkant\n${mmTekst(b)} × ${mmTekst(h)} mm`, punten: [{ x: 0, y: 0 }, { x: b, y: 0 }, { x: b, y: h }, { x: 0, y: h }] },
-    { naam: 'Sluitklep', klep: true, label: `Sluitklep\n${mmTekst(d)} mm`, punten: [...sluit, { x: b, y: 0 }] },
-    { naam: 'Zijklep', klep: true, label: 'Zijklep', punten: [...zijRechts, { x: b, y: h }] },
-    { naam: 'Onderklep', klep: true, label: `Onderklep\n${mmTekst(u)} mm`, punten: [...onder, { x: 0, y: h }] },
-    { naam: 'Zijklep', klep: true, label: 'Zijklep', punten: [...zijLinks, { x: 0, y: 0 }] },
+    { naam: vexel.t('Voorkant'), label: `${vexel.t('Voorkant')}\n${mmTekst(b)} × ${mmTekst(h)} mm`, punten: [{ x: 0, y: 0 }, { x: b, y: 0 }, { x: b, y: h }, { x: 0, y: h }] },
+    { naam: vexel.t('Sluitklep'), klep: true, label: `${vexel.t('Sluitklep')}\n${mmTekst(d)} mm`, punten: [...sluit, { x: b, y: 0 }] },
+    { naam: vexel.t('Zijklep'), klep: true, label: vexel.t('Zijklep'), punten: [...zijRechts, { x: b, y: h }] },
+    { naam: vexel.t('Onderklep'), klep: true, label: `${vexel.t('Onderklep')}\n${mmTekst(u)} mm`, punten: [...onder, { x: 0, y: h }] },
+    { naam: vexel.t('Zijklep'), klep: true, label: vexel.t('Zijklep'), punten: [...zijLinks, { x: 0, y: 0 }] },
   ];
 
   const xs = omtrek.map((p) => p.x);
@@ -239,32 +296,33 @@ function bouwVormen(w, uitslag, plek, cmyk) {
       const cx = (Math.max(...xs) + Math.min(...xs)) / 2;
       const cy = (Math.max(...ys) + Math.min(...ys)) / 2;
       vlakVormen.push({
-        soort: 'tekst', naam: `Label ${v.naam.toLowerCase()}`, inhoud: v.label, grootte, uitlijning: 'midden',
+        soort: 'tekst', naam: vexel.t('Label {0}', v.naam.toLowerCase()), inhoud: v.label, grootte, uitlijning: 'midden',
         gewicht: v.klep ? 400 : 600, regelafstand: grootte * 1.25,
         x: cx, y: cy - ((regels.length - 1) * grootte * 1.25) / 2 + grootte * 0.35,
         vulling: kleur([0, 0, 0, 65], '#595959'), lijn: null,
       });
     }
-    kinderen.push({ soort: 'groep', naam: 'Panelen', kinderen: vlakVormen });
+    kinderen.push({ soort: 'groep', naam: vexel.t('Panelen'), kinderen: vlakVormen });
   }
   kinderen.push({
-    soort: 'groep', naam: 'Rillijn',
+    soort: 'groep', naam: vexel.t('Rillijn'),
     kinderen: [{
-      soort: 'pad', naam: 'Rillijnen', ...lijn, lijn: ril, streep: [vexel.mm(2), vexel.mm(1)],
+      soort: 'pad', naam: vexel.t('Rillijnen'), ...lijn, lijn: ril, streep: [vexel.mm(2), vexel.mm(1)],
       subpaden: uitslag.rillen.map((l) => ({ gesloten: false, punten: l.map(plek.f) })),
     }],
   });
   kinderen.push({
-    soort: 'groep', naam: 'Snijlijn',
+    soort: 'groep', naam: vexel.t('Snijlijn'),
     kinderen: [{
-      soort: 'pad', naam: 'Snijlijn buitenkant', ...lijn, lijn: snij,
+      soort: 'pad', naam: vexel.t('Snijlijn buitenkant'), ...lijn, lijn: snij,
       subpaden: [{ gesloten: true, punten: rondHoeken(zetOm(uitslag.omtrek, plek.f)) }],
     }],
   });
   const f = FORMATEN[w.formaat];
   const maat = `${mmTekst(uitslag.maat.b)} × ${mmTekst(uitslag.maat.h)} mm`;
-  const naam = w.formaat === 'eigen' || w.formaat === 'vierkant' ? `Envelop ${maat}` : `Envelop ${f.naam.split(' ')[0]} ${maat}`;
-  return [{ soort: 'groep', naam: `${naam}, ${w.klepvorm === 'puntig' ? 'puntige' : 'rechte'} klep`, kinderen }];
+  const envelop = vexel.t('Envelop');
+  const naam = w.formaat === 'eigen' || w.formaat === 'vierkant' ? `${envelop} ${maat}` : `${envelop} ${f.naam.split(' ')[0]} ${maat}`;
+  return [{ soort: 'groep', naam: `${naam}, ${vexel.t(w.klepvorm === 'puntig' ? 'puntige klep' : 'rechte klep')}`, kinderen }];
 }
 
 // ---- voorvertoning --------------------------------------------------------------

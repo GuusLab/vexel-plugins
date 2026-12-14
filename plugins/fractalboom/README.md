@@ -65,3 +65,18 @@ Fractalboom bewaart alleen zijn eigen instellingen.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+**Fractal Tree** grows a tree, fern, coral, willow or blossom branch from
+tapering branches that keep dividing, as clean filled paths.
+
+Choose **Plugins › Fractal Tree…**, pick a **Type** and adjust **Levels**,
+**Angle**, **Randomness**, **Wind**, **Droop** and **Foliage**. **Shuffle** grows
+the same kind of plant in another way; the same **Seed** always gives the same
+result. **Make Plant** puts it at the bottom of the artboard or within the bounds
+of your selection.
+
+Permissions: *read the selection* (`selectie.lezen`), only for the position and
+size of the area to fill, and *edit the document* (`document.schrijven`), to draw
+the plant.

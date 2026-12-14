@@ -4,6 +4,73 @@
 // Eigen werk, MIT-licentie (zie de README van deze repo).
 'use strict';
 
+// De Nederlandse tekst in de code is de sleutel; Vexel vertaalt het venster en de meldingen.
+// Wat daarbuiten valt (namen van vormen, teksten met iets van de gebruiker erin) gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    'AA, gewone tekst': 'AA, normal text',
+    'AA, grote tekst': 'AA, large text',
+    'AAA, gewone tekst': 'AAA, normal text',
+    'AAA, grote tekst': 'AAA, large text',
+    'tekst "{0}"': 'text "{0}"',
+    'vorm': 'shape',
+    'samengestelde vorm': 'compound shape',
+    'groep': 'group',
+    'afbeelding': 'image',
+    'tekst': 'text',
+    'en': 'and',
+    'lichter': 'lighter',
+    'donkerder': 'darker',
+    'Lichter': 'Lighter',
+    'Donkerder': 'Darker',
+    '{0}, het dichtst bij de huidige kleur: {1}': '{0}, closest to the current colour: {1}',
+    'De selectie kon niet worden gelezen: {0}': 'The selection could not be read: {0}',
+    'Selecteer twee objecten: de tekst (of vorm) en de achtergrond eronder. Open dit venster daarna opnieuw.':
+      'Select two objects: the text (or shape) and the background below it. Then open this window again.',
+    'Je hebt {0} objecten geselecteerd. Selecteer er precies twee: de tekst en de achtergrond.':
+      'You have selected {0} objects. Select exactly two: the text and the background.',
+    '{0} heeft geen egale kleur.': '{0} has no solid colour.',
+    '{0} hebben geen egale kleur.': '{0} have no solid colour.',
+    'Een groep heeft zelf geen kleur: selecteer het object in de groep.':
+      'A group has no colour of its own: select the object inside the group.',
+    'Kies objecten met een vul- of lijnkleur.': 'Choose objects with a fill or stroke colour.',
+    'Wissel': 'Swap',
+    'Voorgrond en achtergrond omdraaien': 'Swap foreground and background',
+    'Grote tekst Aa': 'Large text Aa',
+    'Gewone tekst in een zin, zoals een bijschrift of een adres.': 'Normal text in a sentence, such as a caption or an address.',
+    'Voorgrond': 'Foreground',
+    'Achtergrond': 'Background',
+    'voorgrond': 'foreground',
+    'achtergrond': 'background',
+    'Voorstellen': 'Suggestions',
+    'Toepassen': 'Apply',
+    'Sluiten': 'Close',
+    'Doel': 'Target',
+    'Aanpassen': 'Adjust',
+    'Bedoeld voor scherm (RGB). Van CMYK-kleuren gebruikt de plugin de schermkleur die Vexel ervan maakt: een benadering van de druk.':
+      'Meant for screens (RGB). For CMYK colours the plugin uses the screen colour Vexel makes of them: an approximation of print.',
+    'dekking {0}%': 'opacity {0}%',
+    'Vormen en pictogrammen': 'Shapes and icons',
+    '✓ gehaald': '✓ pass',
+    '✗ niet gehaald': '✗ fail',
+    'De tekst is {0} pt: dat telt als grote tekst.': 'The text is {0} pt: that counts as large text.',
+    'De tekst is {0} pt: grote tekst als hij vet is, anders gewone tekst.':
+      'The text is {0} pt: large text if it is bold, otherwise normal text.',
+    'De tekst is {0} pt: dat is gewone tekst.': 'The text is {0} pt: that is normal text.',
+    'Grote tekst is vanaf 18 pt, of vanaf 14 pt als hij vet is.': 'Large text starts at 18 pt, or at 14 pt if it is bold.',
+    'Gerekend met de dekking, op wit papier.': 'Opacity included, on white paper.',
+    'Dit haalt {0} al. Er hoeft niets te veranderen.': 'This already meets {0}. Nothing needs to change.',
+    'Met alleen lichter of donkerder maken van de {0} lukt {1} niet. Probeer de {2} aan te passen of kies een lager doel.':
+      'Making the {0} lighter or darker is not enough for {1}. Try adjusting the {2} or choose a lower target.',
+    'Dit document is alleen-lezen: je kunt kijken, maar niets aanpassen.':
+      'This document is read-only: you can look, but not change anything.',
+    'Contrast nu {0} : 1, {1} gehaald.': 'Contrast is now {0} : 1 and meets {1}.',
+    'Toegepast, maar Vexel maakt van deze kleur {0} : 1. Hieronder staat een nieuw voorstel.':
+      'Applied, but Vexel renders this colour at {0} : 1. See the new suggestion below.',
+    'De kleur kon niet worden aangepast.': 'The colour could not be changed.',
+  },
+});
+
 const DOELEN = [
   { id: 'aa', naam: 'AA, gewone tekst', min: 4.5 },
   { id: 'aa-groot', naam: 'AA, grote tekst', min: 3 },
@@ -29,7 +96,9 @@ function maak(tag, opties = {}, ...kinderen) {
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
 
 /** Een verhouding naar beneden afgerond op twee decimalen: 4,496 is géén 4,5. */
-const verhoudingTekst = (r) => (Math.floor(r * 100 + 1e-9) / 100).toLocaleString('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const verhoudingTekst = (r) => (Math.floor(r * 100 + 1e-9) / 100).toLocaleString(vexel.locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+/** Een getal met het decimaalteken van de taal, zonder af te ronden. */
+const getalTekst = (n) => n.toLocaleString(vexel.locale, { maximumFractionDigits: 2, useGrouping: false });
 
 // ---- kleur ---------------------------------------------------------------
 
@@ -157,10 +226,10 @@ function beschrijf(o) {
 function naamVan(d) {
   if (d.soort === 'tekst' && d.tekst) {
     const t = d.tekst.replace(/\s+/g, ' ').trim();
-    return `tekst "${t.length > 18 ? t.slice(0, 17) + '…' : t}"`;
+    return vexel.t('tekst "{0}"', t.length > 18 ? t.slice(0, 17) + '…' : t);
   }
   if (d.naam) return d.naam;
-  return { pad: 'vorm', samengesteld: 'samengestelde vorm', groep: 'groep', beeld: 'afbeelding' }[d.soort] || d.soort;
+  return vexel.t({ pad: 'vorm', samengesteld: 'samengestelde vorm', groep: 'groep', beeld: 'afbeelding' }[d.soort] || d.soort);
 }
 
 /** Welke van de twee is de voorgrond? Tekst gaat voor; anders het kleinste
@@ -242,22 +311,24 @@ async function toonVenster() {
     try {
       items = await vexel.selectie();
     } catch (fout) {
-      melding = 'De selectie kon niet worden gelezen: ' + fout.message;
+      melding = vexel.t('De selectie kon niet worden gelezen: {0}', fout.message);
       return;
     }
     if (items.length !== 2) {
       melding = items.length < 2
-        ? 'Selecteer twee objecten: de tekst (of vorm) en de achtergrond eronder. Open dit venster daarna opnieuw.'
-        : `Je hebt ${items.length} objecten geselecteerd. Selecteer er precies twee: de tekst en de achtergrond.`;
+        ? vexel.t('Selecteer twee objecten: de tekst (of vorm) en de achtergrond eronder. Open dit venster daarna opnieuw.')
+        : vexel.t('Je hebt {0} objecten geselecteerd. Selecteer er precies twee: de tekst en de achtergrond.', items.length);
       return;
     }
     const [a, b] = items.map(beschrijf);
     const zonder = [a, b].filter((d) => !d.kleur);
     if (zonder.length) {
-      const wie = zonder.map(naamVan).join(' en ');
-      melding = `${wie.charAt(0).toUpperCase() + wie.slice(1)} ${zonder.length === 1 ? 'heeft' : 'hebben'} geen egale kleur. `
-        + (zonder.some((d) => d.soort === 'groep') ? 'Een groep heeft zelf geen kleur: selecteer het object in de groep. ' : '')
-        + 'Kies objecten met een vul- of lijnkleur.';
+      const wie = zonder.map(naamVan).join(` ${vexel.t('en')} `);
+      melding = [
+        vexel.t(zonder.length === 1 ? '{0} heeft geen egale kleur.' : '{0} hebben geen egale kleur.', wie.charAt(0).toUpperCase() + wie.slice(1)),
+        zonder.some((d) => d.soort === 'groep') ? vexel.t('Een groep heeft zelf geen kleur: selecteer het object in de groep.') : '',
+        vexel.t('Kies objecten met een vul- of lijnkleur.'),
+      ].filter(Boolean).join(' ');
       return;
     }
     [vg, ag] = kiesVoorgrond(a, b);
@@ -270,8 +341,9 @@ async function toonVenster() {
   const staal = () => maak('span', { stijl: { width: '22px', height: '22px', borderRadius: '5px', border: '1px solid var(--lijn)', flex: 'none' } });
   const vgStaal = staal();
   const agStaal = staal();
-  const vgTekst = maak('div', { stijl: { minWidth: '0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } });
-  const agTekst = maak('div', { stijl: { minWidth: '0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } });
+  // namen en teksten uit het document: niet vertalen
+  const vgTekst = maak('div', { 'data-niet-vertalen': '', stijl: { minWidth: '0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } });
+  const agTekst = maak('div', { 'data-niet-vertalen': '', stijl: { minWidth: '0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } });
   const wissel = maak('button', { klasse: 'knop', type: 'button', tekst: 'Wissel', title: 'Voorgrond en achtergrond omdraaien' });
   const rij = (label, s, t) => maak('div', { stijl: { display: 'grid', gridTemplateColumns: '84px 22px minmax(0, 1fr)', gap: '8px', alignItems: 'center' } },
     maak('span', { klasse: 'label', tekst: label, stijl: { minWidth: '0' } }), s, t);
@@ -285,11 +357,11 @@ async function toonVenster() {
   const tabel = maak('div', { stijl: { display: 'grid', gridTemplateColumns: '1fr auto', gap: '2px 10px', fontSize: '11.5px' } });
   const tekstUitleg = maak('p', { klasse: 'uitleg', stijl: { margin: '0' } });
 
-  const doel = maak('select', { klasse: 'veld' }, ...DOELEN.map((d) => maak('option', { value: d.id, tekst: `${d.naam} · ${String(d.min).replace('.', ',')}` })));
+  const doel = maak('select', { klasse: 'veld' }, ...DOELEN.map((d) => maak('option', { value: d.id, tekst: `${d.naam} · ${getalTekst(d.min)}` })));
   const aanpassen = maak('select', { klasse: 'veld' }, maak('option', { value: 'voorgrond', tekst: 'Voorgrond' }), maak('option', { value: 'achtergrond', tekst: 'Achtergrond' }));
   aanpassen.value = opgeslagen.aanpassen === 'achtergrond' ? 'achtergrond' : 'voorgrond';
   const voorstelLijst = maak('div', { stijl: { display: 'grid', gap: '6px' }, role: 'radiogroup', 'aria-label': 'Voorstellen' });
-  const status = maak('p', { klasse: 'uitleg', 'aria-live': 'polite', stijl: { margin: '0' } });
+  const status = maak('p', { 'data-niet-vertalen': '', klasse: 'uitleg', 'aria-live': 'polite', stijl: { margin: '0' } });
   const toepassen = maak('button', { klasse: 'knop primair', type: 'submit', tekst: 'Toepassen' });
   const sluiten = maak('button', { klasse: 'knop', type: 'button', tekst: 'Sluiten', bijClick: () => vexel.sluit() });
 
@@ -322,7 +394,7 @@ async function toonVenster() {
     const delen = [d.kleur.hex];
     if (cmykDoc && d.kleur.cmyk) delen.push(cmykTekst(d.kleur.cmyk));
     delen.push(naamVan(d));
-    if (d.dekking < 1) delen.push(`dekking ${Math.round(d.dekking * 100)}%`);
+    if (d.dekking < 1) delen.push(vexel.t('dekking {0}%', Math.round(d.dekking * 100)));
     return delen.join(' · ');
   }
 
@@ -357,7 +429,7 @@ async function toonVenster() {
     tabel.replaceChildren(...regels.flatMap((d) => {
       const haalt = z.verhouding >= d.min;
       return [
-        maak('span', { tekst: `${d.naam} (${String(d.min).replace('.', ',')})`, klasse: d.id === doel.value ? '' : 'uitleg' }),
+        maak('span', { tekst: `${d.naam} (${getalTekst(d.min)})`, klasse: d.id === doel.value ? '' : 'uitleg' }),
         maak('span', { tekst: haalt ? '✓ gehaald' : '✗ niet gehaald', stijl: { color: haalt ? 'var(--accent)' : 'var(--rood, #ff5c5c)', fontWeight: '600' } }),
       ];
     }));
@@ -365,10 +437,10 @@ async function toonVenster() {
     if (vg.soort === 'tekst' && vg.grootte) {
       const pt = Math.round(vg.grootte * 10) / 10;
       tekstUitleg.textContent = vg.grootte >= 18
-        ? `De tekst is ${String(pt).replace('.', ',')} pt: dat telt als grote tekst.`
+        ? `De tekst is ${getalTekst(pt)} pt: dat telt als grote tekst.`
         : vg.grootte >= 14
-          ? `De tekst is ${String(pt).replace('.', ',')} pt: grote tekst als hij vet is, anders gewone tekst.`
-          : `De tekst is ${String(pt).replace('.', ',')} pt: dat is gewone tekst.`;
+          ? `De tekst is ${getalTekst(pt)} pt: grote tekst als hij vet is, anders gewone tekst.`
+          : `De tekst is ${getalTekst(pt)} pt: dat is gewone tekst.`;
     } else tekstUitleg.textContent = 'Grote tekst is vanaf 18 pt, of vanaf 14 pt als hij vet is.';
     if (vg.dekking < 1 || ag.dekking < 1) tekstUitleg.textContent += ' Gerekend met de dekking, op wit papier.';
 
@@ -403,7 +475,7 @@ async function toonVenster() {
       }));
       toepassen.disabled = doc.alleenLezen;
     }
-    status.textContent = melding || (doc.alleenLezen ? 'Dit document is alleen-lezen: je kunt kijken, maar niets aanpassen.' : '');
+    status.textContent = melding || (doc.alleenLezen ? vexel.t('Dit document is alleen-lezen: je kunt kijken, maar niets aanpassen.') : '');
   }
 
   wissel.addEventListener('click', async () => {
@@ -444,7 +516,7 @@ async function toonVenster() {
           vexel.sluit();
           return;
         }
-        melding = `Toegepast, maar Vexel maakt van deze kleur ${verhoudingTekst(nu)} : 1. Hieronder staat een nieuw voorstel.`;
+        melding = vexel.t('Toegepast, maar Vexel maakt van deze kleur {0} : 1. Hieronder staat een nieuw voorstel.', verhoudingTekst(nu));
       }
     } catch (fout) {
       vexel.melding(fout && fout.message ? fout.message : 'De kleur kon niet worden aangepast.', 'fout');

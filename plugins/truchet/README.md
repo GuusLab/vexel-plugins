@@ -49,3 +49,16 @@ instellingen worden onthouden.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Fills the artboard or the selection with a Truchet pattern: square tiles with a
+simple motif, each turned at random.
+
+Choose **Make Truchet Pattern…**, pick a **Tile** and a **Tile size**, and set
+**Stroke weight** and **Randomness**. Under **Fill** choose the artboard or the
+bounds of your selection, then pick a **Palette**. **New Pattern** gives another
+variant; the same number always gives the same pattern. Click **Make Pattern**.
+
+Permissions: reading the selection (to know the area to fill) and changing the
+document (to draw the pattern).

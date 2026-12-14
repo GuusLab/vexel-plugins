@@ -2,6 +2,50 @@
 // Eigen werk van GuusLab, MIT-licentie.
 'use strict';
 
+// De Nederlandse tekst is de sleutel; Vexel vertaalt het venster en de meldingen.
+// Wat in het document of op een canvas komt gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    'Kleur {0}': 'Colour {0}',
+    'Eigen kleuren': 'Custom colours',
+    'Variant (zaadje)': 'Variant (seed)',
+    'Nieuwe vorm': 'New Shape',
+    Annuleren: 'Cancel',
+    'Blob maken': 'Make Blob',
+    Vorm: 'Shape',
+    'Aantal blobs': 'Blobs',
+    los: 'single',
+    Lobben: 'Lobes',
+    Grilligheid: 'Irregularity',
+    Breedte: 'Width',
+    Kleur: 'Colour',
+    Stijl: 'Style',
+    Gevuld: 'Filled',
+    'Alleen omtrek': 'Outline only',
+    Dekking: 'Opacity',
+    Palet: 'Palette',
+    Kleuren: 'Colours',
+    'Koraal en zand': 'Coral and sand',
+    Fris: 'Fresh',
+    Pastel: 'Pastel',
+    Aarde: 'Earth',
+    Neon: 'Neon',
+    Inkt: 'Ink',
+    Blob: 'Blob',
+    'Blob {0}': 'Blob {0}',
+    'Blobcompositie ({0})': 'Blob composition ({0})',
+    'Eén blob': 'One blob',
+    '{0} blobs in een groep': '{0} blobs in a group',
+    '{0}, {1} × {2} mm, midden op het tekengebied.': '{0}, {1} × {2} mm, centred on the artboard.',
+    'Blob gemaakt.': 'Blob made.',
+    'Compositie van {0} blobs gemaakt.': 'Composition of {0} blobs made.',
+    'Dit document is alleen-lezen: maak een kopie om hierin te tekenen.': 'This document is read-only: make a copy to draw in it.',
+    'Dat is te veel in één keer ({0} vormen, {1} punten). Kies minder of grotere elementen.':
+      'That is too much in one go ({0} shapes, {1} points). Choose fewer or larger elements.',
+    'Dat lukte niet. Probeer het nog eens.': 'That didn’t work. Please try again.',
+  },
+});
+
 // ---- algemene hulpjes -------------------------------------------------------
 
 function maak(tag, opties = {}, ...kinderen) {
@@ -22,7 +66,7 @@ const leesGetal = (veld, terugval) => {
   return Number.isFinite(n) ? n : terugval;
 };
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
-const getal = (n, cijfers = 1) => n.toLocaleString('nl-NL', { maximumFractionDigits: cijfers });
+const getal = (n, cijfers = 1) => n.toLocaleString(vexel.locale, { maximumFractionDigits: cijfers });
 const css = (naam, terugval) => getComputedStyle(document.documentElement).getPropertyValue(naam).trim() || terugval;
 const PT_NAAR_MM = 25.4 / 72;
 
@@ -579,14 +623,14 @@ function bouwVormen(w, cx, cy, cmyk) {
   const subpaden = opMaat(maakBlobs(w), vexel.mm(w.maat), cx, cy);
   const vormen = subpaden.map((sp, i) => {
     const hex = w.kleuren[i % w.kleuren.length];
-    const vorm = { soort: 'pad', naam: w.aantal > 1 ? `Blob ${i + 1}` : 'Blob', subpaden: [sp] };
+    const vorm = { soort: 'pad', naam: w.aantal > 1 ? vexel.t('Blob {0}', i + 1) : vexel.t('Blob'), subpaden: [sp] };
     if (w.stijl === 'lijn') Object.assign(vorm, { vulling: null, lijn: kleurVoor(hex, cmyk), lijndikte: 1.5, lijnhoek: 'round' });
     else Object.assign(vorm, { vulling: kleurVoor(hex, cmyk), lijn: null, lijndikte: 0 });
     if (w.aantal > 1 && w.dekking < 100) vorm.dekking = w.dekking / 100;
     return vorm;
   });
   if (vormen.length === 1) return vormen;
-  return [{ soort: 'groep', naam: `Blobcompositie (${vormen.length})`, kinderen: vormen }];
+  return [{ soort: 'groep', naam: vexel.t('Blobcompositie ({0})', vormen.length), kinderen: vormen }];
 }
 
 // ---- het venster ------------------------------------------------------------

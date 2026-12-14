@@ -2,6 +2,79 @@
 // Eigen werk van GuusLab, MIT-licentie.
 'use strict';
 
+// De Nederlandse tekst in de code is de sleutel; Vexel vertaalt het venster en
+// de meldingen. Wat daarbuiten komt (namen en teksten in het document) gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    Annuleren: 'Cancel',
+    'Dit document is alleen-lezen: maak een kopie om hierin te tekenen.': 'This document is read-only: make a copy to draw in it.',
+    'Dat is te veel in één keer ({0} vormen, {1} punten). Kies minder of grotere elementen.':
+      'That is too much at once ({0} shapes, {1} points). Choose fewer or larger elements.',
+    'Dat lukte niet. Probeer het nog eens.': 'That did not work. Please try again.',
+    '1 verdwijnpunt': '1 vanishing point',
+    '2 verdwijnpunten': '2 vanishing points',
+    '3 verdwijnpunten': '3 vanishing points',
+    'Verdwijnpunt 1': 'Vanishing point 1',
+    'Verdwijnpunt 2': 'Vanishing point 2',
+    'Verdwijnpunt 3 en verticalen': 'Vanishing point 3 and verticals',
+    'Stralen verdwijnpunt {0}': 'Rays vanishing point {0}',
+    Verticalen: 'Verticals',
+    Dieptelijnen: 'Depth lines',
+    Horizon: 'Horizon',
+    Verdwijnpunten: 'Vanishing points',
+    Verdwijnpunt: 'Vanishing point',
+    'Punt 1 · punt 2': 'Point 1 · point 2',
+    'Punt 3 (hoogte)': 'Point 3 (height)',
+    'Raster maken': 'Make Grid',
+    Perspectief: 'Perspective',
+    Soort: 'Type',
+    'vanaf boven': 'from top',
+    'Posities vanaf de linkerbovenhoek; buiten het tekengebied mag.': 'Positions from the top left corner; outside the artboard is fine.',
+    Lijnen: 'Lines',
+    'Stralen per punt': 'Rays per point',
+    'Dikte · dekking': 'Weight · opacity',
+    Kleuren: 'Colours',
+    'Zet de twee verdwijnpunten verder uit elkaar.': 'Move the two vanishing points further apart.',
+    'Het derde verdwijnpunt moet ver boven of onder de horizon liggen.':
+      'The third vanishing point must be far above or below the horizon.',
+    '{0} hulplijnen, {1}-punts perspectief, achteraan in de groep "Perspectiefraster".':
+      '{0} lines, {1}-point perspective, at the back in the group "Perspective Grid".',
+    Perspectiefraster: 'Perspective Grid',
+    'Perspectiefraster gemaakt (achteraan).': 'Perspective grid made (at the back).',
+    'Het verdwijnpunt ligt precies op de rand van je selectie; schuif het wat op.':
+      'The vanishing point is exactly on the edge of your selection; move it a little.',
+    'De horizon loopt precies langs je selectie; schuif hem wat op.': 'The horizon runs exactly along your selection; move it a little.',
+    'Met deze verdwijnpunten lukt dat vlak niet; zet ze verder uit elkaar.':
+      'That plane is not possible with these vanishing points; move them further apart.',
+    'Wand naar verdwijnpunt 1': 'Wall to vanishing point 1',
+    'Wand naar verdwijnpunt 2': 'Wall to vanishing point 2',
+    'Vloer of plafond naar verdwijnpunt 1': 'Floor or ceiling to point 1',
+    'Vloer of plafond tussen beide punten': 'Floor or ceiling between points',
+    'In perspectief zetten': 'Put in Perspective',
+    Vlak: 'Plane',
+    Op: 'On',
+    Diepte: 'Depth',
+    'De rand die het verst van het verdwijnpunt ligt blijft staan; de rest wijkt naar achteren. Het origineel blijft bewaard.':
+      'The edge furthest from the vanishing point stays put; the rest recedes. The original is kept.',
+    'Dezelfde punten als in Perspectiefraster; ze worden samen onthouden.':
+      'Same points as in Perspective Grid; they are remembered together.',
+    Pad: 'Path',
+    '{0} in perspectief': '{0} in perspective',
+    'Alleen paden kunnen in perspectief. Zet tekst of een groep eerst om naar paden.':
+      'Only paths can be put in perspective. Convert text or a group to paths first.',
+    'Selecteer eerst een of meer platte paden (bijvoorbeeld een logo of een raster).':
+      'Select one or more flat paths first (for example a logo or a grid).',
+    '{0} pad op het vlak gezet.': '{0} path placed on the plane.',
+    '{0} paden op het vlak gezet.': '{0} paths placed on the plane.',
+    '{0} pad op het vlak gezet, {1} ander object overgeslagen.': '{0} path placed on the plane, {1} other object skipped.',
+    '{0} paden op het vlak gezet, {1} ander object overgeslagen.': '{0} paths placed on the plane, {1} other object skipped.',
+    '{0} pad op het vlak gezet, {1} andere objecten overgeslagen.': '{0} path placed on the plane, {1} other objects skipped.',
+    '{0} paden op het vlak gezet, {1} andere objecten overgeslagen.': '{0} paths placed on the plane, {1} other objects skipped.',
+    'In perspectief': 'In perspective',
+    'In perspectief gezet; het origineel staat er nog.': 'Put in perspective; the original is still there.',
+  },
+});
+
 // ---- algemene hulpjes -------------------------------------------------------
 
 function maak(tag, opties = {}, ...kinderen) {
@@ -22,7 +95,7 @@ const leesGetal = (veld, terugval) => {
   return Number.isFinite(n) ? n : terugval;
 };
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
-const getal = (n, cijfers = 1) => n.toLocaleString('nl-NL', { maximumFractionDigits: cijfers });
+const getal = (n, cijfers = 1) => n.toLocaleString(vexel.locale, { maximumFractionDigits: cijfers });
 const css = (naam, terugval) => getComputedStyle(document.documentElement).getPropertyValue(naam).trim() || terugval;
 const PT_NAAR_MM = 25.4 / 72;
 const mmVan = (pt, cijfers = 0) => getal(pt * PT_NAAR_MM, cijfers);
@@ -666,7 +739,7 @@ function bouwRaster(w, B, H, cmyk) {
   const kleuren = [w.kleur1, w.kleur2, w.kleur3];
   vps.forEach((vp, i) => {
     const lijnen = stralen(vp, w.stralen, B, H);
-    if (lijnen.length) kinderen.push({ soort: 'pad', naam: `Stralen verdwijnpunt ${i + 1}`, subpaden: lijnen, ...stijl(kleuren[i]) });
+    if (lijnen.length) kinderen.push({ soort: 'pad', naam: vexel.t('Stralen verdwijnpunt {0}', i + 1), subpaden: lijnen, ...stijl(kleuren[i]) });
   });
   if (w.soort === 2 && w.verticalen > 0) {
     const lijnen = [];
@@ -674,7 +747,7 @@ function bouwRaster(w, B, H, cmyk) {
       const x = Math.round(((B * i) / (w.verticalen + 1)) * 100) / 100;
       lijnen.push({ gesloten: false, punten: [{ x, y: 0 }, { x, y: H }] });
     }
-    kinderen.push({ soort: 'pad', naam: 'Verticalen', subpaden: lijnen, ...stijl(w.kleur3) });
+    kinderen.push({ soort: 'pad', naam: vexel.t('Verticalen'), subpaden: lijnen, ...stijl(w.kleur3) });
   }
   if (w.soort === 1 && w.diepte > 0 && hy < H) {
     // dieptelijnen op de vloer: dichter bij elkaar naar de horizon toe
@@ -684,10 +757,10 @@ function bouwRaster(w, B, H, cmyk) {
       const y = Math.max(0, hy) + onder / (1 + k * 0.45);
       if (y > 0 && y < H) lijnen.push({ gesloten: false, punten: [{ x: 0, y: Math.round(y * 100) / 100 }, { x: B, y: Math.round(y * 100) / 100 }] });
     }
-    if (lijnen.length) kinderen.push({ soort: 'pad', naam: 'Dieptelijnen', subpaden: lijnen, ...stijl(w.kleur2) });
+    if (lijnen.length) kinderen.push({ soort: 'pad', naam: vexel.t('Dieptelijnen'), subpaden: lijnen, ...stijl(w.kleur2) });
   }
   if (hy > 0 && hy < H) {
-    kinderen.push({ soort: 'pad', naam: 'Horizon', subpaden: [{ gesloten: false, punten: [{ x: 0, y: hy }, { x: B, y: hy }] }], ...stijl(w.kleurHorizon, 2.5) });
+    kinderen.push({ soort: 'pad', naam: vexel.t('Horizon'), subpaden: [{ gesloten: false, punten: [{ x: 0, y: hy }, { x: B, y: hy }] }], ...stijl(w.kleurHorizon, 2.5) });
   }
   const merken = [];
   vps.forEach((vp) => {
@@ -697,7 +770,7 @@ function bouwRaster(w, B, H, cmyk) {
     merken.push({ gesloten: false, punten: [{ x: vp.x - r * 2, y: vp.y }, { x: vp.x + r * 2, y: vp.y }] });
     merken.push({ gesloten: false, punten: [{ x: vp.x, y: vp.y - r * 2 }, { x: vp.x, y: vp.y + r * 2 }] });
   });
-  if (merken.length) kinderen.push({ soort: 'pad', naam: 'Verdwijnpunten', subpaden: rond(merken), ...stijl(w.kleurHorizon, 2.5), dekking: 1 });
+  if (merken.length) kinderen.push({ soort: 'pad', naam: vexel.t('Verdwijnpunten'), subpaden: rond(merken), ...stijl(w.kleurHorizon, 2.5), dekking: 1 });
   return kinderen;
 }
 
@@ -810,7 +883,7 @@ async function toonRaster() {
     gebeurtenis.preventDefault();
     if (venster.maakKnop.disabled) return;
     const w = waarden();
-    const vormen = [{ soort: 'groep', naam: 'Perspectiefraster', kinderen: bouwRaster(w, B, H, cmyk) }];
+    const vormen = [{ soort: 'groep', naam: vexel.t('Perspectiefraster'), kinderen: bouwRaster(w, B, H, cmyk) }];
     maakInVexel(venster, vormen, { instellingen: w, sleutel: 'raster', opties: { achteraan: true }, melding: 'Perspectiefraster gemaakt (achteraan).' });
   });
   teken();
@@ -1039,7 +1112,7 @@ async function toonVlak() {
     };
     const vormen = paden.map((o) => {
       const v = {
-        soort: 'pad', naam: `${o.naam || 'Pad'} in perspectief`.slice(0, 100), subpaden: vervormSubpaden(o.subpaden, map),
+        soort: 'pad', naam: vexel.t('{0} in perspectief', o.naam || vexel.t('Pad')).slice(0, 100), subpaden: vervormSubpaden(o.subpaden, map),
         vulling: kleurKopie(o.vulling, cmyk, metKleur),
         lijn: kleurKopie(o.lijn, cmyk, metKleur),
         lijndikte: o.lijndikte || 0,
@@ -1107,7 +1180,7 @@ async function toonVlak() {
     w.vlak = vlak.value;
     const uit = bouw(w, true);
     if (uit.fout) return vexel.melding(uit.fout, 'let');
-    const vormen = uit.vormen.length === 1 ? uit.vormen : [{ soort: 'groep', naam: 'In perspectief', kinderen: uit.vormen }];
+    const vormen = uit.vormen.length === 1 ? uit.vormen : [{ soort: 'groep', naam: vexel.t('In perspectief'), kinderen: uit.vormen }];
     // een raster met 3 punten blijft 3 punten; hier kies je alleen tussen 1 en 2
     const soortRaster = raster.soort === 3 && w.soort === 2 ? 3 : w.soort;
     await vexel.bewaar('raster', { ...raster, soort: soortRaster, horizon: w.horizon, vpMidden: w.vpMidden, vp1: w.vp1, vp2: w.vp2 });

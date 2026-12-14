@@ -3,6 +3,70 @@
 // Eigen werk, MIT-licentie (zie de README van deze repo).
 'use strict';
 
+// De Nederlandse tekst in de code is de sleutel; Vexel vertaalt het venster en
+// de meldingen. Wat niet in het venster komt (namen van vormen) gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    Rondjes: 'Dots',
+    Strookjes: 'Strips',
+    Driehoekjes: 'Triangles',
+    Kronkels: 'Squiggles',
+    Sterretjes: 'Stars',
+    Feest: 'Party',
+    Pastel: 'Pastel',
+    'Zwart en goud': 'Black and gold',
+    Roze: 'Pink',
+    Zee: 'Sea',
+    'Eigen kleuren': 'Custom colours',
+    'Uit de selectie ({0})': 'From selection ({0})',
+    'Kleur {0}': 'Colour {0}',
+    Stukjes: 'Pieces',
+    Kleuren: 'Colours',
+    'Grootte van': 'Size from',
+    tot: 'to',
+    Dichtheid: 'Density',
+    'Draaiing tot': 'Max. rotation',
+    Plaatsing: 'Placement',
+    Overal: 'Everywhere',
+    'Langs de rand': 'Along the edge',
+    'Midden vrij': 'Clear centre',
+    Randbreedte: 'Edge width',
+    'Vrij midden': 'Clear centre size',
+    'Strooien over': 'Scatter over',
+    'Met afloop': 'With bleed',
+    Tekengebied: 'Artboard',
+    Selectiekader: 'Selection bounds',
+    Afloop: 'Bleed',
+    'De afloop van het document': 'The document bleed',
+    Variant: 'Variation',
+    'Andere variant': 'New Variation',
+    Achteraan: 'Send to back',
+    Annuleren: 'Cancel',
+    Strooien: 'Scatter',
+    stukje: 'piece',
+    stukjes: 'pieces',
+    kleur: 'colour',
+    kleuren: 'colours',
+    '{0} {1} van {2} tot {3} mm in {4} {5}, zonder overlap.': '{0} {1} from {2} to {3} mm in {4} {5}, no overlap.',
+    'Dit document is alleen-lezen; je kunt hier niets aan toevoegen.':
+      "This document is read-only; you can't add anything to it.",
+    'Kies minstens één soort stukje.': 'Choose at least one kind of piece.',
+    'Er zijn geen kleuren om mee te strooien.': 'There are no colours to scatter with.',
+    'Dat worden veel te veel stukjes (ruim {0}). Maak ze groter of zet de dichtheid lager.':
+      'That is far too many pieces (over {0}). Make them larger or lower the density.',
+    'Dat worden meer dan {0} stukjes. Maak ze groter of zet de dichtheid lager.':
+      'That is more than {0} pieces. Make them larger or lower the density.',
+    'Er past niets in dit gebied. Maak de stukjes kleiner of het vrije midden kleiner.':
+      'Nothing fits in this area. Make the pieces or the clear centre smaller.',
+    'Dat zijn te veel punten in één keer. Zet de dichtheid lager of maak de stukjes groter.':
+      'That is too many points at once. Lower the density or make the pieces larger.',
+    'Kleur {0} ({1})': 'Colour {0} ({1})',
+    'Confetti, {0} stukjes': 'Confetti, {0} pieces',
+    'Confetti gestrooid: {0} stukjes.': 'Confetti scattered: {0} pieces.',
+    'De confetti kon niet worden gemaakt.': 'The confetti could not be made.',
+  },
+});
+
 const MAX_STUKJES = 4000;
 const MAX_PUNTEN = 48000;
 
@@ -209,7 +273,7 @@ function strooi(w, A, T, aantalKleuren) {
   // en dan groeien: nieuwe stukjes net buiten een bestaand stukje
   while (actief.length) {
     if (stukjes.length > MAX_STUKJES) {
-      return { fout: `Dat worden meer dan ${MAX_STUKJES.toLocaleString('nl-NL')} stukjes. Maak ze groter of zet de dichtheid lager.` };
+      return { fout: `Dat worden meer dan ${MAX_STUKJES.toLocaleString(vexel.locale)} stukjes. Maak ze groter of zet de dichtheid lager.` };
     }
     const plek = Math.floor(rnd() * actief.length);
     const o = stukjes[actief[plek]];
@@ -335,7 +399,7 @@ const leesGetal = (veld, terugval) => {
   return Number.isFinite(n) ? n : terugval;
 };
 const css = (naam, terugval) => getComputedStyle(document.documentElement).getPropertyValue(naam).trim() || terugval;
-const getal = (n, cijfers = 1) => n.toLocaleString('nl-NL', { maximumFractionDigits: cijfers });
+const getal = (n, cijfers = 1) => n.toLocaleString(vexel.locale, { maximumFractionDigits: cijfers });
 
 const getalVeld = (waarde, min, max, stap) =>
   maak('input', { klasse: 'veld', type: 'number', min, max, step: stap, value: waarde, stijl: { width: '100%' } });
@@ -563,7 +627,7 @@ async function toonVenster() {
     else if (uitkomst.fout) samenvatting.textContent = uitkomst.fout;
     else {
       const n = uitkomst.stukjes.length;
-      samenvatting.textContent = `${n.toLocaleString('nl-NL')} ${n === 1 ? 'stukje' : 'stukjes'} van ${getal(Math.min(w.van, w.tot))} tot `
+      samenvatting.textContent = `${n.toLocaleString(vexel.locale)} ${n === 1 ? 'stukje' : 'stukjes'} van ${getal(Math.min(w.van, w.tot))} tot `
         + `${getal(Math.max(w.van, w.tot))} mm in ${kleuren.length} ${kleuren.length === 1 ? 'kleur' : 'kleuren'}, zonder overlap.`;
     }
     samenvatting.classList.toggle('fout', Boolean(uitkomst.fout));
@@ -604,12 +668,12 @@ async function toonVenster() {
     }
     if (punten > MAX_PUNTEN) return vexel.melding('Dat zijn te veel punten in één keer. Zet de dichtheid lager of maak de stukjes groter.', 'let');
     const kinderen = groepen
-      .map((lijst, i) => ({ soort: 'groep', naam: `Kleur ${i + 1} (${kleurNaam(kleurVoorDocument(kleuren[i], cmyk))})`, kinderen: lijst }))
+      .map((lijst, i) => ({ soort: 'groep', naam: vexel.t('Kleur {0} ({1})', i + 1, kleurNaam(kleurVoorDocument(kleuren[i], cmyk))), kinderen: lijst }))
       .filter((gr) => gr.kinderen.length);
 
     maakKnop.disabled = true;
     try {
-      await vexel.maak([{ soort: 'groep', naam: `Confetti, ${r.stukjes.length} stukjes`, kinderen }], w.achteraan ? { achteraan: true } : undefined);
+      await vexel.maak([{ soort: 'groep', naam: vexel.t('Confetti, {0} stukjes', r.stukjes.length), kinderen }], w.achteraan ? { achteraan: true } : undefined);
       await vexel.bewaar('instellingen', w);
       vexel.melding(`Confetti gestrooid: ${r.stukjes.length} stukjes.`, 'ok');
       vexel.sluit();

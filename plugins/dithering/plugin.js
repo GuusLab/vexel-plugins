@@ -2,6 +2,69 @@
 // Eigen werk van GuusLab, MIT-licentie.
 'use strict';
 
+// De Nederlandse tekst in de code is de sleutel; Vexel vertaalt het venster en de
+// meldingen. Wat in het document of op een canvas komt, gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    Voorvertoning: 'Preview',
+    Origineel: 'Original',
+    'Voor/na': 'Before/After',
+    'Ingedrukt houden (of de toets V) toont het origineel': 'Hold down (or hold V) to show the original',
+    Passend: 'Fit',
+    '100 %': '100%',
+    Standaard: 'Reset',
+    'Alle instellingen terugzetten': 'Reset all settings',
+    Annuleren: 'Cancel',
+    Toepassen: 'Apply',
+    'Andere variant': 'New Variant',
+    'variant {0}': 'variant {0}',
+    'Ware grootte laden…': 'Loading actual size…',
+    'Dit lukt niet in de voorvertoning.': 'This does not work in the preview.',
+    'De foto kon niet op ware grootte worden gelezen.': 'The photo could not be read at actual size.',
+    'Je selectie bevat geen foto.': 'Your selection contains no photo.',
+    'Er is niets geselecteerd.': 'Nothing is selected.',
+    "Op alle {0} geselecteerde foto's (voorbeeld: de eerste).": 'Applies to all {0} selected photos (preview: the first).',
+    'Een CMYK-foto wordt na toepassen RGB.': 'A CMYK photo becomes RGB once applied.',
+    'Dit document is alleen-lezen: je kunt kijken, niet toepassen.': 'This document is read-only: you can look, but not apply.',
+    '100 % · {0} × {1} px · sleep om te verschuiven': '100% · {0} × {1} px · drag to pan',
+    'Bezig…': 'Working…',
+    'Bezig met de foto op volle resolutie…': 'Processing the photo at full resolution…',
+    'Bezig met foto {0} van {1}…': 'Processing photo {0} of {1}…',
+    'Het toepassen is niet gelukt.': 'The effect could not be applied.',
+    'Selecteer eerst een foto (Bestand › Plaatsen).': 'Select a photo first (File › Place).',
+    'Je selectie bevat vormen, maar geen foto. Klik een foto aan en open dit venster opnieuw.':
+    'Your selection contains shapes but no photo. Click a photo and open this window again.',
+    'Klik een foto aan en open dit venster opnieuw.': 'Click a photo and open this window again.',
+    'Voorvertoning laden…': 'Loading preview…',
+    'De foto kon niet worden gelezen.': 'The photo could not be read.',
+    'Foutverdeling (Floyd–Steinberg)': 'Error diffusion (Floyd–Steinberg)',
+    'Foutverdeling, contrastrijk (Atkinson)': 'Error diffusion, high contrast (Atkinson)',
+    'Geordend raster 4 × 4 (Bayer)': 'Ordered pattern 4 × 4 (Bayer)',
+    'Geordend raster 8 × 8 (Bayer)': 'Ordered pattern 8 × 8 (Bayer)',
+    Methode: 'Method',
+    Palet: 'Palette',
+    'Zwart-wit': 'B&W',
+    Grijs: 'Grey',
+    '2 kleuren': '2 colours',
+    'Twee eigen kleuren': 'Two custom colours',
+    'Aantal tinten': 'Number of shades',
+    Donker: 'Dark',
+    Licht: 'Light',
+    Pixelgrootte: 'Pixel size',
+    'In pixels van de volle foto.': 'In pixels of the full photo.',
+    Helderheid: 'Brightness',
+    Contrast: 'Contrast',
+    'zwart-wit': 'black and white',
+    '{0} grijstinten': '{0} shades of grey',
+    'twee eigen kleuren': 'two custom colours',
+    '{0} × {1} punten in {2}, elk {3} × {4} px.': '{0} × {1} dots in {2}, each {3} × {4} px.',
+    'Op ware grootte is het raster fijner dan passend: kies 100 % om het echt te zien.':
+    'At actual size the pattern is finer than it looks here: choose 100% to see it properly.',
+    'Dithering toegepast op 1 foto.': 'Dithering applied to 1 photo.',
+    "Dithering toegepast op {0} foto's.": 'Dithering applied to {0} photos.',
+  },
+});
+
 // ---- Het fotovenster ---------------------------------------------------------
 // Dezelfde opbouw in alle fotobewerkers: links een grote live voorvertoning,
 // rechts de instellingen, onderin een samenvatting en Toepassen.
@@ -24,7 +87,7 @@ function el(tag, opties = {}, ...kinderen) {
 }
 
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
-const getalTekst = (n, d = 0) => Number(n).toLocaleString('nl-NL', { minimumFractionDigits: d, maximumFractionDigits: d });
+const getalTekst = (n, d = 0) => Number(n).toLocaleString(vexel.locale, { minimumFractionDigits: d, maximumFractionDigits: d });
 const pauze = () => new Promise((klaar) => requestAnimationFrame(() => setTimeout(klaar, 0)));
 const meervoud = (n, een, veel) => `${getalTekst(n)} ${n === 1 ? een : veel}`;
 
@@ -140,7 +203,7 @@ async function fotoVenster(def) {
   const voorNa = el('button', { klasse: 'knop', type: 'button', tekst: 'Voor/na', title: 'Ingedrukt houden (of de toets V) toont het origineel' });
   const maatTekst = el('span', { klasse: 'uitleg' });
   let modus = 'passend';
-  const zoomKeus = def.ware ? keuzeKnoppen([['passend', 'Passend'], ['ware', '100 %']], () => modus, (v) => {
+  const zoomKeus = def.ware ? keuzeKnoppen([['passend', 'Passend'], ['ware', vexel.t('100 %')]], () => modus, (v) => {
     modus = v;
     zetModus();
   }) : null;
@@ -274,7 +337,7 @@ async function fotoVenster(def) {
   }
 
   function toonLeeg(kop, uitleg) {
-    leeg.replaceChildren(el('strong', { tekst: kop }), uitleg ? el('span', { klasse: 'uitleg', tekst: uitleg }) : null);
+    leeg.replaceChildren(el('strong', { tekst: kop }), uitleg ? el('span', { klasse: 'uitleg', tekst: uitleg }) : '');
     leeg.hidden = false;
   }
 

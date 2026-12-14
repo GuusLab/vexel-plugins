@@ -1,4 +1,4 @@
-# De plugin-API (v1.2)
+# De plugin-API (v1.3)
 
 Alles wat een plugin nodig heeft: de bestanden, het manifest, de API in de
 plugin, het venster, wat de controle afwijst en het formaat van de index.
@@ -318,6 +318,37 @@ Rekent millimeter om naar punt: `vexel.mm(10)` is ongeveer `28.35`.
 ### `vexel.naarMm(pt)`
 
 Het omgekeerde van `vexel.mm`: punt naar millimeter.
+
+### `vexel.vertaling(talen)` en `vexel.t(tekst, …)` (API 1.3)
+
+Vexel is Engels of Nederlands; de gebruiker kiest. De Nederlandse tekst in je
+code is de sleutel. Zet bovenaan, direct na `'use strict'`, de vertaling:
+
+```js
+vexel.vertaling({
+  en: {
+    'Straal (mm)': 'Radius (mm)',
+    Annuleren: 'Cancel',
+    '{0} punten gemaakt.': '{0} points made.',   // `${n} punten gemaakt.`
+  },
+});
+```
+
+Alles wat in je venster verschijnt (tekst, `title`, `aria-label`, `placeholder`,
+`alt`) en elke `vexel.melding()` wordt dan vanzelf vertaald, ook wat later komt.
+Een samengestelde tekst krijgt gaten: `{0}`, `{1}`, in de volgorde van de code.
+
+- **`vexel.t('Rozet {0}', 12)`** is voor tekst die niet als HTML in je venster
+  staat: tekst op een canvas of in een SVG, de naam van een vorm, tekst die je in
+  het document zet.
+- **`vexel.taal`** is `'nl'` of `'en'`; **`vexel.locale`** is voor getallen en
+  datums: `n.toLocaleString(vexel.locale)`.
+- Wat van de gebruiker is (de naam van een laag, getypte tekst) mag niet vertaald
+  worden: zet `data-niet-vertalen` op dat element.
+- Id's, sleutels van `vexel.bewaar()` en waarden van een `<option>` vertaal je niet.
+
+`node tools/taal.mjs plugins/<id>` laat zien welke teksten nog ontbreken, en in de
+proefbank kies je de taal naast de kleurruimte.
 
 ### `vexel.thema`
 

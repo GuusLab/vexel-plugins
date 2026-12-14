@@ -54,3 +54,16 @@ Oorkonde leest je selectie niet.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Make an award, certificate or diploma with an ornamental border, signatures and a seal, in
+four styles.
+
+Choose **Certificate…** and pick a **Style**, **Size** and **Colour**. Fill in the
+**Title**, **Intro line**, **Name**, **Place and date** and **Text**, choose how many
+**Signatures** you need and whether there is a **Seal**. Then click **Make Certificate**.
+Everything stays editable text and shapes. Names are not remembered; other settings are.
+
+Permissions: **edit document** (`document.schrijven`) to draw the certificate. The plugin
+does not read your selection.

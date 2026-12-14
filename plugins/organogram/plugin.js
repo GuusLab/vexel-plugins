@@ -2,6 +2,75 @@
 // Eigen werk, MIT-licentie (zie de README van deze repo).
 'use strict';
 
+// De Nederlandse tekst in de code is de sleutel; Vexel vertaalt het venster en de
+// meldingen. Wat in het document of op een canvas komt, gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    'Anne de Vries | Directeur': 'Anna Fraser | Managing Director',
+    'Bram Jansen | Financiën': 'Ben Johnson | Finance',
+    'Carla Smit | Boekhouding': 'Carla Smith | Accounts',
+    'Daan Bakker | Inkoop': 'Daniel Baker | Purchasing',
+    'Eva Visser | Productie': 'Eve Fisher | Production',
+    'Fleur de Boer | Planning': 'Flora Barnes | Planning',
+    'Gijs Mulder | Drukkerij': 'Giles Miller | Printing',
+    'Hanna Bos | Afwerking': 'Hannah Wood | Finishing',
+    'Iris Meijer | Verkoop': 'Iris Marsh | Sales',
+    'Joris de Graaf | Binnendienst': 'George Grant | Inside Sales',
+    'Kim Peters | Accountmanager': 'Kim Peters | Account Manager',
+    Annuleren: 'Cancel',
+    Fris: 'Fresh',
+    Zakelijk: 'Business',
+    Aarde: 'Earth',
+    Pastel: 'Pastel',
+    'Eén kleur': 'Single colour',
+    Grijs: 'Grey',
+    'Dit lukte niet: {0}. Probeer andere invoer.': 'This did not work: {0}. Try different input.',
+    'Dit worden te veel vormen ({0}) of punten ({1}); maak het kleiner.': 'This makes too many shapes ({0}) or points ({1}); make it smaller.',
+    'Dit document is alleen-lezen: je kunt hier niets toevoegen.': 'This document is read-only: you cannot add anything to it.',
+    'Verkleind tot {0}% om op het tekengebied te passen.': 'Scaled down to {0}% to fit on the artboard.',
+    'De tekst wordt dan erg klein.': 'The text will be very small.',
+    'Er is nog niets om te maken.': 'There is nothing to make yet.',
+    'Het kon niet worden gemaakt.': 'It could not be made.',
+    Gevuld: 'Filled',
+    'Lichte tint': 'Light tint',
+    Omlijnd: 'Outlined',
+    'Kaart met balk': 'Card with bar',
+    'Typ minstens één naam. Spring een regel in (tab of twee spaties) om hem onder de vorige te zetten.':
+    'Type at least one name. Indent a line (tab or two spaces) to place it under the previous one.',
+    'Dat zijn {0} namen; hooguit {1} in één organogram.': 'That is {0} names; at most {1} in one chart.',
+    Vak: 'Box',
+    Balk: 'Bar',
+    Naam: 'Name',
+    Functie: 'Role',
+    Verbindingen: 'Connectors',
+    Vakken: 'Boxes',
+    Organogram: 'Organisation chart',
+    '1 vak in 1 niveau.': '1 box in 1 level.',
+    '{0} vakken in 1 niveau.': '{0} boxes in 1 level.',
+    '{0} vakken in {1} niveaus.': '{0} boxes in {1} levels.',
+    'Er zijn {0} losse bovenste namen; spring de rest in om één boom te krijgen.': 'There are {0} separate top names; indent the rest to get one tree.',
+    'Organogram maken': 'Make Chart',
+    'Organogram gemaakt met 1 vak.': 'Organisation chart made with 1 box.',
+    'Organogram gemaakt met {0} vakken.': 'Organisation chart made with {0} boxes.',
+    Structuur: 'Structure',
+    'Eén per regel, Naam | Functie. Inspringen (tab of twee spaties) zet iemand eronder.': 'One per line, Name | Role. Indent (tab or two spaces) to place someone below.',
+    'Naam | Functie': 'Name | Role',
+    'Naar beneden': 'Downwards',
+    'Naar rechts': 'To the right',
+    'Kleur per niveau': 'Colour per level',
+    Rond: 'Rounded',
+    Recht: 'Square',
+    'Onderste laag onder elkaar': 'Stack last level',
+    Richting: 'Direction',
+    Stijl: 'Style',
+    Kleuren: 'Colours',
+    Letter: 'Type size',
+    'Max. vakbreedte': 'Max. box width',
+    Hoeken: 'Corners',
+    Lijndikte: 'Stroke width',
+  },
+});
+
 // ---- hulpjes voor het venster ----------------------------------------------
 
 function maak(tag, opties = {}, ...kinderen) {
@@ -78,7 +147,7 @@ const leesGetal = (veld, terugval) => {
 };
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
 const css = (naam, terugval) => getComputedStyle(document.documentElement).getPropertyValue(naam).trim() || terugval;
-const nl = (n, cijfers = 1) => n.toLocaleString('nl-NL', { maximumFractionDigits: cijfers });
+const nl = (n, cijfers = 1) => n.toLocaleString(vexel.locale, { maximumFractionDigits: cijfers });
 const naarMm = (pt) => pt / vexel.mm(1);
 
 /** Canvas op de juiste pixeldichtheid; geeft { g, b, h } terug. */
@@ -618,7 +687,7 @@ const VOORBEELD = [
   '  Iris Meijer | Verkoop',
   '    Joris de Graaf | Binnendienst',
   '    Kim Peters | Accountmanager',
-].join('\n');
+].map((regel) => vexel.t(regel)).join('\n');
 
 const STANDAARD = {
   tekst: VOORBEELD, richting: 'beneden', stijl: 'gevuld', palet: 'zakelijk', perNiveau: true,
@@ -768,22 +837,22 @@ function bouw(w, doc, cmyk) {
       vul = wit; rand = kleur([0, 0, 0, 20], '#d0d0d0', cmyk); naamKleur = zwart; functieKleur = grijs; balk = accent;
     }
     const kinderen = [{
-      soort: 'pad', naam: 'Vak', subpaden: [vakPad(k.x, k.y, k.b, k.h, [straal, straal, straal, straal])],
+      soort: 'pad', naam: vexel.t('Vak'), subpaden: [vakPad(k.x, k.y, k.b, k.h, [straal, straal, straal, straal])],
       vulling: vul, lijn: rand, lijndikte: rand ? Math.max(0.5, s * 0.08) : 0,
     }];
     const balkH = balk ? Math.max(s * 0.4, straal) : 0;
     if (balk) {
-      kinderen.push({ soort: 'pad', naam: 'Balk', subpaden: [vakPad(k.x, k.y, k.b, balkH, [straal, straal, 0, 0])], vulling: balk, lijn: null });
+      kinderen.push({ soort: 'pad', naam: vexel.t('Balk'), subpaden: [vakPad(k.x, k.y, k.b, balkH, [straal, straal, 0, 0])], vulling: balk, lijn: null });
     }
     const cx = k.x + k.b / 2;
     const y0 = k.y + balkH * 0.6 + (k.h - balkH * 0.6 - k.tekstH) / 2 + s * 0.74;
     kinderen.push({
-      soort: 'tekst', naam: 'Naam', x: cx, y: y0, inhoud: k.naamRegels.join('\n'), grootte: s, gewicht: 700,
+      soort: 'tekst', naam: vexel.t('Naam'), x: cx, y: y0, inhoud: k.naamRegels.join('\n'), grootte: s, gewicht: 700,
       regelafstand: s * 1.2, uitlijning: 'midden', vulling: naamKleur, lijn: null,
     });
     if (k.functieRegels.length) {
       kinderen.push({
-        soort: 'tekst', naam: 'Functie', x: cx, y: y0 + (k.naamRegels.length - 1) * s * 1.2 + s * 0.12 + tussen + f * 0.92,
+        soort: 'tekst', naam: vexel.t('Functie'), x: cx, y: y0 + (k.naamRegels.length - 1) * s * 1.2 + s * 0.12 + tussen + f * 0.92,
         inhoud: k.functieRegels.join('\n'), grootte: f, regelafstand: f * 1.2, uitlijning: 'midden', vulling: functieKleur, lijn: null,
       });
     }
@@ -817,14 +886,14 @@ function bouw(w, doc, cmyk) {
   const groep = [];
   if (lijnen.length) {
     groep.push({
-      soort: 'pad', naam: 'Verbindingen', subpaden: lijnen.map((punten) => ({ gesloten: false, punten })),
+      soort: 'pad', naam: vexel.t('Verbindingen'), subpaden: lijnen.map((punten) => ({ gesloten: false, punten })),
       vulling: null, lijn: lijnKleur, lijndikte: w.lijndikte, lijneinde: 'butt', lijnhoek: 'round',
     });
   }
-  groep.push({ soort: 'groep', naam: 'Vakken', kinderen: vakken });
+  groep.push({ soort: 'groep', naam: vexel.t('Vakken'), kinderen: vakken });
   const niveaus = diepste + 1;
   return {
-    vormen: [{ soort: 'groep', naam: 'Organogram', kinderen: groep }],
+    vormen: [{ soort: 'groep', naam: vexel.t('Organogram'), kinderen: groep }],
     samenvatting: `${alle.length} ${alle.length === 1 ? 'vak' : 'vakken'} in ${niveaus} ${niveaus === 1 ? 'niveau' : 'niveaus'}.`,
     waarschuwingen: wortels.length > 1 ? [`Er zijn ${wortels.length} losse bovenste namen; spring de rest in om één boom te krijgen.`] : [],
     kleinsteLetter: f, aantal: alle.length,

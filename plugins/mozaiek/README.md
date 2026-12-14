@@ -55,3 +55,18 @@ Mozaïek bewaart alleen zijn eigen instellingen.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+**Mosaic** fills the artboard or the selection with a low-poly or cell mosaic in
+a soft colour gradient.
+
+Choose **Plugins › Make Mosaic…**, pick **Triangles** or **Cells**, set the **Cell
+size** and choose **Colours** and a **Gradient**. **New Variant** rearranges the
+pieces; the same **Variant** number always gives the same mosaic. Under **Fill**
+choose the artboard, with or without bleed, or the bounds of your selection, and
+click **Make Mosaic**.
+
+Permissions: *read the selection* (`selectie.lezen`), only for the position and
+size of the area to fill, and *edit the document* (`document.schrijven`), to draw
+the mosaic.

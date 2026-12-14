@@ -43,3 +43,19 @@ Een CMYK-foto is na het toepassen RGB.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Three effects for the sharpness of a photo. Select one or more photos, then
+choose a command under **Plugins › Blur and Sharpen**:
+
+- **Blur…**: a soft Gaussian blur with a **Radius** in pixels.
+- **Sharpen…**: an unsharp mask with **Amount**, **Radius** and **Threshold**.
+- **Motion Blur…**: an **Angle** and a **Distance** in pixels.
+
+Hold **Before/After** to see the original, choose **100%** to judge the result
+at actual size, then click **Apply**.
+
+Permissions: read the selection (`selectie.lezen`), to find your photos; read
+pixels (`beeld.lezen`), to process them; replace pixels (`beeld.schrijven`), to
+put the result back. A CMYK photo becomes RGB.

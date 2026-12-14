@@ -37,3 +37,15 @@ De plugin bewaart alleen zijn eigen instellingen en de laatst gebruikte kleur.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+**Colour Harmony** places a row of colour patches that go with the fill colour of
+your selection, with the CMYK values below them. Select a shape (or type a
+**Start colour** yourself), choose **Plugins › Make Colour Harmony…**, pick a
+**Harmony** (complementary, analogous, triad or tints) and a **Position**, and
+click **Make Patches**. The conversion uses no colour profile, so always check the
+final colours yourself.
+
+Permissions: **read the selection** (`selectie.lezen`) to see its fill colour and
+place, and **change the document** (`document.schrijven`) to draw the patches.

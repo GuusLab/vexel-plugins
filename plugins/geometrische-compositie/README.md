@@ -41,3 +41,16 @@ Geometrische compositie leest je selectie niet en bewaart alleen zijn eigen inst
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Make a geometric composition on a grid, with circles, arcs, triangles and stripes in a
+limited palette.
+
+Choose **Make Composition…** and set **Columns**, **Rows**, **Gutter** and **Margin**.
+**Shapes** decides how many cells get a shape. Pick a **Palette** or change the swatches
+yourself; the first colour is the calm base colour. **New Composition** gives another
+arrangement, **Make Composition** draws it behind your work.
+
+Permissions: **edit document** (`document.schrijven`) to draw the composition. The plugin
+does not read your selection.

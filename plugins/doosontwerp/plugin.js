@@ -2,6 +2,73 @@
 // Eigen werk, MIT-licentie (zie de README van deze repo).
 'use strict';
 
+// De Nederlandse tekst in de code is de sleutel; Vexel vertaalt het venster en
+// de meldingen. Wat daarbuiten komt (namen en teksten in het document) gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    Annuleren: 'Cancel',
+    'Rechte insteek': 'Straight tuck',
+    'Omgekeerde insteek': 'Reverse tuck',
+    'rechte insteek': 'straight tuck',
+    'omgekeerde insteek': 'reverse tuck',
+    Automatisch: 'Automatic',
+    'Eigen hoogte': 'Custom height',
+    Geen: 'None',
+    'Stansvorm maken': 'Make Dieline',
+    Binnenmaten: 'Inside dimensions',
+    Lengte: 'Length',
+    Breedte: 'Width',
+    Hoogte: 'Height',
+    'Materiaal en kleppen': 'Material and flaps',
+    Dikte: 'Thickness',
+    Lijmklep: 'Glue flap',
+    Insteekklep: 'Tuck flap',
+    Sluiting: 'Closure',
+    Stofkleppen: 'Dust flaps',
+    'Hoogte stofklep': 'Dust flap height',
+    'Hoekafronding kleppen': 'Flap corner radius',
+    'Wanden = binnenmaat + dikte; de insteekklep is per kant een dikte smaller.':
+      'Wall = inside size + thickness; tuck flap: one thickness less per side.',
+    'Panelen met namen (hulpvlakken, niet om te drukken)': 'Named panels (guides only, not for printing)',
+    'Deksel scharniert aan de achterkant, bodem aan de voorkant.': 'The lid hinges on the back, the bottom on the front.',
+    'Deksel en bodem scharnieren allebei aan de achterkant.': 'The lid and bottom both hinge on the back.',
+    'Uitslag {0} × {1} mm.': 'Flat size {0} × {1} mm.',
+    'Uitslag {0} × {1} mm, stofkleppen {2} mm.': 'Flat size {0} × {1} mm, dust flaps {2} mm.',
+    'Uitslag {0} × {1} mm, een kwartslag gedraaid zodat hij past.': 'Flat size {0} × {1} mm, rotated 90° to fit.',
+    'Uitslag {0} × {1} mm, stofkleppen {2} mm, een kwartslag gedraaid zodat hij past.':
+      'Flat size {0} × {1} mm, dust flaps {2} mm, rotated 90° to fit.',
+    'Past niet op het tekengebied ({0} × {1} mm): maak het tekengebied groter of de doos kleiner.':
+      'Does not fit on the artboard ({0} × {1} mm): enlarge the artboard or make the box smaller.',
+    'De lijmklep is breder dan de zijkant: maak hem smaller dan {0} mm.':
+      'The glue flap is wider than the side: make it narrower than {0} mm.',
+    'De stofkleppen zijn te hoog: ze mogen hooguit de halve lengte zijn ({0} mm).':
+      'The dust flaps are too high: they can be at most half the length ({0} mm).',
+    'De insteekklep is te diep voor deze hoogte; maak hem kleiner.': 'The tuck flap is too deep for this height; make it smaller.',
+    'De lengte is te klein voor de insteekklep; maak de doos langer of de afronding kleiner.':
+      'The length is too small for the tuck flap; make the box longer or the corner radius smaller.',
+    'Dit document is alleen-lezen; je kunt hier geen stansvorm maken.': 'This document is read-only; you cannot make a dieline here.',
+    'Dit document is alleen-lezen.': 'This document is read-only.',
+    'Stansvorm gemaakt: uitslag {0} × {1} mm.': 'Dieline made: flat size {0} × {1} mm.',
+    'Stansvorm gemaakt: uitslag {0} × {1} mm (gedraaid).': 'Dieline made: flat size {0} × {1} mm (rotated).',
+    'Stansvorm gemaakt, maar de uitslag ({0} × {1} mm) is groter dan het tekengebied.':
+      'Dieline made, but the flat size ({0} × {1} mm) is larger than the artboard.',
+    'De stansvorm kon niet worden gemaakt.': 'The dieline could not be made.',
+    Achterkant: 'Back',
+    Zijkant: 'Side',
+    Voorkant: 'Front',
+    Deksel: 'Lid',
+    Bodemklep: 'Bottom flap',
+    Stofklep: 'Dust flap',
+    'Label {0}': 'Label {0}',
+    Panelen: 'Panels',
+    Rillijn: 'Crease',
+    Rillijnen: 'Crease lines',
+    Snijlijn: 'Cut',
+    'Snijlijn buitenkant': 'Outer cut line',
+    'Doos {0} × {1} × {2} mm, {3}': 'Box {0} × {1} × {2} mm, {3}',
+  },
+});
+
 const STANDAARD = {
   lengte: 60, breedte: 30, hoogte: 100, dikte: 0.4, lijmklep: 15, insteek: 15,
   sluiting: 'recht', stof: 'auto', stofHoogte: 25, afronding: 3, panelen: true,
@@ -52,7 +119,7 @@ const leesGetal = (veld, terugval) => {
   return Number.isFinite(n) ? n : terugval;
 };
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
-const mmTekst = (n) => n.toLocaleString('nl-NL', { maximumFractionDigits: 1 });
+const mmTekst = (n) => n.toLocaleString(vexel.locale, { maximumFractionDigits: 1 });
 const css = (naam, terugval) => getComputedStyle(document.documentElement).getPropertyValue(naam).trim() || terugval;
 
 // ---- afgeronde hoeken --------------------------------------------------------
@@ -187,26 +254,26 @@ function ontwerp(w) {
   // Hulpvlakken met namen.
   const maatTekst = (b, h) => `${mmTekst(b)} × ${mmTekst(h)} mm`;
   const vlakken = [{
-    naam: 'Lijmklep', klep: true, label: 'Lijmklep',
+    naam: 'Lijmklep', klep: true, label: vexel.t('Lijmklep'),
     punten: [{ x: 0, y: Hp }, { x: -g, y: Hp - schuin, r: Math.min(r, g / 2) }, { x: -g, y: schuin, r: Math.min(r, g / 2) }, { x: 0, y: 0 }],
   }];
   for (const k of kolommen) {
     const x1 = k.x0 + k.b;
     vlakken.push({
-      naam: k.naam, label: `${k.naam}\n${maatTekst(k.b, Hp)}`,
+      naam: k.naam, label: `${vexel.t(k.naam)}\n${maatTekst(k.b, Hp)}`,
       punten: [{ x: k.x0, y: 0 }, { x: x1, y: 0 }, { x: x1, y: Hp }, { x: k.x0, y: Hp }],
     });
     for (const [soort, onder] of [[klepBoven(k), false], [klepOnder(k), true]]) {
       const m = onder ? spiegel : (p) => p;
       if (soort === 'stof') {
-        vlakken.push({ naam: 'Stofklep', klep: true, label: 'Stofklep', punten: profiel('stof', k.x0, x1).map(m) });
+        vlakken.push({ naam: 'Stofklep', klep: true, label: vexel.t('Stofklep'), punten: profiel('stof', k.x0, x1).map(m) });
       } else if (soort === 'klep') {
         const naam = onder ? 'Bodemklep' : 'Deksel';
         vlakken.push({
-          naam, label: `${naam}\n${maatTekst(k.b, D)}`,
+          naam, label: `${vexel.t(naam)}\n${maatTekst(k.b, D)}`,
           punten: [{ x: k.x0, y: 0 }, { x: k.x0, y: -D }, { x: x1, y: -D }, { x: x1, y: 0 }].map(m),
         });
-        vlakken.push({ naam: 'Insteekklep', klep: true, label: 'Insteekklep', punten: profiel('klep', k.x0, x1).slice(2, 6).map(m) });
+        vlakken.push({ naam: 'Insteekklep', klep: true, label: vexel.t('Insteekklep'), punten: profiel('klep', k.x0, x1).slice(2, 6).map(m) });
       }
     }
   }
@@ -251,7 +318,7 @@ function bouwVormen(w, uitslag, plek, cmyk) {
     for (const v of uitslag.vlakken) {
       const pt = zetOm(v.punten, plek.f);
       vlakVormen.push({
-        soort: 'pad', naam: v.naam, subpaden: [{ gesloten: true, punten: rondHoeken(pt) }],
+        soort: 'pad', naam: vexel.t(v.naam), subpaden: [{ gesloten: true, punten: rondHoeken(pt) }],
         vulling: v.klep ? kleur([0, 0, 0, 7], '#ededed') : kleur([0, 2, 10, 0], '#fdf8e6'), lijn: null,
       });
     }
@@ -267,31 +334,31 @@ function bouwVormen(w, uitslag, plek, cmyk) {
       const cx = (Math.max(...xs) + Math.min(...xs)) / 2;
       const cy = (Math.max(...ys) + Math.min(...ys)) / 2;
       vlakVormen.push({
-        soort: 'tekst', naam: `Label ${v.naam.toLowerCase()}`, inhoud: v.label, grootte, uitlijning: 'midden',
+        soort: 'tekst', naam: vexel.t('Label {0}', vexel.t(v.naam).toLowerCase()), inhoud: v.label, grootte, uitlijning: 'midden',
         gewicht: v.klep ? 400 : 600, regelafstand: grootte * 1.25,
         x: cx, y: cy - ((regels.length - 1) * grootte * 1.25) / 2 + grootte * 0.35,
         vulling: kleur([0, 0, 0, 65], '#595959'), lijn: null,
       });
     }
-    kinderen.push({ soort: 'groep', naam: 'Panelen', kinderen: vlakVormen });
+    kinderen.push({ soort: 'groep', naam: vexel.t('Panelen'), kinderen: vlakVormen });
   }
   kinderen.push({
-    soort: 'groep', naam: 'Rillijn',
+    soort: 'groep', naam: vexel.t('Rillijn'),
     kinderen: [{
-      soort: 'pad', naam: 'Rillijnen', ...lijn, lijn: ril, streep: [vexel.mm(2), vexel.mm(1)],
+      soort: 'pad', naam: vexel.t('Rillijnen'), ...lijn, lijn: ril, streep: [vexel.mm(2), vexel.mm(1)],
       subpaden: uitslag.rillen.map((l) => ({ gesloten: false, punten: l.map(plek.f) })),
     }],
   });
   kinderen.push({
-    soort: 'groep', naam: 'Snijlijn',
+    soort: 'groep', naam: vexel.t('Snijlijn'),
     kinderen: [{
-      soort: 'pad', naam: 'Snijlijn buitenkant', ...lijn, lijn: snij,
+      soort: 'pad', naam: vexel.t('Snijlijn buitenkant'), ...lijn, lijn: snij,
       subpaden: [{ gesloten: true, punten: rondHoeken(zetOm(uitslag.omtrek, plek.f)) }],
     }],
   });
   const soort = w.sluiting === 'omgekeerd' ? 'omgekeerde insteek' : 'rechte insteek';
   return [{
-    soort: 'groep', naam: `Doos ${mmTekst(w.lengte)} × ${mmTekst(w.breedte)} × ${mmTekst(w.hoogte)} mm, ${soort}`,
+    soort: 'groep', naam: vexel.t('Doos {0} × {1} × {2} mm, {3}', mmTekst(w.lengte), mmTekst(w.breedte), mmTekst(w.hoogte), vexel.t(soort)),
     kinderen,
   }];
 }

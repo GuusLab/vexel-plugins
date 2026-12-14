@@ -56,3 +56,15 @@ Tijdlijn leest je selectie niet en bewaart alleen zijn eigen instellingen.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Make a clean timeline from lines with a date, title and text, horizontal or vertical.
+
+Choose **Make Timeline…** and type your **Events**, one per line: `date; title; text` (a
+tab or | works too, and the text is optional). Dates can be a year, 2024-06-14, 14-06-2024,
+14 June 2024 or June 2024. Set the **Direction**, **Text blocks**, **Spacing** (even or by
+time), colour, marker and sizes, then click **Make Timeline**.
+
+Permissions: **edit document** (`document.schrijven`) to draw the timeline. The plugin does
+not read your selection.

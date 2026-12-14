@@ -3,6 +3,54 @@
 // Eigen werk, MIT-licentie (zie de README van deze repo).
 'use strict';
 
+// De Nederlandse tekst is de sleutel; Vexel vertaalt het venster en de meldingen.
+// Wat in het document of op een canvas komt gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    Positie: 'Position',
+    Draaiing: 'Rotation',
+    Grootte: 'Size',
+    Dekking: 'Opacity',
+    tot: 'to',
+    Kleur: 'Colour',
+    Zaadje: 'Seed',
+    'Kleuren uit de selectie': 'Colours from the selection',
+    'Tinten van één kleur': 'Tints of one colour',
+    'Eigen kleur': 'Custom colour',
+    'Kleur {0} ({1})': 'Colour {0} ({1})',
+    Annuleren: 'Cancel',
+    Sluiten: 'Close',
+    Opnieuw: 'Try Another',
+    Toepassen: 'Apply',
+    'Probeer meteen een nieuwe variant (één stap ongedaan maken per keer)': 'Try a new variant straight away (one undo step each time)',
+    'De selectie kon niet worden gelezen: {0}': 'The selection could not be read: {0}',
+    'Dit document is alleen-lezen.': 'This document is read-only.',
+    'Selecteer eerst de objecten die je wilt variëren en open dit venster opnieuw.':
+      'First select the objects you want to randomise, then open this window again.',
+    'Zet minstens één ding aan om te variëren.': 'Turn on at least one property to randomise.',
+    'Geen van de objecten heeft een vulkleur die je kunt variëren (groepen slaat de plugin over).':
+      'None of the objects has a fill colour that can be randomised (groups are skipped).',
+    'De selectie heeft maar één vulkleur. Kies "Tinten van één kleur" of selecteer objecten in meer kleuren.':
+      'The selection has only one fill colour. Choose "Tints of one colour" or select objects in more colours.',
+    '± {0}% groot': '± {0}% size',
+    'dekking {0}–{1}%': 'opacity {0}–{1}%',
+    '{0} kleuren': '{0} colours',
+    '{0} object, variant {1}: {2}.': '{0} object, variant {1}: {2}.',
+    '{0} objecten, variant {1}: {2}.': '{0} objects, variant {1}: {2}.',
+    '{0} zonder vulkleur of als groep houdt de eigen kleur.': '{0} without a fill colour or as a group keeps its own colour.',
+    '{0} zonder vulkleur of als groep houden de eigen kleur.': '{0} without a fill colour or as a group keep their own colour.',
+    'Variant {0} staat nu in je werk.': 'Variant {0} is now in your artwork.',
+    'Let op: Vexel geeft hooguit 5000 objecten door; de rest blijft staan.':
+      'Note: Vexel passes on at most 5,000 objects; the rest stay as they are.',
+    'Er is niets meer geselecteerd.': 'Nothing is selected any more.',
+    'De selectie is intussen veranderd; de variant gaat uit van hoe alles nu staat.':
+      'The selection has changed in the meantime; the variant starts from how everything is now.',
+    'Variant {0} toegepast op {1} object.': 'Variant {0} applied to {1} object.',
+    'Variant {0} toegepast op {1} objecten.': 'Variant {0} applied to {1} objects.',
+    'Variëren lukte niet.': 'Randomising failed.',
+  },
+});
+
 const STANDAARD = {
   zaadje: 1,
   positie: true, positieMm: 3,

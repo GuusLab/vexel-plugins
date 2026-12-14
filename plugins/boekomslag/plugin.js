@@ -2,6 +2,113 @@
 // Eigen werk, MIT-licentie (zie de README van deze repo).
 'use strict';
 
+// Engels (API 1.3): de Nederlandse tekst in de code is de sleutel. Vexel vertaalt daarmee het venster en
+// de meldingen. Wat niet in het venster komt (namen en tekst in het document, canvas) gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    'Roman · 135 × 215': 'Novel · 135 × 215',
+    'Pocket · 125 × 190': 'Paperback · 125 × 190',
+    'Vierkant · 210 × 210': 'Square · 210 × 210',
+    'Eigen maat': 'Custom size',
+    'Houtvrij offset (vol. 1,25)': 'Uncoated offset (vol. 1.25)',
+    'Mat gestreken (vol. 1,0)': 'Matt coated (vol. 1.0)',
+    'Silk (vol. 0,95)': 'Silk coated (vol. 0.95)',
+    'Glans gestreken (vol. 0,85)': 'Gloss coated (vol. 0.85)',
+    'Romandruk (vol. 1,5)': 'Bulky book paper (vol. 1.5)',
+    'Romandruk (vol. 1,8)': 'Bulky book paper (vol. 1.8)',
+    'Romandruk (vol. 2,0)': 'Bulky book paper (vol. 2.0)',
+    'Eigen dikte per vel': 'Custom sheet thickness',
+    'Garenloos gebrocheerd': 'Perfect bound',
+    'Genaaid gebrocheerd': 'Sewn softcover',
+    'Genaaid gebonden (harde kaft)': 'Sewn hardcover',
+    'Garenloos gebonden (harde kaft)': 'Perfect bound hardcover',
+    Snijlijn: 'Cut line',
+    Rillijn: 'Crease line',
+    Hulplijnen: 'Guides',
+    "Een boek heeft een even aantal pagina's; er is gerekend met {0}.": 'A book has an even number of pages; {0} was used.',
+    "Genaaid gaat in katernen, meestal van 16 pagina's: {0} is een veilig aantal (vraag je drukker).":
+      'Sewn books use sections, usually of 16 pages: {0} is a safe number (ask your printer).',
+    'Met een rug onder 3 mm is garenloos of genaaid gebrocheerd lastig; overweeg nieten.':
+      'With a spine under 3 mm, perfect or sewn binding is difficult; consider saddle stitching.',
+    'De borden worden erg smal; kijk de groef en de uitsteek na.': 'The boards get very narrow; check the joint and the overhang.',
+    'Flap achter': 'Back flap',
+    Achterkant: 'Back cover',
+    Rug: 'Spine',
+    Voorkant: 'Front cover',
+    'Flap voor': 'Front flap',
+    Inslag: 'Turn-in',
+    Groef: 'Joint',
+    'Rand overtrek': 'Case wrap edge',
+    'Hoeken afsnijden': 'Trim corners',
+    'Vouwlijnen inslag': 'Turn-in fold lines',
+    'Rillijnen en vouwlijnen': 'Crease and fold lines',
+    'Borden en groeven': 'Boards and joints',
+    'Afloop {0} mm': 'Bleed {0} mm',
+    'Veilige zone {0} mm': 'Safe area {0} mm',
+    'Rug: middenlijn': 'Spine: centre line',
+    'bord {0} × {1} mm': 'board {0} × {1} mm',
+    'Label {0}': 'Label: {0}',
+    'Rugtekst (vervang door je eigen tekst)': 'Spine text (replace with your own)',
+    'Titel · Auteur': 'Title · Author',
+    'Maat {0}': 'Dimension: {0}',
+    'Maat totaal': 'Dimension: total',
+    'Maat hoogte': 'Dimension: height',
+    '{0} mm (met afloop {1} mm)': '{0} mm (with bleed {1} mm)',
+    Berekening: 'Calculation',
+    Maatvoering: 'Dimensions',
+    Maatlijnen: 'Dimension lines',
+    'Boekomslag {0} × {1} mm · rug {2} mm': 'Book cover {0} × {1} mm · spine {2} mm',
+    '{0} µm per vel': '{0} µm per sheet',
+    '{0} g/m² {1} (volume {2}: {3} µm per vel)': '{0} g/m² {1} (volume {2}: {3} µm per sheet)',
+    'blok {0} vel × {1} µm = {2} mm': 'block {0} sheets × {1} µm = {2} mm',
+    'rug zelf ingevuld: {0} mm': 'spine set by hand: {0} mm',
+    'rug = {0} {1} + 2 × {2} mm bord = {3} mm': 'spine = {0} {1} + 2 × {2} mm board = {3} mm',
+    'rug = {0} {1} = {2} mm': 'spine = {0} {1} = {2} mm',
+    "{0} pagina's · {1} · {2} · {3}": '{0} pages · {1} · {2} · {3}',
+    'Van boven naar beneden': 'Top to bottom',
+    'Van onder naar boven': 'Bottom to top',
+    'Geen rugtekst': 'No spine text',
+    'Rugdikte zelf invullen': 'Set spine width by hand',
+    Flappen: 'Flaps',
+    'Maatvoering en berekening': 'Dimensions and calculation',
+    'Dikte per vel': 'Sheet thickness',
+    Gewicht: 'Weight',
+    Flapbreedte: 'Flap width',
+    Afloop: 'Bleed',
+    'Veilige marge': 'Safe margin',
+    Scharnierril: 'Hinge',
+    'De flap vouwt precies op de rand van voor- en achterkant.': 'The flap folds exactly on the edge of the front and back cover.',
+    Bordikte: 'Board',
+    Uitsteek: 'Overhang',
+    'Omslag maken': 'Make Cover',
+    Annuleren: 'Cancel',
+    Boek: 'Book',
+    Formaat: 'Size',
+    Breedte: 'Width',
+    Hoogte: 'Height',
+    "Pagina's": 'Pages',
+    Bindwijze: 'Binding',
+    Correctie: 'Correction',
+    'Papier binnenwerk': 'Inside paper',
+    Soort: 'Type',
+    Omslag: 'Cover',
+    Rugtekst: 'Spine text',
+    'Tekst op de rug': 'Text on the spine',
+    'Rug {0} mm · omslag {1} × {2} mm + {3} mm afloop': 'Spine {0} mm · cover {1} × {2} mm + {3} mm bleed',
+    'Rug {0} mm · omslag {1} × {2} mm (overtrek)': 'Spine {0} mm · cover {1} × {2} mm (case wrap)',
+    'Borden {0} × {1} mm.': 'Boards {0} × {1} mm.',
+    'Past precies op het tekengebied.': 'Fits the artboard exactly.',
+    'Tip: zet het tekengebied op {0} × {1} mm met {2} mm afloop; nu komt de omslag in het midden.':
+      'Tip: set the artboard to {0} × {1} mm with {2} mm bleed; for now the cover is centred.',
+    'Tip: zet het tekengebied op {0} × {1} mm; nu komt de omslag in het midden.': 'Tip: set the artboard to {0} × {1} mm; for now the cover is centred.',
+    'Dit document is alleen-lezen; je kunt hier geen omslag maken.': 'This document is read-only; you cannot make a cover here.',
+    'Dit document is alleen-lezen.': 'This document is read-only.',
+    'Boekomslag gemaakt: rug {0} mm, omslag {1} × {2} mm.': 'Book cover made: spine {0} mm, cover {1} × {2} mm.',
+    'Zet het tekengebied op {0} × {1} mm en schuif de groep naar linksboven.': 'Set the artboard to {0} × {1} mm and move the group to the top left.',
+    'De omslag kon niet worden gemaakt.': 'The cover could not be made.',
+  },
+});
+
 // ---- kleine hulpjes (venster, getallen, kleuren, toeval) ---------------------
 
 const PT = vexel.mm(1);
@@ -56,8 +163,8 @@ const leesGetal = (veld, terugval) => {
   return String(veld.value).trim() !== '' && Number.isFinite(n) ? n : terugval;
 };
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
-const mmTekst = (n, dec = 1) => (Math.abs(n) < 0.005 ? 0 : n).toLocaleString('nl-NL', { maximumFractionDigits: dec });
-const getalTekst = (n) => n.toLocaleString('nl-NL');
+const mmTekst = (n, dec = 1) => (Math.abs(n) < 0.005 ? 0 : n).toLocaleString(vexel.locale, { maximumFractionDigits: dec });
+const getalTekst = (n) => n.toLocaleString(vexel.locale);
 const themaKleur = (naam, terugval) => getComputedStyle(document.documentElement).getPropertyValue(naam).trim() || terugval;
 
 /** Een kleur voor het document: CMYK in een CMYK-document, anders hex. */
@@ -166,9 +273,9 @@ const BINDWIJZEN = {
 
 // Hulplijnen in eigen steunkleuren die overdrukken: de drukker zet ze in één keer uit.
 const STEUN = {
-  snij: { steunkleur: { naam: 'Snijlijn', cmyk: [0, 100, 0, 0] } },
-  ril: { steunkleur: { naam: 'Rillijn', cmyk: [100, 0, 0, 0] } },
-  hulp: { steunkleur: { naam: 'Hulplijnen', cmyk: [0, 50, 100, 0] } },
+  snij: { steunkleur: { naam: vexel.t('Snijlijn'), cmyk: [0, 100, 0, 0] } },
+  ril: { steunkleur: { naam: vexel.t('Rillijn'), cmyk: [100, 0, 0, 0] } },
+  hulp: { steunkleur: { naam: vexel.t('Hulplijnen'), cmyk: [0, 50, 100, 0] } },
 };
 
 // ---- de rekensom (mm) ----------------------------------------------------------------
@@ -185,22 +292,22 @@ function bereken(w) {
     paginas, vellen, diktePerVel, blok, gebonden: binding.gebonden, binding,
     meldingen: [],
   };
-  if (w.paginas % 2) r.meldingen.push(`Een boek heeft een even aantal pagina's; er is gerekend met ${paginas}.`);
+  if (w.paginas % 2) r.meldingen.push(vexel.t("Een boek heeft een even aantal pagina's; er is gerekend met {0}.", paginas));
   if (w.binding.startsWith('genaaid') && paginas % 16) {
     const op = Math.ceil(paginas / 16) * 16;
-    r.meldingen.push(`Genaaid gaat in katernen, meestal van 16 pagina's: ${op} is een veilig aantal (vraag je drukker).`);
+    r.meldingen.push(vexel.t("Genaaid gaat in katernen, meestal van 16 pagina's: {0} is een veilig aantal (vraag je drukker).", op));
   }
   if (!binding.gebonden) {
     r.rug = w.rugZelf ? w.rugMaat : blokGecorrigeerd;
-    if (r.rug < 3) r.meldingen.push('Met een rug onder 3 mm is garenloos of genaaid gebrocheerd lastig; overweeg nieten.');
+    if (r.rug < 3) r.meldingen.push(vexel.t('Met een rug onder 3 mm is garenloos of genaaid gebrocheerd lastig; overweeg nieten.'));
     r.flap = w.flappen ? w.flapBreedte : 0;
     // van links naar rechts: flap, achterkant, rug, voorkant, flap
     r.panelen = [];
-    if (r.flap) r.panelen.push({ id: 'flapA', naam: 'Flap achter', b: r.flap });
-    r.panelen.push({ id: 'achter', naam: 'Achterkant', b: w.breedte });
-    r.panelen.push({ id: 'rug', naam: 'Rug', b: r.rug });
-    r.panelen.push({ id: 'voor', naam: 'Voorkant', b: w.breedte });
-    if (r.flap) r.panelen.push({ id: 'flapV', naam: 'Flap voor', b: r.flap });
+    if (r.flap) r.panelen.push({ id: 'flapA', naam: vexel.t('Flap achter'), b: r.flap });
+    r.panelen.push({ id: 'achter', naam: vexel.t('Achterkant'), b: w.breedte });
+    r.panelen.push({ id: 'rug', naam: vexel.t('Rug'), b: r.rug });
+    r.panelen.push({ id: 'voor', naam: vexel.t('Voorkant'), b: w.breedte });
+    if (r.flap) r.panelen.push({ id: 'flapV', naam: vexel.t('Flap voor'), b: r.flap });
     r.b = r.panelen.reduce((s, p) => s + p.b, 0);
     r.h = w.hoogte;
     r.afloop = w.afloop;
@@ -211,18 +318,18 @@ function bereken(w) {
     r.bordH = w.hoogte + 2 * w.uitsteek;
     r.rug = r.rugbord;
     r.panelen = [
-      { id: 'inslagA', naam: 'Inslag', b: w.inslag },
-      { id: 'achter', naam: 'Achterkant', b: r.bordB },
-      { id: 'groefA', naam: 'Groef', b: w.groef },
-      { id: 'rug', naam: 'Rug', b: r.rugbord },
-      { id: 'groefV', naam: 'Groef', b: w.groef },
-      { id: 'voor', naam: 'Voorkant', b: r.bordB },
-      { id: 'inslagV', naam: 'Inslag', b: w.inslag },
+      { id: 'inslagA', naam: vexel.t('Inslag'), b: w.inslag },
+      { id: 'achter', naam: vexel.t('Achterkant'), b: r.bordB },
+      { id: 'groefA', naam: vexel.t('Groef'), b: w.groef },
+      { id: 'rug', naam: vexel.t('Rug'), b: r.rugbord },
+      { id: 'groefV', naam: vexel.t('Groef'), b: w.groef },
+      { id: 'voor', naam: vexel.t('Voorkant'), b: r.bordB },
+      { id: 'inslagV', naam: vexel.t('Inslag'), b: w.inslag },
     ];
     r.b = r.panelen.reduce((s, p) => s + p.b, 0);
     r.h = r.bordH + 2 * w.inslag;
     r.afloop = 0;
-    if (r.bordB < 20) r.meldingen.push('De borden worden erg smal; kijk de groef en de uitsteek na.');
+    if (r.bordB < 20) r.meldingen.push(vexel.t('De borden worden erg smal; kijk de groef en de uitsteek na.'));
   }
   let x = 0;
   for (const p of r.panelen) { p.x = x; x += p.b; }
@@ -256,7 +363,7 @@ function bouwVormen(w, r, pl, cmyk) {
   const uit = [];
 
   // snijlijn (de buitenrand van het eindproduct of het overtrek)
-  const snijKinderen = [{ soort: 'rechthoek', naam: r.gebonden ? 'Rand overtrek' : 'Snijlijn', x: x0, y: y0, b: B, h: H, ...snij }];
+  const snijKinderen = [{ soort: 'rechthoek', naam: vexel.t(r.gebonden ? 'Rand overtrek' : 'Snijlijn'), x: x0, y: y0, b: B, h: H, ...snij }];
   if (r.gebonden) {
     // hoeken van het overtrek schuin afsnijden, 1,5 × de bordikte van de bordhoek
     const i = w.inslag * PT;
@@ -268,9 +375,9 @@ function bouwVormen(w, r, pl, cmyk) {
         hoeken.push(lijnStuk(rond(hx + sx * d), rond(hy), rond(hx), rond(hy + sy * d)));
       }
     }
-    snijKinderen.push({ soort: 'pad', naam: 'Hoeken afsnijden', subpaden: hoeken, ...snij });
+    snijKinderen.push({ soort: 'pad', naam: vexel.t('Hoeken afsnijden'), subpaden: hoeken, ...snij });
   }
-  uit.push({ soort: 'groep', naam: 'Snijlijn', kinderen: snijKinderen });
+  uit.push({ soort: 'groep', naam: vexel.t('Snijlijn'), kinderen: snijKinderen });
 
   // rillijnen en vouwlijnen
   const rillen = [];
@@ -288,18 +395,18 @@ function bouwVormen(w, r, pl, cmyk) {
     rillen.push(lijnStuk(rond(x0 + i), rond(y0), rond(x0 + i), rond(y0 + H)), lijnStuk(rond(x0 + B - i), rond(y0), rond(x0 + B - i), rond(y0 + H)));
     rillen.push(lijnStuk(rond(x0), rond(y0 + i), rond(x0 + B), rond(y0 + i)), lijnStuk(rond(x0), rond(y0 + H - i), rond(x0 + B), rond(y0 + H - i)));
   }
-  uit.push({ soort: 'pad', naam: r.gebonden ? 'Vouwlijnen inslag' : 'Rillijnen en vouwlijnen', subpaden: rillen, ...ril });
+  uit.push({ soort: 'pad', naam: vexel.t(r.gebonden ? 'Vouwlijnen inslag' : 'Rillijnen en vouwlijnen'), subpaden: rillen, ...ril });
 
   // borden (harde kaft)
   if (r.gebonden) {
     const i = w.inslag * PT;
     const borden = ['achter', 'rug', 'voor'].map((id) => rechthoekPunten(rond(px(paneel(id))), rond(y0 + i), rond(paneel(id).b * PT), rond(r.bordH * PT)));
-    uit.push({ soort: 'pad', naam: 'Borden en groeven', subpaden: borden, ...hulp, lijndikte: 0.5 });
+    uit.push({ soort: 'pad', naam: vexel.t('Borden en groeven'), subpaden: borden, ...hulp, lijndikte: 0.5 });
   }
 
   // hulplijnen: afloop, veilige zone, rug
   const hulpKinderen = [];
-  if (a > 0) hulpKinderen.push({ soort: 'rechthoek', naam: `Afloop ${mmTekst(r.afloop)} mm`, x: x0 - a, y: y0 - a, b: B + 2 * a, h: H + 2 * a, ...hulp, streep: [1.5, 1.5] });
+  if (a > 0) hulpKinderen.push({ soort: 'rechthoek', naam: vexel.t('Afloop {0} mm', mmTekst(r.afloop)), x: x0 - a, y: y0 - a, b: B + 2 * a, h: H + 2 * a, ...hulp, streep: [1.5, 1.5] });
   const m = w.marge * PT;
   const veilig = [];
   const binnenY = r.gebonden ? y0 + (w.inslag + w.uitsteek) * PT : y0;
@@ -310,29 +417,29 @@ function bouwVormen(w, r, pl, cmyk) {
     const vb = p.b * PT - 2 * zij;
     if (vb > 1 && binnenH - 2 * m > 1) veilig.push(rechthoekPunten(rond(px(p) + zij), rond(binnenY + m), rond(vb), rond(binnenH - 2 * m)));
   }
-  if (veilig.length) hulpKinderen.push({ soort: 'pad', naam: `Veilige zone ${mmTekst(w.marge)} mm`, subpaden: veilig, ...hulp, streep: [3, 2] });
+  if (veilig.length) hulpKinderen.push({ soort: 'pad', naam: vexel.t('Veilige zone {0} mm', mmTekst(w.marge)), subpaden: veilig, ...hulp, streep: [3, 2] });
   const rug = paneel('rug');
   const rugMidden = px(rug) + rug.b * PT / 2;
-  hulpKinderen.push({ soort: 'pad', naam: 'Rug: middenlijn', subpaden: [lijnStuk(rond(rugMidden), rond(y0 - a), rond(rugMidden), rond(y0 + H + a))], ...hulp, streep: [6, 2, 1, 2] });
+  hulpKinderen.push({ soort: 'pad', naam: vexel.t('Rug: middenlijn'), subpaden: [lijnStuk(rond(rugMidden), rond(y0 - a), rond(rugMidden), rond(y0 + H + a))], ...hulp, streep: [6, 2, 1, 2] });
   // labels per paneel
   const labelG = 7;
   for (const p of r.panelen) {
     if (p.id === 'rug' || p.id.startsWith('groef')) continue;
     const midX = px(p) + p.b * PT / 2;
     if (p.id.startsWith('inslag')) continue;
-    const maat = r.gebonden ? `bord ${mmTekst(p.b)} × ${mmTekst(r.bordH)} mm` : `${mmTekst(p.b)} × ${mmTekst(r.h)} mm`;
-    hulpKinderen.push(hulpTekst(`Label ${p.naam}`, midX, binnenY + binnenH / 2, `${p.naam.toUpperCase()}\n${maat}`, labelG, 'midden',
+    const maat = r.gebonden ? vexel.t('bord {0} × {1} mm', mmTekst(p.b), mmTekst(r.bordH)) : `${mmTekst(p.b)} × ${mmTekst(r.h)} mm`;
+    hulpKinderen.push(hulpTekst(vexel.t('Label {0}', p.naam), midX, binnenY + binnenH / 2, `${p.naam.toUpperCase()}\n${maat}`, labelG, 'midden',
       { gewicht: 600, letterafstand: 60, regelafstand: labelG * 1.5 }));
   }
-  uit.push({ soort: 'groep', naam: 'Hulplijnen', kinderen: hulpKinderen });
+  uit.push({ soort: 'groep', naam: vexel.t('Hulplijnen'), kinderen: hulpKinderen });
 
   // rugtekst: een voorbeeldtekst die je zelf vervangt
   if (w.rugtekst !== 'geen') {
     const g = rond(Math.min(14, rug.b * PT * 0.55));
     if (g >= 4) {
       const omlaag = w.rugtekst === 'omlaag';
-      uit.push({ soort: 'tekst', naam: 'Rugtekst (vervang door je eigen tekst)', x: rond(rugMidden + (omlaag ? -1 : 1) * g * 0.36), y: rond(binnenY + binnenH / 2),
-        inhoud: w.rugInhoud || 'Titel · Auteur', grootte: g, gewicht: 600, uitlijning: 'midden', draai: omlaag ? 90 : -90,
+      uit.push({ soort: 'tekst', naam: vexel.t('Rugtekst (vervang door je eigen tekst)'), x: rond(rugMidden + (omlaag ? -1 : 1) * g * 0.36), y: rond(binnenY + binnenH / 2),
+        inhoud: w.rugInhoud || vexel.t('Titel · Auteur'), grootte: g, gewicht: 600, uitlijning: 'midden', draai: omlaag ? 90 : -90,
         vulling: kleurIn([0, 0, 0, 100], '#1a1a1a', cmyk) });
     }
   }
@@ -352,39 +459,41 @@ function bouwVormen(w, r, pl, cmyk) {
       maat.push(lijnStuk(rond(xb), rond(yM - tick), rond(xb), rond(yM + tick)));
       vorige = xb;
       const smal = p.b * PT < 30;
-      teksten.push(hulpTekst(`Maat ${p.naam}`, (xa + xb) / 2, smal ? yM - 2.6 * PT - (p.id === 'rug' ? 0 : 7) : yM - 1.6 * PT, `${mmTekst(p.b, 2)}`, smal ? 6 : 7));
+      teksten.push(hulpTekst(vexel.t('Maat {0}', p.naam), (xa + xb) / 2, smal ? yM - 2.6 * PT - (p.id === 'rug' ? 0 : 7) : yM - 1.6 * PT, `${mmTekst(p.b, 2)}`, smal ? 6 : 7));
     }
     const yT = yM - 9 * PT;
     maat.push(lijnStuk(rond(x0), rond(yT), rond(x0 + B), rond(yT)));
     maat.push(lijnStuk(rond(x0), rond(yT - tick), rond(x0), rond(yT + tick)), lijnStuk(rond(x0 + B), rond(yT - tick), rond(x0 + B), rond(yT + tick)));
-    teksten.push(hulpTekst('Maat totaal', x0 + B / 2, yT - 1.6 * PT, `${mmTekst(r.b, 2)} mm${r.afloop ? ` (met afloop ${mmTekst(r.b + 2 * r.afloop, 2)} mm)` : ''}`, 7, 'midden', { gewicht: 600 }));
+    const totaalMaat = r.afloop ? vexel.t('{0} mm (met afloop {1} mm)', mmTekst(r.b, 2), mmTekst(r.b + 2 * r.afloop, 2)) : `${mmTekst(r.b, 2)} mm`;
+    teksten.push(hulpTekst(vexel.t('Maat totaal'), x0 + B / 2, yT - 1.6 * PT, totaalMaat, 7, 'midden', { gewicht: 600 }));
     const xH = x0 - a - 7 * PT;
     maat.push(lijnStuk(rond(xH), rond(y0), rond(xH), rond(y0 + H)));
     maat.push(lijnStuk(rond(xH - tick), rond(y0), rond(xH + tick), rond(y0)), lijnStuk(rond(xH - tick), rond(y0 + H), rond(xH + tick), rond(y0 + H)));
-    teksten.push(hulpTekst('Maat hoogte', xH - 1.6 * PT, y0 + H / 2, `${mmTekst(r.h, 2)} mm`, 7, 'midden', { draai: -90, gewicht: 600 }));
+    teksten.push(hulpTekst(vexel.t('Maat hoogte'), xH - 1.6 * PT, y0 + H / 2, `${mmTekst(r.h, 2)} mm`, 7, 'midden', { draai: -90, gewicht: 600 }));
     // de berekening onder de omslag
     const regel = berekeningTekst(w, r);
-    teksten.push(hulpTekst('Berekening', x0, y0 + H + a + 9 * PT, regel, 7, 'links'));
-    uit.push({ soort: 'groep', naam: 'Maatvoering', kinderen: [{ soort: 'pad', naam: 'Maatlijnen', subpaden: maat, ...hulp, lijndikte: 0.3 }, ...teksten] });
+    teksten.push(hulpTekst(vexel.t('Berekening'), x0, y0 + H + a + 9 * PT, regel, 7, 'links'));
+    uit.push({ soort: 'groep', naam: vexel.t('Maatvoering'), kinderen: [{ soort: 'pad', naam: vexel.t('Maatlijnen'), subpaden: maat, ...hulp, lijndikte: 0.3 }, ...teksten] });
   }
 
-  const naam = `Boekomslag ${mmTekst(w.breedte)} × ${mmTekst(w.hoogte)} mm · rug ${mmTekst(r.rug, 2)} mm`;
+  const naam = vexel.t('Boekomslag {0} × {1} mm · rug {2} mm', mmTekst(w.breedte), mmTekst(w.hoogte), mmTekst(r.rug, 2));
   return [{ soort: 'groep', naam, kinderen: uit }];
 }
 
 function papierTekst(w, r) {
-  if (w.papier === 'eigen') return `${mmTekst(r.diktePerVel)} µm per vel`;
-  return `${w.gewicht} g/m² ${PAPIER[w.papier].naam.replace(/ \(.*\)/, '').toLowerCase()} (volume ${mmTekst(PAPIER[w.papier].volume, 2)}: ${mmTekst(r.diktePerVel, 1)} µm per vel)`;
+  if (w.papier === 'eigen') return vexel.t('{0} µm per vel', mmTekst(r.diktePerVel));
+  const soort = vexel.t(PAPIER[w.papier].naam).replace(/ \(.*\)/, '').toLowerCase();
+  return vexel.t('{0} g/m² {1} (volume {2}: {3} µm per vel)', w.gewicht, soort, mmTekst(PAPIER[w.papier].volume, 2), mmTekst(r.diktePerVel, 1));
 }
 
 function berekeningTekst(w, r) {
-  const blok = `blok ${r.vellen} vel × ${mmTekst(r.diktePerVel, 1)} µm = ${mmTekst(r.blok, 2)} mm`;
-  const corr = `${w.correctie >= 0 ? '+' : '−'} ${mmTekst(Math.abs(w.correctie), 2)} mm ${r.binding.naam.toLowerCase().replace(/ \(.*\)/, '')}`;
+  const blok = vexel.t('blok {0} vel × {1} µm = {2} mm', r.vellen, mmTekst(r.diktePerVel, 1), mmTekst(r.blok, 2));
+  const corr = `${w.correctie >= 0 ? '+' : '−'} ${mmTekst(Math.abs(w.correctie), 2)} mm ${vexel.t(r.binding.naam).toLowerCase().replace(/ \(.*\)/, '')}`;
   let rug;
-  if (w.rugZelf) rug = `rug zelf ingevuld: ${mmTekst(r.rug, 2)} mm`;
-  else if (r.gebonden) rug = `rug = ${mmTekst(r.blok, 2)} ${corr} + 2 × ${mmTekst(w.bordikte, 2)} mm bord = ${mmTekst(r.rug, 2)} mm`;
-  else rug = `rug = ${mmTekst(r.blok, 2)} ${corr} = ${mmTekst(r.rug, 2)} mm`;
-  return `${r.paginas} pagina's · ${papierTekst(w, r)} · ${blok} · ${rug}`;
+  if (w.rugZelf) rug = vexel.t('rug zelf ingevuld: {0} mm', mmTekst(r.rug, 2));
+  else if (r.gebonden) rug = vexel.t('rug = {0} {1} + 2 × {2} mm bord = {3} mm', mmTekst(r.blok, 2), corr, mmTekst(w.bordikte, 2), mmTekst(r.rug, 2));
+  else rug = vexel.t('rug = {0} {1} = {2} mm', mmTekst(r.blok, 2), corr, mmTekst(r.rug, 2));
+  return vexel.t("{0} pagina's · {1} · {2} · {3}", r.paginas, papierTekst(w, r), blok, rug);
 }
 
 // ---- het venster ----------------------------------------------------------------------------
@@ -392,7 +501,7 @@ function berekeningTekst(w, r) {
 const STANDAARD = {
   formaat: 'a5', breedte: 148, hoogte: 210, paginas: 200, binding: 'garenloos', correctie: 0.5, papier: 'hv', gewicht: 90, eigenDikte: 110,
   rugZelf: false, rugMaat: 12, flappen: false, flapBreedte: 90, afloop: 3, marge: 5, scharnier: 0, bordikte: 2, uitsteek: 3, groef: 7, inslag: 15,
-  rugtekst: 'omlaag', rugInhoud: 'Titel · Auteur', maten: true,
+  rugtekst: 'omlaag', rugInhoud: vexel.t('Titel · Auteur'), maten: true,
 };
 
 async function toonVenster() {
@@ -508,12 +617,14 @@ async function toonVenster() {
     dim(v.rugInhoud.parentElement, w.rugtekst !== 'geen');
     if (!w.rugZelf) v.rugMaat.value = rond(r.rug, 100);
 
-    rugRegel.textContent = `Rug ${mmTekst(r.rug, 2)} mm · omslag ${mmTekst(r.b, 2)} × ${mmTekst(r.h, 2)} mm`
-      + (r.afloop ? ` + ${mmTekst(r.afloop)} mm afloop` : ' (overtrek)');
+    rugRegel.textContent = r.afloop
+      ? vexel.t('Rug {0} mm · omslag {1} × {2} mm + {3} mm afloop', mmTekst(r.rug, 2), mmTekst(r.b, 2), mmTekst(r.h, 2), mmTekst(r.afloop))
+      : vexel.t('Rug {0} mm · omslag {1} × {2} mm (overtrek)', mmTekst(r.rug, 2), mmTekst(r.b, 2), mmTekst(r.h, 2));
     let tekst = berekeningTekst(w, r) + '.';
-    if (r.gebonden) tekst += ` Borden ${mmTekst(r.bordB, 2)} × ${mmTekst(r.bordH, 2)} mm.`;
-    tekst += pl.past ? ' Past precies op het tekengebied.'
-      : ` Tip: zet het tekengebied op ${mmTekst(r.b, 2)} × ${mmTekst(r.h, 2)} mm${r.afloop ? ` met ${mmTekst(r.afloop)} mm afloop` : ''}; nu komt de omslag in het midden.`;
+    if (r.gebonden) tekst += ` ${vexel.t('Borden {0} × {1} mm.', mmTekst(r.bordB, 2), mmTekst(r.bordH, 2))}`;
+    if (pl.past) tekst += ` ${vexel.t('Past precies op het tekengebied.')}`;
+    else if (r.afloop) tekst += ` ${vexel.t('Tip: zet het tekengebied op {0} × {1} mm met {2} mm afloop; nu komt de omslag in het midden.', mmTekst(r.b, 2), mmTekst(r.h, 2), mmTekst(r.afloop))}`;
+    else tekst += ` ${vexel.t('Tip: zet het tekengebied op {0} × {1} mm; nu komt de omslag in het midden.', mmTekst(r.b, 2), mmTekst(r.h, 2))}`;
     if (r.meldingen.length) tekst += ` ${r.meldingen.join(' ')}`;
     let fout = null;
     if (doc.alleenLezen) fout = 'Dit document is alleen-lezen; je kunt hier geen omslag maken.';
@@ -572,7 +683,7 @@ async function toonVenster() {
       g.rotate(w.rugtekst === 'omlaag' ? Math.PI / 2 : -Math.PI / 2);
       g.fillStyle = '#1a1a1a';
       g.font = `600 ${Math.min(9, rug.b * s * 0.6)}px system-ui, sans-serif`;
-      g.fillText(w.rugInhoud || 'Titel · Auteur', 0, 0);
+      g.fillText(w.rugInhoud || vexel.t('Titel · Auteur'), 0, 0);
       g.restore();
     }
   }
@@ -599,8 +710,8 @@ async function toonVenster() {
     try {
       await vexel.maak(bouwVormen(w, r, pl, cmyk));
       await vexel.bewaar('instellingen', w);
-      let melding = `Boekomslag gemaakt: rug ${mmTekst(r.rug, 2)} mm, omslag ${mmTekst(r.b, 2)} × ${mmTekst(r.h, 2)} mm.`;
-      if (!pl.past) melding += ` Zet het tekengebied op ${mmTekst(r.b, 2)} × ${mmTekst(r.h, 2)} mm en schuif de groep naar linksboven.`;
+      let melding = vexel.t('Boekomslag gemaakt: rug {0} mm, omslag {1} × {2} mm.', mmTekst(r.rug, 2), mmTekst(r.b, 2), mmTekst(r.h, 2));
+      if (!pl.past) melding += ` ${vexel.t('Zet het tekengebied op {0} × {1} mm en schuif de groep naar linksboven.', mmTekst(r.b, 2), mmTekst(r.h, 2))}`;
       vexel.melding(melding, pl.past ? 'ok' : 'info');
       vexel.sluit();
     } catch (fout) {

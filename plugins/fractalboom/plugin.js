@@ -2,6 +2,89 @@
 // Eigen werk van GuusLab, MIT-licentie.
 'use strict';
 
+// De Nederlandse tekst is de sleutel; Vexel vertaalt het venster en de meldingen.
+// Wat in het document of op een canvas komt gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    Soort: 'Type',
+    Plaats: 'Position',
+    Groei: 'Growth',
+    Grootte: 'Size',
+    Niveaus: 'Levels',
+    'Per knoop': 'Per node',
+    Zijtakken: 'Side shoots',
+    Hoek: 'Angle',
+    Lengte: 'Length',
+    Stamdikte: 'Trunk width',
+    Twijgdikte: 'Twig width',
+    Richting: 'Direction',
+    Willekeur: 'Randomness',
+    Wind: 'Wind',
+    Hangen: 'Droop',
+    Stamlengte: 'Trunk length',
+    Loof: 'Foliage',
+    Dichtheid: 'Density',
+    Bladmaat: 'Leaf size',
+    Kleuren: 'Colours',
+    Zaadje: 'Seed',
+    Anders: 'Shuffle',
+    'Een ander zaadje: dezelfde soort plant, anders gegroeid': 'A different seed: the same kind of plant, grown differently',
+    'Positief: takken hangen omlaag. Negatief: takken groeien naar het licht.':
+      'Positive: branches hang down. Negative: branches grow towards the light.',
+    'Positief: naar rechts. Negatief: naar links.': 'Positive: to the right. Negative: to the left.',
+    'Tekengebied (onderaan in het midden)': 'Artboard (bottom centre)',
+    'Selectie (in het kader)': 'Selection (within its bounds)',
+    Vertakken: 'Branching',
+    Geveerd: 'Feathered',
+    Geen: 'None',
+    Bladeren: 'Leaves',
+    Bloesem: 'Blossom',
+    'Bladeren en bloesem': 'Leaves and blossom',
+    Boom: 'Tree',
+    Varen: 'Fern',
+    Koraal: 'Coral',
+    Bloesemtak: 'Blossom branch',
+    Wilg: 'Willow',
+    Zomer: 'Summer',
+    Herfst: 'Autumn',
+    Lente: 'Spring',
+    Varengroen: 'Fern green',
+    Diepzee: 'Deep sea',
+    Goud: 'Gold',
+    Inkt: 'Ink',
+    Annuleren: 'Cancel',
+    'Plant maken': 'Make Plant',
+    Stam: 'Trunk',
+    Takken: 'Branches',
+    Twijgen: 'Twigs',
+    Stelen: 'Stems',
+    'Stam en takken': 'Trunk and branches',
+    'Blad {0}': 'Leaf {0}',
+    'Bloesem {0}': 'Blossom {0}',
+    Harten: 'Flower centres',
+    Fractalboom: 'Fractal tree',
+    'Fractalboom ({0})': 'Fractal tree ({0})',
+    'Er is niets geselecteerd. Selecteer een vorm, of kies "Tekengebied" bij Plaats.':
+      'Nothing is selected. Select a shape, or choose "Artboard" under Position.',
+    'De selectie is te klein om een plant in te zetten.': 'The selection is too small to hold a plant.',
+    'Dat worden {0} takken (hooguit {1}). Kies minder niveaus of {2}.': 'That would be {0} branches (at most {1}). Choose fewer levels or {2}.',
+    'minder zijtakken': 'fewer side shoots',
+    'minder takken per knoop': 'fewer branches per node',
+    'Te veel punten ({0}, hooguit 50.000). Kies minder niveaus, minder loof of een lagere dichtheid.':
+      'Too many points ({0}, at most 50,000). Choose fewer levels, less foliage or a lower density.',
+    'Dit document is alleen-lezen: je kunt hier niets aan toevoegen.': 'This document is read-only: you cannot add anything here.',
+    '1 takken': '1 branch',
+    '{0} takken': '{0} branches',
+    '1 bladeren': '1 leaf',
+    '{0} bladeren': '{0} leaves',
+    '1 bloesems': '1 flower',
+    '{0} bloesems': '{0} flowers',
+    '{0}; {1} mm hoog, stam {2} mm dik ({3} punten).': '{0}; {1} mm high, trunk {2} mm wide ({3} points).',
+    'Plant gemaakt: {0} takken.': 'Plant made: {0} branches.',
+    'De plant kon niet worden gemaakt.': 'The plant could not be made.',
+  },
+});
+
 // ---- venster-hulpjes -------------------------------------------------------
 
 function maak(tag, opties = {}, ...kinderen) {
@@ -22,7 +105,7 @@ const leesGetal = (veld, terugval) => {
   return Number.isFinite(n) && String(veld.value).trim() !== '' ? n : terugval;
 };
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
-const getal = (n, cijfers = 1) => n.toLocaleString('nl-NL', { maximumFractionDigits: cijfers });
+const getal = (n, cijfers = 1) => n.toLocaleString(vexel.locale, { maximumFractionDigits: cijfers });
 
 function getalVeld(waarde, min, max, stap, naam) {
   const veld = maak('input', { klasse: 'veld', type: 'number', value: waarde, min, max, step: stap, inputmode: 'decimal' });
@@ -510,18 +593,18 @@ function maakBoom(w, vak, cmyk, marge) {
   const takNamen = ['Stam', 'Takken', 'Twijgen'];
   const takVormen = [];
   tinten.forEach((lijst, i) => {
-    if (lijst.length) takVormen.push(...paden(takNamen[i], lijst, palet.tak[i], cmyk));
+    if (lijst.length) takVormen.push(...paden(vexel.t(takNamen[i]), lijst, palet.tak[i], cmyk));
   });
-  kinderen.push({ soort: 'groep', naam: w.groei === 'veer' ? 'Stelen' : 'Stam en takken', kinderen: takVormen });
+  kinderen.push({ soort: 'groep', naam: vexel.t(w.groei === 'veer' ? 'Stelen' : 'Stam en takken'), kinderen: takVormen });
 
   if (g.bladeren.length) {
     const perKleur = palet.blad.map(() => []);
     for (const b of g.bladeren) perKleur[b.kleur % palet.blad.length].push(plaatsSubpad(bladVorm(b), f, dx, dy));
     const vormen = [];
     perKleur.forEach((lijst, i) => {
-      if (lijst.length) vormen.push(...paden(`Blad ${i + 1}`, lijst, palet.blad[i], cmyk));
+      if (lijst.length) vormen.push(...paden(vexel.t('Blad {0}', i + 1), lijst, palet.blad[i], cmyk));
     });
-    kinderen.push({ soort: 'groep', naam: 'Bladeren', kinderen: vormen });
+    kinderen.push({ soort: 'groep', naam: vexel.t('Bladeren'), kinderen: vormen });
   }
   if (g.bloemen.length) {
     const perKleur = palet.bloem.map(() => []);
@@ -533,14 +616,14 @@ function maakBoom(w, vak, cmyk, marge) {
     }
     const vormen = [];
     perKleur.forEach((lijst, i) => {
-      if (lijst.length) vormen.push(...paden(`Bloesem ${i + 1}`, lijst, palet.bloem[i], cmyk));
+      if (lijst.length) vormen.push(...paden(vexel.t('Bloesem {0}', i + 1), lijst, palet.bloem[i], cmyk));
     });
-    vormen.push(...paden('Harten', harten, palet.hart, cmyk));
-    kinderen.push({ soort: 'groep', naam: 'Bloesem', kinderen: vormen });
+    vormen.push(...paden(vexel.t('Harten'), harten, palet.hart, cmyk));
+    kinderen.push({ soort: 'groep', naam: vexel.t('Bloesem'), kinderen: vormen });
   }
   const naam = (VOORINSTELLINGEN[w.voorinstelling] || {}).naam || 'Fractalboom';
   return {
-    vormen: [{ soort: 'groep', naam: `Fractalboom (${naam.toLowerCase()})`, kinderen }],
+    vormen: [{ soort: 'groep', naam: vexel.t('Fractalboom ({0})', vexel.t(naam).toLowerCase()), kinderen }],
     takken: g.takken.length, bladeren: g.bladeren.length, bloemen: g.bloemen.length,
     hoogte: kader.h * f, stamDikte: (100 * w.dikte / 100) * f, afgekapt: g.takken.length >= MAX_TAKKEN,
   };

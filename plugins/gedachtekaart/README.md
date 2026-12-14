@@ -62,3 +62,15 @@ Gedachtekaart leest je selectie niet en bewaart alleen zijn eigen instellingen.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+This plugin turns an indented list into a concept map: a topic in the centre with
+flowing, tapering branches. Open it from the **Plugins** menu and type under **Topic
+and branches**: the first line is the topic, and lines indented with a tab or two
+spaces become branches and sub-branches. Set **Colours**, **Centre**, **Text**, **Text
+size**, **Branch thickness** and **Branch spacing**, then click **Make Concept Map**.
+The result is one group with a group per main branch, with editable text.
+
+Permission: changing the document (`document.schrijven`), to draw the map. The plugin
+does not read your selection; it stores only its own settings and your last list.

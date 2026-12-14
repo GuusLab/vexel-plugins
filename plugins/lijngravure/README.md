@@ -65,3 +65,17 @@ Lijngravure bewaart alleen zijn eigen instellingen.
 ## Licentie
 
 MIT, eigen werk van GuusLab.
+
+## In English
+
+Turns a photo into an engraving of filled lines that get thicker where the photo
+is dark.
+
+Select a photo and choose **Line Engraving…**. Pick a **Type** (straight lines,
+wavy lines, circles or a spiral), set **Line spacing**, **Relief** and the
+thickest and thinnest line, and choose a **Colour**. Hold **Before/After** (or the
+O key) to see the photo and use the **Loupe** (L key) to look closer. Click **Make
+Engraving**; the photo itself stays as it is.
+
+Permissions: reading the selection (to find the photo), reading pixels (to
+measure the tones) and changing the document (to draw the engraving).

@@ -2,6 +2,97 @@
 // Eigen werk van GuusLab, MIT-licentie.
 'use strict';
 
+// De Nederlandse tekst in de code is de sleutel; Vexel vertaalt het venster en de meldingen.
+// Wat daarbuiten valt (namen van vormen, teksten met iets van de gebruiker erin) gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    'Annuleren': 'Cancel',
+    'Voorvertoning': 'Preview',
+    'Origineel': 'Original',
+    'Voor/na': 'Before/After',
+    'Standaard': 'Reset',
+    'Alle instellingen terugzetten': 'Reset all settings',
+    'Toepassen': 'Apply',
+    'Bezig…': 'Working…',
+    'Zwart': 'Black',
+    'Diepzwart (40 30 30 100)': 'Rich black (40 30 30 100)',
+    'Cyaan': 'Cyan',
+    'Magenta': 'Magenta',
+    'Geel': 'Yellow',
+    'Rood': 'Red',
+    'Donkerblauw': 'Dark blue',
+    'Sepia': 'Sepia',
+    'Wit': 'White',
+    '{0} (deel {1})': '{0} (part {1})',
+    'Ingedrukt houden (of de toets O) om de foto te zien': 'Hold down (or hold the O key) to see the photo',
+    'Vergroot het stuk onder de muis (toets L)': 'Magnify the area under the pointer (L key)',
+    'Loep': 'Loupe',
+    'Dit is geen foto.': 'This is not a photo.',
+    'Selecteer eerst een foto (Bestand › Plaatsen).': 'Select a photo first (File › Place).',
+    'Sluit dit venster, klik de foto aan en kies de plugin opnieuw.': 'Close this window, click the photo and choose the plugin again.',
+    'Geen foto geselecteerd.': 'No photo selected.',
+    'Foto lezen…': 'Reading photo…',
+    'De foto kon niet worden gelezen: {0}': 'The photo could not be read: {0}',
+    'Dit document is alleen-lezen: je kunt hier niets aan toevoegen.': 'This document is read-only: you cannot add anything to it.',
+    '{0} vormen': '{0} shapes',
+    '{0} vormen, {1} ankerpunten.': '{0} shapes, {1} anchor points.',
+    '{0} vormen, {1} ankerpunten': '{0} shapes, {1} anchor points',
+    'Te fijn: {0} ankerpunten in {1} vormen.': 'Too fine: {0} anchor points in {1} shapes.',
+    'Kies een grovere instelling.': 'Choose a coarser setting.',
+    'Te groot voor één keer: komt in {0} groepen ({1}× ongedaan maken).': 'Too large for one go: comes in {0} groups (undo {1}×).',
+    "Voorvertoning van de eerste van {0} foto's; Maken doet ze allemaal.": 'Preview of the first of {0} photos; Make does them all.',
+    'Rekenen…': 'Calculating…',
+    'Dat lukte niet: {0}': 'That did not work: {0}',
+    'Foto {0} van {1}…': 'Photo {0} of {1}…',
+    'Maken…': 'Making…',
+    'Dat zijn te veel vormen in één keer. Kies een grovere instelling.': 'That is too many shapes at once. Choose a coarser setting.',
+    '{0} groepen': '{0} groups',
+    'Dat lukte niet.': 'That did not work.',
+    'Achtergrond': 'Background',
+    'Kader': 'Frame',
+    'Rechte lijnen': 'Straight lines',
+    'Golvende lijnen': 'Wavy lines',
+    'Cirkels': 'Circles',
+    'Spiraal': 'Spiral',
+    'Soort': 'Type',
+    'Hoek': 'Angle',
+    'Lijnafstand': 'Line spacing',
+    'Golfhoogte': 'Wave height',
+    'Golflengte': 'Wavelength',
+    'Midden links': 'Centre X',
+    'Midden boven': 'Centre Y',
+    'Reliëf': 'Relief',
+    'uit': 'off',
+    'Reliëf buigt de lijnen mee met de donkerte, zoals op een bankbiljet.': 'Relief bends the lines with the tones, as on a banknote.',
+    'Dikste lijn': 'Thickest line',
+    'Dunste lijn': 'Thinnest line',
+    'Doorlopende lijnen (niet onderbreken in het licht)': 'Continuous lines (no breaks in the highlights)',
+    'Kleur': 'Colour',
+    'Helderheid': 'Brightness',
+    'Contrast': 'Contrast',
+    'Omkeren (negatief)': 'Invert (negative)',
+    'Witte lijnen op een vlak in de kleur': 'White lines on a solid colour',
+    'Lijnen': 'Lines',
+    'Dikte': 'Weight',
+    'Kleur en toon': 'Colour and tone',
+    'Lijnen {0}': 'Lines {0}',
+    'Lijngravure: {0}, {1} mm': 'Line engraving: {0}, {1} mm',
+    'Gravure maken': 'Make Engraving',
+    'Die lijnafstand is te fijn voor deze foto. Kies een grotere lijnafstand.':
+      'That line spacing is too fine for this photo. Choose a larger line spacing.',
+    'Er blijven geen lijnen over: maak de foto donkerder, het contrast lager of de dunste lijn dunner.':
+      'No lines are left: make the photo darker, lower the contrast or make the thinnest line thinner.',
+    'spiraal van {0} slagen': 'spiral with {0} turns',
+    '{0} cirkels': '{0} circles',
+    '{0} lijnen': '{0} lines',
+    '{0} in {1} stukken, {2} mm uit elkaar': '{0} in {1} pieces, {2} mm apart',
+    'Kies een lijnafstand van minstens {0} mm, of een grotere golflengte, dan past het in één keer.':
+      'Choose a line spacing of at least {0} mm, or a longer wavelength, to fit it in one go.',
+    'Lijngravure gemaakt: {0} gevulde lijnstukken.': 'Line engraving made: {0} filled line pieces.',
+    "Lijngravure gemaakt: {0} gevulde lijnstukken (op {1} foto's).": 'Line engraving made: {0} filled line pieces (on {1} photos).',
+  },
+});
+
 // ---- algemene hulpjes -----------------------------------------------------
 
 function el(tag, opties = {}, ...kinderen) {
@@ -19,7 +110,8 @@ function el(tag, opties = {}, ...kinderen) {
 }
 
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
-const getal = (n, cijfers = 1) => Number(n).toLocaleString('nl-NL', { maximumFractionDigits: cijfers });
+const getal = (n, cijfers = 1) => Number(n).toLocaleString(vexel.locale, { maximumFractionDigits: cijfers });
+const procent = (n) => (vexel.taal === 'en' ? `${n}%` : `${n} %`);
 const rond = (n, d = 2) => Math.round(n * 10 ** d) / 10 ** d;
 const rust = () => new Promise((klaar) => requestAnimationFrame(() => klaar()));
 
@@ -423,7 +515,7 @@ function verdeel(vormen) {
       tt = { vormen: tt.vormen + ts.vormen, punten: tt.punten + ts.punten };
     }
     if (huidig.length) delen.push(huidig);
-    return delen.map((k, i) => ({ ...v, naam: delen.length > 1 ? `${v.naam} (deel ${i + 1})` : v.naam, kinderen: k }));
+    return delen.map((k, i) => ({ ...v, naam: delen.length > 1 ? vexel.t('{0} (deel {1})', v.naam, i + 1) : v.naam, kinderen: k }));
   };
   const stukken = vormen.flatMap(knip);
   const aanroepen = [];
@@ -884,8 +976,8 @@ async function fotoVenster(cfg) {
 function fotoGroep(naam, bron, kinderen, achtergrond) {
   const k = bron.kader;
   const vlak = achtergrond
-    ? { soort: 'rechthoek', naam: 'Achtergrond', x: k.x, y: k.y, b: k.b, h: k.h, vulling: achtergrond, lijn: null }
-    : { soort: 'rechthoek', naam: 'Kader', x: k.x, y: k.y, b: k.b, h: k.h, vulling: null, lijn: null };
+    ? { soort: 'rechthoek', naam: vexel.t('Achtergrond'), x: k.x, y: k.y, b: k.b, h: k.h, vulling: achtergrond, lijn: null }
+    : { soort: 'rechthoek', naam: vexel.t('Kader'), x: k.x, y: k.y, b: k.b, h: k.h, vulling: null, lijn: null };
   return { soort: 'groep', naam, kinderen: [vlak, ...kinderen] };
 }
 
@@ -906,12 +998,12 @@ function velden() {
   const afstand = schuif('Lijnafstand', 0.4, 5, 0.1, (v) => `${getal(v)} mm`);
   const golfhoogte = schuif('Golfhoogte', 0.2, 10, 0.1, (v) => `${getal(v)} mm`);
   const golflengte = schuif('Golflengte', 2, 60, 1, (v) => `${v} mm`);
-  const middenX = schuif('Midden links', 0, 100, 1, (v) => `${v} %`);
-  const middenY = schuif('Midden boven', 0, 100, 1, (v) => `${v} %`);
-  const relief = schuif('Reliëf', 0, 100, 1, (v) => (v ? `${v} %` : 'uit'));
+  const middenX = schuif('Midden links', 0, 100, 1, (v) => procent(v));
+  const middenY = schuif('Midden boven', 0, 100, 1, (v) => procent(v));
+  const relief = schuif('Reliëf', 0, 100, 1, (v) => (v ? procent(v) : 'uit'));
   const reliefUitleg = el('p', { klasse: 'uitleg', stijl: { margin: '0 0 8px' },
     tekst: 'Reliëf buigt de lijnen mee met de donkerte, zoals op een bankbiljet.' });
-  const dikste = schuif('Dikste lijn', 20, 95, 1, (v) => `${v} %`);
+  const dikste = schuif('Dikste lijn', 20, 95, 1, (v) => procent(v));
   const dunste = schuif('Dunste lijn', 0.03, 0.5, 0.01, (v) => `${getal(v, 2)} mm`);
   const doorlopend = vinkje('Doorlopende lijnen (niet onderbreken in het licht)');
   const kleur = keuze('Kleur', Object.fromEntries(Object.entries(DRUKKLEUREN).filter(([k]) => k !== 'wit').map(([k, v]) => [k, v.naam])));
@@ -1105,10 +1197,10 @@ async function bereken(bron, w, ctx) {
   }
   if (!subpaden.length) return { fout: 'Er blijven geen lijnen over: maak de foto donkerder, het contrast lager of de dunste lijn dunner.' };
   const kleur = w.opVlak ? drukKleur('wit', ctx.cmyk) : drukKleur(w.kleur, ctx.cmyk);
-  const paden = splitsSubpaden({ soort: 'pad', naam: 'Lijnen', subpaden, vulling: kleur, lijn: null, vulregel: 'nonzero' })
-    .map((p, i, l) => (l.length > 1 ? { ...p, naam: `Lijnen ${i + 1}` } : p));
+  const paden = splitsSubpaden({ soort: 'pad', naam: vexel.t('Lijnen'), subpaden, vulling: kleur, lijn: null, vulregel: 'nonzero' })
+    .map((p, i, l) => (l.length > 1 ? { ...p, naam: vexel.t('Lijnen {0}', i + 1) } : p));
   const achter = w.opVlak ? drukKleur(w.kleur, ctx.cmyk) : null;
-  const naam = `Lijngravure: ${SOORTEN[w.soort].toLowerCase()}, ${getal(w.afstand)} mm`;
+  const naam = vexel.t('Lijngravure: {0}, {1} mm', vexel.t(SOORTEN[w.soort]).toLowerCase(), getal(w.afstand));
   return { vormen: [fotoGroep(naam, bron, paden, achter)], aantal: subpaden.length, lijnen };
 }
 

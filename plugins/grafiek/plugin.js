@@ -2,7 +2,101 @@
 // Eigen werk, MIT-licentie (zie de README van deze repo).
 'use strict';
 
-const VOORBEELD = 'Maand; 2025; 2026\nJan; 12; 15\nFeb; 18; 21\nMrt; 25; 24\nApr; 22; 30\nMei; 30; 34\nJun; 27; 38';
+// Plugin-API 1.3: de Nederlandse tekst in de code is de sleutel. Vexel vertaalt het venster en
+// de meldingen zelf; wat in de tekening komt (namen, tekst op een canvas) gaat door vexel.t().
+vexel.vertaling({
+  en: {
+    'Maand; 2025; 2026\nJan; 12; 15\nFeb; 18; 21\nMrt; 25; 24\nApr; 22; 30\nMei; 30; 34\nJun; 27; 38':
+      'Month; 2025; 2026\nJan; 12; 15\nFeb; 18; 21\nMar; 25; 24\nApr; 22; 30\nMay; 30; 34\nJun; 27; 38',
+    'Papier; 42\nInkt; 23\nEnergie; 15\nTransport; 12\nOverig; 8': 'Paper; 42\nInk; 23\nEnergy; 15\nTransport; 12\nOther; 8',
+    'Staven, verticaal': 'Bars, vertical',
+    'Staven, horizontaal': 'Bars, horizontal',
+    'Gestapelde staven, verticaal': 'Stacked bars, vertical',
+    'Gestapelde staven, horizontaal': 'Stacked bars, horizontal',
+    Lijndiagram: 'Line chart',
+    Taartdiagram: 'Pie chart',
+    Donutdiagram: 'Donut chart',
+    Staafdiagram: 'Bar chart',
+    'Gestapeld staafdiagram': 'Stacked bar chart',
+    Helder: 'Bright',
+    Zacht: 'Soft',
+    Blauwtinten: 'Blues',
+    Aarde: 'Earth',
+    Grijstinten: 'Greys',
+    'Typ of plak eerst gegevens: per regel een label en een waarde, zoals “Jan; 12”.':
+      'Type or paste some data first: a label and a value on each line, such as “Jan; 12”.',
+    'Er staat alleen een kopregel. Zet onder de kopregel per regel een label en de waarden.':
+      'There is only a header row. Below it, put a label and the values on each line.',
+    'Dat zijn {0} regels; een grafiek kan er hooguit {1} aan.': 'That is {0} lines; a chart can have at most {1}.',
+    'Dat zijn {0} reeksen; gebruik er hooguit {1}.': 'That is {0} series; use at most {1}.',
+    Waarde: 'Value',
+    'Reeks {0}': 'Series {0}',
+    'Regel {0} (“{1}”) heeft geen waarde. Zet er een puntkomma en een getal achter, zoals “Jan; 12”.':
+      'Line {0} (“{1}”) has no value. Add a semicolon and a number, such as “Jan; 12”.',
+    'Regel {0}: “{1}” is geen getal. Schrijf bijvoorbeeld 12, 12,5 of 1.250.': 'Line {0}: “{1}” is not a number. Write 12, 12.5 or 1,250, for example.',
+    Titel: 'Title',
+    Lijn: 'Line',
+    Kleur: 'Colour',
+    Naam: 'Name',
+    Legenda: 'Legend',
+    'Een taartdiagram kan geen negatieve waarden tonen. Kies staven, of maak de waarden positief.':
+      'A pie chart cannot show negative values. Choose bars, or make the values positive.',
+    'Alle waarden zijn 0; dan valt er niets te verdelen.': 'All values are 0, so there is nothing to divide.',
+    'Daar past de taart niet in: maak de grafiek groter of de letters kleiner.': 'The pie does not fit: make the chart larger or the text smaller.',
+    Totaal: 'Total',
+    'Totaal (label)': 'Total (label)',
+    totaal: 'total',
+    'Totaal {0}': 'Total {0}',
+    Taartpunten: 'Slices',
+    Waarden: 'Values',
+    '{0} punt': '{0} slice',
+    '{0} punten': '{0} slices',
+    'Te weinig ruimte voor de grafiek: maak hem groter of de letters kleiner.': 'Not enough room for the chart: make it larger or the text smaller.',
+    'Rasterlijn {0}': 'Grid line {0}',
+    'Waarde-as': 'Value axis',
+    Nullijn: 'Zero line',
+    'Reeks: {0}': 'Series: {0}',
+    Rasterlijnen: 'Grid lines',
+    Lijnen: 'Lines',
+    Staven: 'Bars',
+    Assen: 'Axes',
+    Schaal: 'Scale',
+    Categorieën: 'Categories',
+    'schaal {0} tot {1} in stappen van {2}': 'scale {0} to {1} in steps of {2}',
+    'Labels ingekort: maak de grafiek breder of kies liggende staven.': 'Labels shortened: make the chart wider or choose horizontal bars.',
+    'Per regel een label en een waarde, bijvoorbeeld:\nJan; 12\nFeb; 18\n\nMeer reeksen? Begin met een kopregel: Maand; 2025; 2026':
+      'A label and a value on each line, for example:\nJan; 12\nFeb; 18\n\nMore series? Start with a header row: Month; 2025; 2026',
+    'Geen titel': 'No title',
+    'bijv. %': 'e.g. %',
+    'Waarden tonen': 'Show values',
+    'Grafiek maken': 'Make Chart',
+    Annuleren: 'Cancel',
+    Voorbeeldgegevens: 'Sample Data',
+    Gegevens: 'Data',
+    'label; waarde · tab of komma mag ook': 'label; value · tab or comma also works',
+    Soort: 'Type',
+    Kleuren: 'Colours',
+    Breedte: 'Width',
+    Hoogte: 'Height',
+    Letter: 'Text size',
+    Eenheid: 'Unit',
+    'Dat worden {0} vormen; hooguit 5000 kan. Gebruik minder regels of zet de waarden uit.':
+      'That makes {0} shapes; the limit is 5,000. Use fewer lines or turn the values off.',
+    'Geen voorbeeld': 'No preview',
+    '{0} van {1} × {2} mm': '{0} of {1} × {2} mm',
+    '{0} categorie': '{0} category',
+    '{0} categorieën': '{0} categories',
+    'alleen de eerste reeks ({0})': 'first series only ({0})',
+    '{0} reeks': '{0} series',
+    '{0} reeksen': '{0} series',
+    'Dit document is alleen-lezen; je kunt hier geen grafiek maken.': 'This document is read-only, so you cannot make a chart here.',
+    'Dit document is alleen-lezen.': 'This document is read-only.',
+    '{0} gemaakt ({1} × {2} mm).': '{0} made ({1} × {2} mm).',
+    'De grafiek kon niet worden gemaakt.': 'The chart could not be made.',
+  },
+});
+
+const VOORBEELD = vexel.t('Maand; 2025; 2026\nJan; 12; 15\nFeb; 18; 21\nMrt; 25; 24\nApr; 22; 30\nMei; 30; 34\nJun; 27; 38');
 
 const STANDAARD = {
   gegevens: VOORBEELD, soort: 'staaf', palet: 'helder', breedte: 120, hoogte: 80, letter: 8,
@@ -95,7 +189,7 @@ const leesGetal = (veld, terugval) => {
 };
 const begrens = (n, min, max) => Math.min(max, Math.max(min, n));
 const css = (naam, terugval) => getComputedStyle(document.documentElement).getPropertyValue(naam).trim() || terugval;
-const nl = (n, cijfers = 1) => n.toLocaleString('nl-NL', { maximumFractionDigits: cijfers });
+const nl = (n, cijfers = 1) => n.toLocaleString(vexel.locale, { maximumFractionDigits: cijfers });
 
 function bereidDoek(doek) {
   const schaal = devicePixelRatio || 1;
@@ -215,7 +309,8 @@ function pasLabels(labels, breedte, f) {
 
 // ---- gegevens lezen ------------------------------------------------------------
 
-/** Leest een getal als 12, 12,5, 1.250, 1.250,75, 1,250.75, -3 of 45%. Geeft NaN als het geen getal is. */
+/** Leest een getal als 12, 12,5, 1.250, 1.250,75, 1,250.75, -3 of 45%. Geeft NaN als het geen getal is.
+ *  Eén teken met drie cijfers erachter is dubbelzinnig: 1.250 is in het Nederlands 1250, in het Engels is 1,250 dat. */
 function leesWaarde(ruw) {
   let s = String(ruw).replace(/[\s€$£%]/g, '').replace(/^\+/, '');
   if (s === '') return { leeg: true };
@@ -227,8 +322,8 @@ function leesWaarde(ruw) {
     const duizend = dec === '.' ? ',' : '.';
     s = s.split(duizend).join('').replace(dec, '.');
   } else if (komma >= 0) {
-    s = /^-?\d{1,3}(,\d{3}){2,}$/.test(s) ? s.split(',').join('') : s.replace(',', '.');
-  } else if (punt >= 0 && /^-?\d{1,3}(\.\d{3})+$/.test(s)) {
+    s = (vexel.taal === 'nl' ? /^-?\d{1,3}(,\d{3}){2,}$/ : /^-?[1-9]\d{0,2}(,\d{3})+$/).test(s) ? s.split(',').join('') : s.replace(',', '.');
+  } else if (punt >= 0 && (vexel.taal === 'nl' ? /^-?\d{1,3}(\.\d{3})+$/ : /^-?\d{1,3}(\.\d{3}){2,}$/).test(s)) {
     s = s.split('.').join('');
   }
   if (!/^-?(\d+\.?\d*|\.\d+)$/.test(s)) return { getal: NaN };
@@ -274,7 +369,7 @@ function leesGegevens(tekst) {
   const aantal = Math.max(1, koppen ? koppen.length - 1 : Math.max(...rijen.map((r) => r.length - 1)));
   if (aantal > MAX_REEKSEN) return { fout: `Dat zijn ${aantal} reeksen; gebruik er hooguit ${MAX_REEKSEN}.` };
   const reeksen = Array.from({ length: aantal }, (_, i) => ({
-    naam: (koppen && koppen[i + 1]) || (aantal === 1 ? 'Waarde' : `Reeks ${i + 1}`),
+    naam: (koppen && koppen[i + 1]) || (aantal === 1 ? vexel.t('Waarde') : vexel.t('Reeks {0}', i + 1)),
     waarden: [],
   }));
   const categorieen = [];
@@ -403,7 +498,7 @@ function bouwGrafiek(gegevens, w, isCmyk) {
   let boven = 0;
   if (w.titel.trim()) {
     const ft = f * 1.5;
-    delen.push(tekst(0, ft * 0.95, kortAf(w.titel.trim(), W, ft, 700), { grootte: ft, gewicht: 700, naam: 'Titel' }));
+    delen.push(tekst(0, ft * 0.95, kortAf(w.titel.trim(), W, ft, 700), { grootte: ft, gewicht: 700, naam: vexel.t('Titel') }));
     boven = ft * 1.6;
   }
   const isTaart = w.soort === 'taart' || w.soort === 'donut';
@@ -420,14 +515,14 @@ function bouwGrafiek(gegevens, w, isCmyk) {
       if (onder && x > 0 && x + iw > breedte) { x = 0; y += regelH; }
       const ix = x0 + x, iy = y0 + y;
       const merk = it.lijn
-        ? [lijnstuk(ix, iy + regelH / 2 - f * 0.1, ix + vak * 1.4, iy + regelH / 2 - f * 0.1, K(it.kleur), Math.max(1, f * 0.18), 'Lijn')]
-        : [{ soort: 'rechthoek', naam: 'Kleur', x: ix, y: iy + (regelH - vak) / 2 - f * 0.1, b: vak, h: vak, vulling: K(it.kleur), lijn: null }];
+        ? [lijnstuk(ix, iy + regelH / 2 - f * 0.1, ix + vak * 1.4, iy + regelH / 2 - f * 0.1, K(it.kleur), Math.max(1, f * 0.18), vexel.t('Lijn'))]
+        : [{ soort: 'rechthoek', naam: vexel.t('Kleur'), x: ix, y: iy + (regelH - vak) / 2 - f * 0.1, b: vak, h: vak, vulling: K(it.kleur), lijn: null }];
       const tx = ix + (it.lijn ? vak * 1.4 : vak) + tussen;
-      kinderen.push({ soort: 'groep', naam: it.naam.slice(0, 100), kinderen: [...merk, tekst(tx, iy + regelH / 2 + f * 0.26, it.naam, { naam: 'Naam' })] });
+      kinderen.push({ soort: 'groep', naam: it.naam.slice(0, 100), kinderen: [...merk, tekst(tx, iy + regelH / 2 + f * 0.26, it.naam, { naam: vexel.t('Naam') })] });
       if (onder) x += iw + (it.lijn ? vak * 0.4 : 0) + ruimte;
       else y += regelH;
     }
-    return { vormen: groep('Legenda', kinderen), hoogte: y + regelH };
+    return { vormen: groep(vexel.t('Legenda'), kinderen), hoogte: y + regelH };
   }
   function legendaHoogte(items, breedte) {
     let x = 0, regels = 1;
@@ -490,17 +585,17 @@ function bouwGrafiek(gegevens, w, isCmyk) {
     });
     if (w.waarden && r0 > f * 2.5) {
       const ft = Math.min(f * 2, r0 * 0.45);
-      labels.push(tekst(cx, cy + ft * 0.3, waardeTekst(totaal), { grootte: ft, gewicht: 700, uitlijning: 'midden', naam: 'Totaal' }));
-      labels.push(tekst(cx, cy + ft * 0.3 + f * 1.4, 'totaal', { uitlijning: 'midden', vulling: zacht, naam: 'Totaal (label)' }));
+      labels.push(tekst(cx, cy + ft * 0.3, waardeTekst(totaal), { grootte: ft, gewicht: 700, uitlijning: 'midden', naam: vexel.t('Totaal') }));
+      labels.push(tekst(cx, cy + ft * 0.3 + f * 1.4, vexel.t('totaal'), { uitlijning: 'midden', vulling: zacht, naam: vexel.t('Totaal (label)') }));
     }
-    delen.push(...groep('Taartpunten', stukken), ...groep('Waarden', labels));
+    delen.push(...groep(vexel.t('Taartpunten'), stukken), ...groep(vexel.t('Waarden'), labels));
     if (w.legenda) {
       const leg = legendaRechts
         ? legenda(items, opzij + 2 * R + f * 2, cy - (items.length * f * 1.6) / 2, legW, false)
         : legenda(items, 0, H - legH + f * 0.8, W, true);
       delen.push(...leg.vormen);
     }
-    return klaar(`${stukken.length} ${stukken.length === 1 ? 'punt' : 'punten'}`);
+    return klaar(vexel.t(stukken.length === 1 ? '{0} punt' : '{0} punten', stukken.length));
   }
 
   function bouwAssen() {
@@ -546,11 +641,11 @@ function bouwGrafiek(gegevens, w, isCmyk) {
       const yVan = (v) => y1 - ((v - schaal.van) / (schaal.tot - schaal.van)) * (y1 - y0);
       for (const t of schaal.streepjes) {
         const y = yVan(t);
-        if (w.raster && Math.abs(t) > 1e-12) raster.push(lijnstuk(x0, y, x1, y, rasterKleur, 0.35, `Rasterlijn ${nl(t, schaal.decimalen)}`));
+        if (w.raster && Math.abs(t) > 1e-12) raster.push(lijnstuk(x0, y, x1, y, rasterKleur, 0.35, vexel.t('Rasterlijn {0}', nl(t, schaal.decimalen))));
         schaalLabels.push(tekst(x0 - f * 0.5, y + fs * 0.36, schaalTekst(t), { grootte: fs, uitlijning: 'rechts', vulling: zacht, naam: schaalTekst(t) }));
       }
-      assen.push(lijnstuk(x0, y0 - f * 0.3, x0, y1, as, 0.5, 'Waarde-as'));
-      assen.push(lijnstuk(x0, yVan(0), x1, yVan(0), as, 0.6, 'Nullijn'));
+      assen.push(lijnstuk(x0, y0 - f * 0.3, x0, y1, as, 0.5, vexel.t('Waarde-as')));
+      assen.push(lijnstuk(x0, yVan(0), x1, yVan(0), as, 0.6, vexel.t('Nullijn')));
       categorieen.forEach((c, i) => {
         catLabels.push(tekst(x0 + band * (i + 0.5), y1 + f * 0.4 + fc * 0.85, catRegels[i].join('\n'), {
           grootte: fc, uitlijning: 'midden', regelafstand: fc * 1.2, naam: c.slice(0, 100),
@@ -565,7 +660,7 @@ function bouwGrafiek(gegevens, w, isCmyk) {
           const pts = r.waarden.map((v, i) => ({ x: xs[i], y: yVan(v) }));
           if (n > 1) {
             reeksGroepen[j].push({
-              soort: 'pad', naam: 'Lijn', subpaden: [{ gesloten: false, punten: pts }],
+              soort: 'pad', naam: vexel.t('Lijn'), subpaden: [{ gesloten: false, punten: pts }],
               vulling: null, lijn: kl, lijndikte: Math.max(1, f * 0.19), lijnhoek: 'round', lijneinde: 'round',
             });
           }
@@ -612,7 +707,7 @@ function bouwGrafiek(gegevens, w, isCmyk) {
             }
           });
           if (w.waarden && gestapeld && k > 1) {
-            waardeLabels.push(tekst(gx + groepB / 2, yVan(pos) - f * 0.35, waardeTekst(pos + neg), { grootte: fs, gewicht: 600, uitlijning: 'midden', naam: `Totaal ${c}`.slice(0, 100) }));
+            waardeLabels.push(tekst(gx + groepB / 2, yVan(pos) - f * 0.35, waardeTekst(pos + neg), { grootte: fs, gewicht: 600, uitlijning: 'midden', naam: vexel.t('Totaal {0}', c).slice(0, 100) }));
           }
         });
       }
@@ -634,11 +729,11 @@ function bouwGrafiek(gegevens, w, isCmyk) {
       const xVan = (v) => x0 + ((v - schaal.van) / (schaal.tot - schaal.van)) * (x1 - x0);
       for (const t of schaal.streepjes) {
         const x = xVan(t);
-        if (w.raster && Math.abs(t) > 1e-12) raster.push(lijnstuk(x, y0, x, y1, rasterKleur, 0.35, `Rasterlijn ${nl(t, schaal.decimalen)}`));
+        if (w.raster && Math.abs(t) > 1e-12) raster.push(lijnstuk(x, y0, x, y1, rasterKleur, 0.35, vexel.t('Rasterlijn {0}', nl(t, schaal.decimalen))));
         schaalLabels.push(tekst(x, y1 + f * 1.3, schaalTekst(t), { grootte: fs, uitlijning: 'midden', vulling: zacht, naam: schaalTekst(t) }));
       }
-      assen.push(lijnstuk(x0, y1, x1, y1, as, 0.5, 'Waarde-as'));
-      assen.push(lijnstuk(xVan(0), y0, xVan(0), y1, as, 0.6, 'Nullijn'));
+      assen.push(lijnstuk(x0, y1, x1, y1, as, 0.5, vexel.t('Waarde-as')));
+      assen.push(lijnstuk(xVan(0), y0, xVan(0), y1, as, 0.6, vexel.t('Nullijn')));
       const groepH = band * (k > 1 && !gestapeld ? 0.78 : 0.62);
       const staafH = gestapeld ? groepH : groepH / k;
       const binnen = gestapeld || k === 1 ? 0 : Math.min(staafH * 0.12, f * 0.25);
@@ -674,29 +769,29 @@ function bouwGrafiek(gegevens, w, isCmyk) {
           }
         });
         if (w.waarden && gestapeld && k > 1) {
-          waardeLabels.push(tekst(xVan(pos) + f * 0.4, gy + groepH / 2 + fs * 0.36, waardeTekst(pos + neg), { grootte: fs, gewicht: 600, naam: `Totaal ${c}`.slice(0, 100) }));
+          waardeLabels.push(tekst(xVan(pos) + f * 0.4, gy + groepH / 2 + fs * 0.36, waardeTekst(pos + neg), { grootte: fs, gewicht: 600, naam: vexel.t('Totaal {0}', c).slice(0, 100) }));
         }
       });
     }
 
     const reeksVormen = k > 1
-      ? reeksen.flatMap((r, j) => groep(`Reeks: ${r.naam}`.slice(0, 100), reeksGroepen[j]))
+      ? reeksen.flatMap((r, j) => groep(vexel.t('Reeks: {0}', r.naam).slice(0, 100), reeksGroepen[j]))
       : reeksGroepen[0];
     delen.push(
-      ...groep('Rasterlijnen', raster),
-      ...groep(isLijn ? 'Lijnen' : 'Staven', reeksVormen),
-      ...groep('Assen', assen),
-      ...groep('Schaal', schaalLabels),
-      ...groep('Categorieën', catLabels),
-      ...groep('Waarden', waardeLabels),
+      ...groep(vexel.t('Rasterlijnen'), raster),
+      ...groep(vexel.t(isLijn ? 'Lijnen' : 'Staven'), reeksVormen),
+      ...groep(vexel.t('Assen'), assen),
+      ...groep(vexel.t('Schaal'), schaalLabels),
+      ...groep(vexel.t('Categorieën'), catLabels),
+      ...groep(vexel.t('Waarden'), waardeLabels),
     );
     if (toonLegenda) delen.push(...legenda(items, 0, H - legH + f * 0.6, W, true).vormen);
-    const stappen = `schaal ${schaalTekst(schaal.van)} tot ${schaalTekst(schaal.tot)} in stappen van ${nl(schaal.stap, schaal.decimalen)}`;
-    return klaar(stappen, ingekort ? 'Labels ingekort: maak de grafiek breder of kies liggende staven.' : '');
+    const stappen = vexel.t('schaal {0} tot {1} in stappen van {2}', schaalTekst(schaal.van), schaalTekst(schaal.tot), nl(schaal.stap, schaal.decimalen));
+    return klaar(stappen, ingekort ? vexel.t('Labels ingekort: maak de grafiek breder of kies liggende staven.') : '');
   }
 
   function klaar(extra, waarschuwing = '') {
-    const naam = (w.titel.trim() ? `${SOORTNAAM[w.soort]}: ${w.titel.trim()}` : SOORTNAAM[w.soort]).slice(0, 100);
+    const naam = (w.titel.trim() ? `${vexel.t(SOORTNAAM[w.soort])}: ${w.titel.trim()}` : vexel.t(SOORTNAAM[w.soort])).slice(0, 100);
     const vormen = [{ soort: 'groep', naam, kinderen: delen }];
     return { vormen, W, H, extra, waarschuwing, aantal: telVormen(vormen) };
   }
@@ -790,7 +885,8 @@ async function toonVenster() {
   const waarden = vinkje('Waarden tonen', w0.waarden);
   const legendaV = vinkje('Legenda', w0.legenda);
   const doek = maak('canvas', { 'aria-hidden': 'true', stijl: { width: '100%', height: '180px', display: 'block' } });
-  const samenvatting = maak('p', { klasse: 'uitleg', 'aria-live': 'polite', stijl: { margin: '0', minHeight: '32px' } });
+  // hier staan ook namen uit de gegevens in, dus Vexel vertaalt deze regel niet zelf: alles gaat door vexel.t()
+  const samenvatting = maak('p', { klasse: 'uitleg', 'aria-live': 'polite', 'data-niet-vertalen': '', stijl: { margin: '0', minHeight: '32px' } });
   const hoofd = maak('button', { klasse: 'knop primair', type: 'submit', tekst: 'Grafiek maken' });
   const annuleer = maak('button', { klasse: 'knop', type: 'button', tekst: 'Annuleren', bijClick: () => vexel.sluit() });
   const voorbeeldKnop = maak('button', { klasse: 'knop', type: 'button', tekst: 'Voorbeeldgegevens', stijl: { marginRight: 'auto' } });
@@ -817,7 +913,7 @@ async function toonVenster() {
 
   voorbeeldKnop.addEventListener('click', () => {
     gegevens.value = soort.value === 'taart' || soort.value === 'donut'
-      ? 'Papier; 42\nInkt; 23\nEnergie; 15\nTransport; 12\nOverig; 8'
+      ? vexel.t('Papier; 42\nInkt; 23\nEnergie; 15\nTransport; 12\nOverig; 8')
       : VOORBEELD;
     bijwerken();
   });
@@ -854,7 +950,7 @@ async function toonVenster() {
       g.fillStyle = css('--tekst-zacht', '#999');
       g.font = '12px Inter, system-ui, sans-serif';
       g.textAlign = 'center';
-      g.fillText('Geen voorbeeld', b / 2, h / 2 + 4);
+      g.fillText(vexel.t('Geen voorbeeld'), b / 2, h / 2 + 4);
       return;
     }
     const { W, H } = r.uit;
@@ -877,20 +973,20 @@ async function toonVenster() {
     raster.blok.style.opacity = isTaart ? '0.45' : '1';
     raster.invoer.disabled = isTaart;
     if (r.fout) {
-      samenvatting.textContent = r.fout;
+      samenvatting.textContent = vexel.t(r.fout);
       samenvatting.className = 'uitleg fout';
     } else {
       const { categorieen, reeksen } = r.data;
-      const delen = [`${SOORTNAAM[r.w.soort]} van ${nl(r.w.breedte)} × ${nl(r.w.hoogte)} mm`,
-        `${categorieen.length} ${categorieen.length === 1 ? 'categorie' : 'categorieën'}`];
+      const delen = [vexel.t('{0} van {1} × {2} mm', vexel.t(SOORTNAAM[r.w.soort]), nl(r.w.breedte), nl(r.w.hoogte)),
+        vexel.t(categorieen.length === 1 ? '{0} categorie' : '{0} categorieën', categorieen.length)];
       if (isTaart) {
-        if (reeksen.length > 1) delen.push(`alleen de eerste reeks (${reeksen[0].naam})`);
-      } else delen.push(`${reeksen.length} ${reeksen.length === 1 ? 'reeks' : 'reeksen'}`);
+        if (reeksen.length > 1) delen.push(vexel.t('alleen de eerste reeks ({0})', reeksen[0].naam));
+      } else delen.push(vexel.t(reeksen.length === 1 ? '{0} reeks' : '{0} reeksen', reeksen.length));
       samenvatting.textContent = `${delen.join(', ')}; ${r.uit.extra}.${r.uit.waarschuwing ? ' ' + r.uit.waarschuwing : ''}`;
       samenvatting.className = 'uitleg';
     }
     if (doc.alleenLezen) {
-      samenvatting.textContent = 'Dit document is alleen-lezen; je kunt hier geen grafiek maken.';
+      samenvatting.textContent = vexel.t('Dit document is alleen-lezen; je kunt hier geen grafiek maken.');
       samenvatting.className = 'uitleg fout';
     }
     hoofd.disabled = Boolean(r.fout) || doc.alleenLezen;

@@ -24,6 +24,9 @@ jobs:
       - name: Plugins controleren
         run: node tools/valideer.mjs
 
+      - name: Engelse vertaling controleren
+        run: node tools/taal.mjs
+
       - name: Tests van de controle
         run: node tools/test.mjs
 
